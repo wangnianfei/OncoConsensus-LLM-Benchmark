@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # European Urology Submission — Figure 2: 4x2 Benchmark Forest Table + Pareto Frontier + 2x2 Vendor Ribbons
-# Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, CVD #1F8A70, 500 DPI LZW TIFF + PDF + PNG
+# Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, CVD #1F8A70, 1000 DPI LZW TIFF + PDF + PNG
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({
@@ -15,6 +15,10 @@ TAB_DIR <- "outputs/tables"
 OUT_DIR <- "outputs/figures/main"
 
 t2  <- read_csv(file.path(TAB_DIR, "Table2_Main_Prospective_532_Overview.csv"), show_col_types = FALSE)
+# Label JSD from item-level means: the 4-decimal table value would be rounded twice
+jsd_exact <- read_csv(file.path(dirname(TAB_DIR), "plot_data", "fig2_main_532_items.csv"), show_col_types = FALSE) %>%
+  group_by(model) %>% summarise(jsd_exact = mean(jsd))
+t2  <- left_join(t2, jsd_exact, by = "model")
 t2b <- read_csv(file.path(TAB_DIR, "Table2b_Main_Prospective_By_Consensus_Tier.csv"), show_col_types = FALSE)
 
 # --- Panel (A): Full-Width Forest Table-Plot (N = 532) ---
@@ -25,7 +29,7 @@ t2_ord <- t2 %>%
     row_id   = rev(row_number()),
     top1_txt = gsub("-", "\u2013", top1_fmt),
     cons_txt = gsub("-", "\u2013", cons75_fmt),
-    jsd_txt  = sprintf("%.3f", jsd_mean),
+    jsd_txt  = sprintf("%.3f", jsd_exact),
     rho_txt  = sprintf("%.2f", entropy_rho)
   )
 stripe_a <- t2_ord %>% filter(row_number() %% 2 == 0)

@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # European Urology Submission — Supplementary Fig. 3: 6-Dimensional Capability Radar Profiles (4x2 Matrix)
-# Spec: Elsevier 190 mm double-column, British English (normalised), straight-edge Cartesian hex radar, 500 DPI TIFF
+# Spec: Elsevier 190 mm double-column, British English (normalised), straight-edge Cartesian hex radar, 1000 DPI TIFF
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({

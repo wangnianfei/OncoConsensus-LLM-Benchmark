@@ -4,7 +4,7 @@
 # Compliance:
 #   - Elsevier Artwork Spec: 190 mm exact double-column print width (90 / 140 / 190 mm)
 #   - Tri-format export: Vector PDF (cairo_pdf, embedded sans-serif Arial/Helvetica) +
-#                        500 DPI LZW-compressed TIFF (Elsevier combination artwork spec) +
+#                        1000 DPI LZW-compressed TIFF (Elsevier combination artwork spec) +
 #                        300 DPI PNG (visual review & BioVis v2.0 pixel QA)
 #   - House Style: Uppercase bold (A), (B), (C), (D) subpanel tags; lowercase italic p;
 #                  British English typography; CVD-vetted Okabe-Ito 4x2 palette (#1F8A70 fix)
@@ -152,7 +152,7 @@ eu_box_overrides <- function(base_size = 8.2) {
 
 # European Urology Tri-Format Export:
 #   1. Vector PDF (cairo_pdf, embedded sans-serif fonts)
-#   2. 500 DPI LZW-compressed TIFF (Elsevier combination artwork print standard)
+#   2. 1000 DPI LZW-compressed TIFF (Elsevier combination artwork print standard)
 #   3. 300 DPI PNG (visual inspection & automated BioVis v2.0 pixel QA)
 save_eu_figure <- function(plot_obj, stem, out_dir, width_mm = W_EU_DOUBLE_MM, height_mm = 136) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -163,10 +163,10 @@ save_eu_figure <- function(plot_obj, stem, out_dir, width_mm = W_EU_DOUBLE_MM, h
   ggsave(pdf_path, plot = plot_obj, device = cairo_pdf,
          width = width_mm, height = height_mm, units = "mm", bg = "white")
   ggsave(tif_path, plot = plot_obj, device = "tiff", type = "cairo", compression = "lzw",
-         width = width_mm, height = height_mm, units = "mm", dpi = 500, bg = "white")
+         width = width_mm, height = height_mm, units = "mm", dpi = 1000, bg = "white")
   ggsave(png_path, plot = plot_obj,
          width = width_mm, height = height_mm, units = "mm", dpi = 300, bg = "white")
 
-  cat(sprintf("[EU SAVED] %s (.pdf + 500 DPI LZW .tif + 300 DPI .png | %d x %d mm)\n",
+  cat(sprintf("[EU SAVED] %s (.pdf + 1000 DPI LZW .tif + 300 DPI .png | %d x %d mm)\n",
               stem, width_mm, height_mm))
 }

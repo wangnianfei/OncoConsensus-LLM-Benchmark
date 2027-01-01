@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # European Urology Submission — Figure 5: Ideal-World Anchoring vs. Real-World Implementation Adaptation (n = 75)
-# Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, Assel/Vickers exact p-values (NO "ns"!), 500 DPI TIFF
+# Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, Assel/Vickers exact p-values (NO "ns"!), 1000 DPI TIFF
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({

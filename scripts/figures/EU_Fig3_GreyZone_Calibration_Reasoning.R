@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # European Urology Submission — Figure 3: Calibration Curve + Gradient Overconfidence Ridgelines + Reasoning Effort
-# Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, lowercase p < 0.001 (Assel/Vickers), 500 DPI TIFF
+# Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, lowercase p < 0.001 (Assel/Vickers), 1000 DPI TIFF
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({

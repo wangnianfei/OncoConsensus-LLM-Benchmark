@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # European Urology Submission — Figure 6: Cross-Cancer Generalisation, Sub-Cohort Heatmap, Wording Invariance & Retest
-# Spec: Elsevier 190 mm double-column, (A)/(B)/(C)/(D) uppercase bold tags, British English, lowercase p, 500 DPI TIFF
+# Spec: Elsevier 190 mm double-column, (A)/(B)/(C)/(D) uppercase bold tags, British English, lowercase p, 1000 DPI TIFF
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({

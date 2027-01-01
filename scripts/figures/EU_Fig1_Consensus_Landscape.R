@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # European Urology Submission — Figure 1: 11-Year Consensus Landscape & Disagreement Density
-# Spec: Elsevier 190 mm double-column, (A)/(B) uppercase bold tags, British English, 500 DPI LZW TIFF + PDF + PNG
+# Spec: Elsevier 190 mm double-column, (A)/(B) uppercase bold tags, British English, 1000 DPI LZW TIFF + PDF + PNG
 # Provenance: 顶刊美图社 #206 (Nature 2024 ggalluvial sigmoid flow) + #272 (Nature 2026 barcode-rug ridgeline)
 
 source("scripts/figures/design_tokens_EU.R")
