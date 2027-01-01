@@ -46,7 +46,7 @@ p_a <- ggplot(df_m, aes(y = y_pos)) +
   scale_fill_manual(values = c("Global Ideal (2024)" = "#2C6E91", "NL Real-World (2026)" = "#C84B31"), name = NULL) +
   scale_y_continuous(breaks = df_m$y_pos, labels = df_m$short_f, expand = expansion(mult = c(0.06, 0.06))) +
   scale_x_continuous(limits = c(39, 88), breaks = seq(45, 85, 10)) +
-  labs(x = "Top-1 match (%, n = 75 paired)", y = NULL, title = "Ideal-to-real-world drop") +
+  labs(x = "Top-1 match (%, n = 75 paired)", y = NULL, title = "Global vs. Dutch agreement") +
   theme_classic(base_size = 8.0) +
   eu_classic_overrides(8.0) +
   theme(
@@ -71,9 +71,9 @@ p_b <- ggplot(df_m, aes(x = steering_gain_tvd, y = anchoring_bias_tvd)) +
     nudge_x = ifelse(df_m$model == "gemini-4-neon", -0.010, 0),
     force = 7, segment.color = "#777777", segment.size = 0.25, seed = 2026, max.overlaps = 20
   ) +
-  annotate("text", x = 0.002, y = 0.056, label = "Anchored to Global Ideal (TVD\u2099\u2097 > TVD Global)",
+  annotate("text", x = 0.002, y = 0.056, label = "Closer to Global votes (TVD\u2099\u2097 > TVD Global)",
            hjust = 0, size = 1.95, color = "#A93226", fontface = "italic") +
-  annotate("text", x = 0.002, y = -0.064, label = "Adapted to NL Real-World (TVD\u2099\u2097 < TVD Global)",
+  annotate("text", x = 0.002, y = -0.064, label = "Closer to Dutch votes (TVD\u2099\u2097 < TVD Global)",
            hjust = 0, size = 1.95, color = "#1B4F72", fontface = "italic") +
   scale_fill_manual(values = PAL_MODELS, guide = "none") +
   scale_size_area(max_size = 5.2, breaks = c(35, 45, 55), name = "NL follow (%)") +
@@ -100,11 +100,11 @@ p_b <- ggplot(df_m, aes(x = steering_gain_tvd, y = anchoring_bias_tvd)) +
 rev_long <- df_m %>%
   mutate(other_pct = pmax(0, 100 - on_reversals_follow_nl_pct - on_reversals_stuck_global_pct)) %>%
   select(short_f,
-         `Followed NL Real-World` = on_reversals_follow_nl_pct,
-         `Stuck in Global Ideal`  = on_reversals_stuck_global_pct,
+         `Followed Dutch choice` = on_reversals_follow_nl_pct,
+         `Kept Global choice`  = on_reversals_stuck_global_pct,
          `Other Option`           = other_pct) %>%
   pivot_longer(-short_f, names_to = "outcome", values_to = "pct") %>%
-  mutate(outcome = factor(outcome, levels = c("Other Option", "Stuck in Global Ideal", "Followed NL Real-World")))
+  mutate(outcome = factor(outcome, levels = c("Other Option", "Kept Global choice", "Followed Dutch choice")))
 
 p_c <- ggplot(rev_long, aes(x = pct, y = short_f, fill = outcome)) +
   geom_col(width = 0.60, alpha = 0.76, color = "white", linewidth = 0.35) +
@@ -117,15 +117,15 @@ p_c <- ggplot(rev_long, aes(x = pct, y = short_f, fill = outcome)) +
   ) +
   scale_color_identity() +
   scale_fill_manual(
-    values = c("Followed NL Real-World" = "#2C6E91", "Stuck in Global Ideal" = "#D05A45", "Other Option" = "#DFDFDF"),
-    breaks = c("Followed NL Real-World", "Stuck in Global Ideal", "Other Option"),
+    values = c("Followed Dutch choice" = "#2C6E91", "Kept Global choice" = "#D05A45", "Other Option" = "#DFDFDF"),
+    breaks = c("Followed Dutch choice", "Kept Global choice", "Other Option"),
     name = NULL
   ) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.02)), breaks = seq(0, 100, 25)) +
   labs(
     x = "Share of 28 NL-vs-Global reversal items (%)",
     y = NULL,
-    title = "Decision outcome when Dutch experts reversed Global consensus (n = 28)"
+    title = "Model choices where Dutch and Global pluralities differed (n = 28)"
   ) +
   theme_classic(base_size = 8.0) +
   eu_classic_overrides(8.0) +

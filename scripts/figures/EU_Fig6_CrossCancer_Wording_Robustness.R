@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Figure 6: Cross-Cancer Generalisation, Sub-Cohort Heatmap, Wording Invariance & Retest
+# European Urology Submission — Figure 6: Cross-Cancer Comparison, Sub-Cohort Heatmap, Wording Sensitivity & Retest
 # Spec: Elsevier 190 mm double-column, (A)/(B)/(C)/(D) uppercase bold tags, British English, lowercase p, 1000 DPI TIFF
 
 source("scripts/figures/design_tokens_EU.R")
@@ -21,7 +21,7 @@ ts4b <- read_csv(file.path(TAB_DIR, "TableS4b_Wording_ExactTests.csv"), show_col
   mutate(short_label = MODEL_SHORT[model])
 ts5  <- read_csv(file.path(TAB_DIR, "TableS5_CrossRegion_TestRetest_Reproducibility.csv"), show_col_types = FALSE)
 
-# --- Panel (A): Cross-Cancer Generalisation Scatter ---
+# --- Panel (A): Cross-Cancer Comparison Scatter ---
 cc_wide <- ts3 %>%
   filter(grepl("Prostate Cancer|Early Breast", cohort)) %>%
   mutate(cancer = ifelse(grepl("Prostate", cohort), "Prostate", "Breast")) %>%
@@ -54,7 +54,7 @@ p_a <- ggplot(cc_wide, aes(x = top1_pct_Prostate, y = top1_pct_Breast)) +
   scale_shape_manual(values = SHAPE_MODELS, guide = "none") +
   scale_x_continuous(limits = c(62, 85), breaks = seq(65, 80, 5)) +
   scale_y_continuous(limits = c(46, 79), breaks = seq(50, 75, 5)) +
-  labs(x = "Prostate Top-1 (APCCC, n = 403, %)", y = "Breast Top-1 (St. Gallen, n = 129, %)", title = "Cross-cancer generalisation") +
+  labs(x = "Prostate Top-1 (APCCC, n = 403, %)", y = "Breast Top-1 (St. Gallen, n = 129, %)", title = "Cross-cancer comparison") +
   theme_test(base_size = 7.9) +
   eu_box_overrides(7.9) +
   theme(axis.text = element_text(color = "black", size = 7.0), legend.position = "none")
@@ -113,7 +113,7 @@ p_b <- ggplot(ed_sub, aes(x = ed_f, y = short_f)) +
   ) +
   guides(size = guide_legend(override.aes = list(fill = "#6BAED6", alpha = 1)))
 
-# --- Panel (C): Wording Invariance (n = 58 Verbatim vs Narrative) ---
+# --- Panel (C): Wording Sensitivity (n = 58 Verbatim vs Narrative) ---
 w_ord <- ts4b %>%
   mutate(short_f = factor(short_label, levels = rev(MODEL_SHORT[MODEL_LEVELS])), y_pos = as.numeric(short_f))
 zebra_c <- w_ord %>% filter(y_pos %% 2 == 1)
@@ -130,7 +130,7 @@ p_c <- ggplot(w_ord, aes(y = y_pos)) +
   scale_shape_manual(values = c("Verbatim" = 21, "Narrative" = 22), name = NULL) +
   scale_y_continuous(breaks = w_ord$y_pos, labels = w_ord$short_f, expand = expansion(mult = c(0.06, 0.06))) +
   scale_x_continuous(limits = c(0, 0.080), breaks = seq(0, 0.08, 0.02)) +
-  labs(x = "Mean JSD (n = 58 paired 2022 items)", y = NULL, title = "Wording invariance (n = 58)") +
+  labs(x = "Mean JSD (n = 58 paired 2022 items)", y = NULL, title = "Wording sensitivity (n = 58)") +
   theme_classic(base_size = 7.9) +
   eu_classic_overrides(7.9) +
   theme(

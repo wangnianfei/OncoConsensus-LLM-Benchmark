@@ -73,7 +73,7 @@ p_a <- ggplot(ts2_ord, aes(y = y_pos)) +
   labs(
     x = "Top-1 match on complete-reversal waves (%)",
     y = NULL,
-    title = "Reversal-wave temporal adaptation (8 landmark paradigm reversals)"
+    title = "Agreement before and after consensus reversals (8 topics)"
   ) +
   theme_classic(base_size = 8.0) +
   eu_classic_overrides(8.0) +
@@ -133,7 +133,7 @@ p_b <- ggplot() +
   labs(
     x = "APCCC conference year (2017\u20132026)",
     y = "Support for wave Top-1 (%)",
-    title = "Multi-wave clinical trajectories: modern evidence hindsight vs. persistent grey-zone stability",
+    title = "Expert votes and model-predicted support over time",
     subtitle = "Bold black line: Human expert panel | Shaded blue band: Formal consensus (\u226575%)"
   ) +
   theme_test(base_size = 7.9) +

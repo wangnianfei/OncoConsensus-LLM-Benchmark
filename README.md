@@ -21,7 +21,7 @@ Nianfei Wang, Chiyu Sheng, Jian Qi, Shumin Shen, and Shanghu Wang\*
 - **Stress Tests & Robustness:**
   - 20 longitudinal prostate cancer topics, including eight complete reversals (`2015–2026`, *n* = 95 items)
   - Paired ideal-world vs real-world national adaptation (`Global APCCC 2024` vs `Netherlands APCCC 2026`, *n* = 75 identical question pairs; plus `APAC APCS 2025` resource-limited subset, *n* = 10)
-  - Verbatim vs narrative wording invariance (`APCCC 2022`, *n* = 58 paired items)
+  - Verbatim vs narrative wording sensitivity (`APCCC 2022`, *n* = 58 paired items)
   - Independent cross-region test–retest replication (`China` vs `Australia`, *N* = 1,458 runs)
 
 ---
