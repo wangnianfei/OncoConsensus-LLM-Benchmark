@@ -1,0 +1,9 @@
+model,model_label,n_pairs,verbatim_top1_pct,narrative_top1_pct,delta_top1_pp,verbatim_jsd,narrative_jsd,delta_jsd,mean_conf_diff_pp
+claude-opus-5-6,Claude Opus 5.6,58,100,98.28,-1.72,0.0113,0.0161,0.0048,-1.38
+claude-sonnet-5-6,Claude Sonnet 5.6,58,98.28,93.1,-5.17,0.017,0.0326,0.0156,-5.12
+gemini-4-neon,Gemini 4 Neon,58,100,98.28,-1.72,0.0107,0.0159,0.0052,-1.34
+gemini-3.8-flash,Gemini 3.8 Flash,58,100,93.1,-6.9,0.0138,0.0332,0.0194,-1.43
+gpt-6.3-astra,GPT-6.3 Astra,58,100,96.55,-3.45,0.014,0.021,0.007,-2.98
+gpt-6.2-sol,GPT-6.2 Sol,58,100,98.28,-1.72,0.0179,0.0312,0.0133,-4.22
+deepseek-v4-pro_thinking-on,DeepSeek V4 Pro (Think ON),58,91.38,82.76,-8.62,0.038,0.0651,0.0272,-1.59
+deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),58,84.48,84.48,0.0,0.0652,0.0696,0.0044,-1.29

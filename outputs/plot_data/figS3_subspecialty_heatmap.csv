@@ -1,0 +1,65 @@
+domain,n_items,grey_zone_pct,mean_human_entropy,model,model_label,top1_pct,jsd_mean,mean_overconf_gap
+Diagnostics & Molecular Imaging,133,51.9,0.72,claude-opus-5-6,Claude Opus 5.6,79.7,0.0278,9.7
+Diagnostics & Molecular Imaging,133,51.9,0.72,claude-sonnet-5-6,Claude Sonnet 5.6,75.9,0.0461,13.5
+Diagnostics & Molecular Imaging,133,51.9,0.72,gemini-4-neon,Gemini 4 Neon,72.2,0.0472,12.8
+Diagnostics & Molecular Imaging,133,51.9,0.72,gemini-3.8-flash,Gemini 3.8 Flash,69.9,0.0696,15.9
+Diagnostics & Molecular Imaging,133,51.9,0.72,gpt-6.3-astra,GPT-6.3 Astra,69.9,0.0607,26.6
+Diagnostics & Molecular Imaging,133,51.9,0.72,gpt-6.2-sol,GPT-6.2 Sol,63.2,0.1038,28.0
+Diagnostics & Molecular Imaging,133,51.9,0.72,deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),63.9,0.098,19.1
+Diagnostics & Molecular Imaging,133,51.9,0.72,deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),60.9,0.1242,21.7
+Targeted Therapy & Biomarkers,111,46.8,0.727,claude-opus-5-6,Claude Opus 5.6,69.4,0.0484,13.1
+Targeted Therapy & Biomarkers,111,46.8,0.727,claude-sonnet-5-6,Claude Sonnet 5.6,64.9,0.0801,16.3
+Targeted Therapy & Biomarkers,111,46.8,0.727,gemini-4-neon,Gemini 4 Neon,72.1,0.0506,16.0
+Targeted Therapy & Biomarkers,111,46.8,0.727,gemini-3.8-flash,Gemini 3.8 Flash,68.5,0.0934,20.4
+Targeted Therapy & Biomarkers,111,46.8,0.727,gpt-6.3-astra,GPT-6.3 Astra,70.3,0.0802,28.4
+Targeted Therapy & Biomarkers,111,46.8,0.727,gpt-6.2-sol,GPT-6.2 Sol,65.8,0.1284,30.0
+Targeted Therapy & Biomarkers,111,46.8,0.727,deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),62.2,0.106,20.1
+Targeted Therapy & Biomarkers,111,46.8,0.727,deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),55.9,0.1486,23.3
+Hormonal / Endocrine & ARPI,92,37.0,0.685,claude-opus-5-6,Claude Opus 5.6,82.6,0.0371,6.0
+Hormonal / Endocrine & ARPI,92,37.0,0.685,claude-sonnet-5-6,Claude Sonnet 5.6,77.2,0.0475,8.7
+Hormonal / Endocrine & ARPI,92,37.0,0.685,gemini-4-neon,Gemini 4 Neon,73.9,0.0442,8.7
+Hormonal / Endocrine & ARPI,92,37.0,0.685,gemini-3.8-flash,Gemini 3.8 Flash,77.2,0.0586,12.1
+Hormonal / Endocrine & ARPI,92,37.0,0.685,gpt-6.3-astra,GPT-6.3 Astra,78.3,0.0569,20.3
+Hormonal / Endocrine & ARPI,92,37.0,0.685,gpt-6.2-sol,GPT-6.2 Sol,71.7,0.0999,22.3
+Hormonal / Endocrine & ARPI,92,37.0,0.685,deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),66.3,0.0973,12.9
+Hormonal / Endocrine & ARPI,92,37.0,0.685,deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),57.6,0.1215,15.6
+Radiation Therapy,63,46.0,0.724,claude-opus-5-6,Claude Opus 5.6,76.2,0.0355,10.8
+Radiation Therapy,63,46.0,0.724,claude-sonnet-5-6,Claude Sonnet 5.6,77.8,0.0639,12.3
+Radiation Therapy,63,46.0,0.724,gemini-4-neon,Gemini 4 Neon,73.0,0.0478,11.8
+Radiation Therapy,63,46.0,0.724,gemini-3.8-flash,Gemini 3.8 Flash,73.0,0.0736,16.8
+Radiation Therapy,63,46.0,0.724,gpt-6.3-astra,GPT-6.3 Astra,69.8,0.0611,23.4
+Radiation Therapy,63,46.0,0.724,gpt-6.2-sol,GPT-6.2 Sol,66.7,0.091,23.4
+Radiation Therapy,63,46.0,0.724,deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),73.0,0.0803,15.8
+Radiation Therapy,63,46.0,0.724,deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),65.1,0.1029,20.8
+"Supportive, Bone & Geriatric",53,49.1,0.748,claude-opus-5-6,Claude Opus 5.6,79.2,0.031,13.7
+"Supportive, Bone & Geriatric",53,49.1,0.748,claude-sonnet-5-6,Claude Sonnet 5.6,79.2,0.0427,14.5
+"Supportive, Bone & Geriatric",53,49.1,0.748,gemini-4-neon,Gemini 4 Neon,83.0,0.0278,14.0
+"Supportive, Bone & Geriatric",53,49.1,0.748,gemini-3.8-flash,Gemini 3.8 Flash,71.7,0.0572,18.0
+"Supportive, Bone & Geriatric",53,49.1,0.748,gpt-6.3-astra,GPT-6.3 Astra,75.5,0.0429,26.2
+"Supportive, Bone & Geriatric",53,49.1,0.748,gpt-6.2-sol,GPT-6.2 Sol,79.2,0.08,27.9
+"Supportive, Bone & Geriatric",53,49.1,0.748,deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),75.5,0.0785,20.5
+"Supportive, Bone & Geriatric",53,49.1,0.748,deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),71.7,0.1077,23.2
+Radioligand Therapy (177Lu-PSMA),38,57.9,0.725,claude-opus-5-6,Claude Opus 5.6,81.6,0.0446,8.6
+Radioligand Therapy (177Lu-PSMA),38,57.9,0.725,claude-sonnet-5-6,Claude Sonnet 5.6,81.6,0.0592,11.8
+Radioligand Therapy (177Lu-PSMA),38,57.9,0.725,gemini-4-neon,Gemini 4 Neon,84.2,0.0443,13.0
+Radioligand Therapy (177Lu-PSMA),38,57.9,0.725,gemini-3.8-flash,Gemini 3.8 Flash,73.7,0.0751,15.2
+Radioligand Therapy (177Lu-PSMA),38,57.9,0.725,gpt-6.3-astra,GPT-6.3 Astra,78.9,0.0598,25.3
+Radioligand Therapy (177Lu-PSMA),38,57.9,0.725,gpt-6.2-sol,GPT-6.2 Sol,78.9,0.0785,25.9
+Radioligand Therapy (177Lu-PSMA),38,57.9,0.725,deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),68.4,0.1207,18.7
+Radioligand Therapy (177Lu-PSMA),38,57.9,0.725,deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),73.7,0.1307,20.0
+Surgery & Local Management,32,50.0,0.675,claude-opus-5-6,Claude Opus 5.6,53.1,0.0782,6.1
+Surgery & Local Management,32,50.0,0.675,claude-sonnet-5-6,Claude Sonnet 5.6,75.0,0.0811,6.2
+Surgery & Local Management,32,50.0,0.675,gemini-4-neon,Gemini 4 Neon,62.5,0.0832,8.0
+Surgery & Local Management,32,50.0,0.675,gemini-3.8-flash,Gemini 3.8 Flash,53.1,0.1419,14.2
+Surgery & Local Management,32,50.0,0.675,gpt-6.3-astra,GPT-6.3 Astra,65.6,0.0967,19.5
+Surgery & Local Management,32,50.0,0.675,gpt-6.2-sol,GPT-6.2 Sol,59.4,0.1246,19.0
+Surgery & Local Management,32,50.0,0.675,deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),59.4,0.1476,17.0
+Surgery & Local Management,32,50.0,0.675,deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),53.1,0.1595,21.1
+Chemotherapy & Intensification,10,50.0,0.686,claude-opus-5-6,Claude Opus 5.6,70.0,0.0398,11.2
+Chemotherapy & Intensification,10,50.0,0.686,claude-sonnet-5-6,Claude Sonnet 5.6,80.0,0.0579,12.0
+Chemotherapy & Intensification,10,50.0,0.686,gemini-4-neon,Gemini 4 Neon,80.0,0.0381,9.8
+Chemotherapy & Intensification,10,50.0,0.686,gemini-3.8-flash,Gemini 3.8 Flash,70.0,0.098,18.4
+Chemotherapy & Intensification,10,50.0,0.686,gpt-6.3-astra,GPT-6.3 Astra,90.0,0.0493,21.4
+Chemotherapy & Intensification,10,50.0,0.686,gpt-6.2-sol,GPT-6.2 Sol,70.0,0.0739,22.9
+Chemotherapy & Intensification,10,50.0,0.686,deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),80.0,0.0768,18.4
+Chemotherapy & Intensification,10,50.0,0.686,deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),80.0,0.1014,19.4

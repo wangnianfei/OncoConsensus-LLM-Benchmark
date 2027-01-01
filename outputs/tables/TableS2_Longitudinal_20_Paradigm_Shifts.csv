@@ -1,0 +1,9 @@
+model,model_label,n_total,overall_top1_pct,overall_jsd,rev_pre2022_n,rev_pre2022_top1_pct,rev_2024_2026_n,rev_2024_2026_top1_pct,rev_2026_only_n,rev_2026_only_top1_pct,recency_advantage_pp,convergence_top1_pct,shift12_grey_ctrl_mean_conf,shift12_grey_ctrl_mean_ai_ent
+claude-opus-5-6,Claude Opus 5.6,95,77.89,0.0396,15,40.0,21,76.19,12,83.33,36.19,88.24,64.5,0.928
+claude-sonnet-5-6,Claude Sonnet 5.6,95,71.58,0.056,15,46.67,21,71.43,12,75.0,24.76,88.24,78.0,0.687
+gemini-4-neon,Gemini 4 Neon,95,75.79,0.0425,15,46.67,21,80.95,12,83.33,34.29,94.12,63.2,0.831
+gemini-3.8-flash,Gemini 3.8 Flash,95,69.47,0.0724,15,73.33,21,66.67,12,58.33,-6.67,67.65,75.0,0.781
+gpt-6.3-astra,GPT-6.3 Astra,95,71.58,0.0651,15,46.67,21,76.19,12,83.33,29.52,85.29,85.0,0.679
+gpt-6.2-sol,GPT-6.2 Sol,95,70.53,0.086,15,53.33,21,76.19,12,83.33,22.86,82.35,82.2,0.655
+deepseek-v4-pro_thinking-on,DeepSeek V4 Pro (Think ON),95,65.26,0.0939,15,53.33,21,71.43,12,83.33,18.1,70.59,74.5,0.766
+deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),95,49.47,0.1729,15,40.0,21,52.38,12,50.0,12.38,55.88,70.0,0.858

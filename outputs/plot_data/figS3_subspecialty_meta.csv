@@ -1,0 +1,9 @@
+domain,n_items,grey_zone_pct,mean_human_entropy,mean_model_top1_pct
+Diagnostics & Molecular Imaging,133,51.9,0.72,69.5
+Targeted Therapy & Biomarkers,111,46.8,0.727,66.1
+Hormonal / Endocrine & ARPI,92,37.0,0.685,73.1
+Radiation Therapy,63,46.0,0.724,71.8
+"Supportive, Bone & Geriatric",53,49.1,0.748,76.9
+Radioligand Therapy (177Lu-PSMA),38,57.9,0.725,77.6
+Surgery & Local Management,32,50.0,0.675,60.2
+Chemotherapy & Intensification,10,50.0,0.686,77.5

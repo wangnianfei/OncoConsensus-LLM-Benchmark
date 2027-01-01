@@ -1,0 +1,9 @@
+Model,"Verbatim Top-1, %","Narrative Top-1, %","Top-1 diff., pp",McNemar FDR p,Verbatim mean JSD,Narrative mean JSD,Wilcoxon JSD FDR p
+Claude Opus 5.6,100.0,98.3,-1.7,>0.99,0.011,0.016,0.14
+Claude Sonnet 5.6,98.3,93.1,-5.2,>0.99,0.017,0.033,0.41
+Gemini 4 Neon,100.0,98.3,-1.7,>0.99,0.011,0.016,0.88
+Gemini 3.8 Flash,100.0,93.1,-6.9,0.50,0.014,0.033,0.53
+GPT-6.3 Astra,100.0,96.6,-3.4,>0.99,0.014,0.021,0.41
+GPT-6.2 Sol,100.0,98.3,-1.7,>0.99,0.018,0.031,0.53
+DeepSeek V4 Pro (Think ON),91.4,82.8,-8.6,0.50,0.038,0.065,0.14
+DeepSeek V4 Pro (Think OFF),84.5,84.5,0.0,>0.99,0.065,0.070,0.88

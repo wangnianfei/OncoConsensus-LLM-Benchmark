@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+*.key
+.Rhistory
+.RData
+.Rproj.user/
+outputs/figures/main/*.pdf
+outputs/figures/main/*.tif
+outputs/figures/main/*.png
+outputs/figures/supplementary/*.pdf
+outputs/figures/supplementary/*.tif
+outputs/figures/supplementary/*.png
+outputs/publication_tables/*.docx
+outputs/publication_tables/*.md

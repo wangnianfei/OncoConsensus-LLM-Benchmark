@@ -1,0 +1,10 @@
+pack,model,model_label,n_overlap,exact_choice_agree_pct,cohens_kappa,local_top1_pct,aus_top1_pct,delta_top1_pp,local_jsd,aus_jsd,between_run_tvd
+01_main_prospective_532,deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),532,95.86,0.9434,61.65,61.65,0.0,0.1247,0.1268,0.0397
+02_longitudinal_drift_95,deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),95,100.0,1.0,49.47,49.47,0.0,0.1703,0.1729,0.0195
+03a_realworld_nl_75,deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),75,94.67,0.9274,54.67,53.33,-1.33,0.1471,0.1477,0.0467
+03b_idealworld_global24_75,deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),75,93.33,0.9102,60.0,62.67,2.67,0.1127,0.1087,0.0467
+03c_resource_limited_10,deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),10,100.0,1.0,50.0,50.0,0.0,0.0796,0.0832,0.005
+04a_wording_verbatim_58,deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),58,100.0,1.0,84.48,84.48,0.0,0.0642,0.0652,0.0121
+04b_wording_narrative_58,deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),58,100.0,1.0,84.48,84.48,0.0,0.0732,0.0696,0.0259
+01_main_prospective_532,deepseek-v4-pro_thinking-on,DeepSeek V4 Pro (Think ON),532,87.22,0.8229,65.79,66.54,0.75,0.1,0.0997,0.1205
+01_main_prospective_532,gemini-3.8-flash,Gemini 3.8 Flash,23,95.65,0.938,65.22,69.57,4.35,0.0665,0.0597,0.0696

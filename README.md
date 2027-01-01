@@ -1,0 +1,116 @@
+# OncoConsensus-LLM-Benchmark
+
+**Overconfidence and Covert Hesitation of Frontier Large Language Models in Clinical Grey Zones of Prostate Cancer: A Multi-Year Evaluation Against International Expert Consensus (2015–2026)**
+
+Nianfei Wang, Chiyu Sheng, Jian Qi, Shumin Shen, and Shanghu Wang\*
+
+---
+
+## Overview
+
+`OncoConsensus` is a multi-year, dual-cancer clinical consensus benchmark and reproducibility package evaluating frontier large language models (LLMs) against international multidisciplinary expert panel votes across settled consensus areas and unresolved clinical grey zones.
+
+- **Master Corpus (*N* = 1,181 unique voting items):** 10 editions of the Advanced Prostate Cancer Consensus Conference (APCCC, 2015–2026; *n* = 1,052) plus St. Gallen 2025 Early Breast Cancer Consensus (*n* = 129) for cross-cancer external validation.
+- **Zero-Contamination Prospective Core (*N* = 532):** APCCC Diagnostics 2025 (*n* = 88), APCCC 2026 Part 1 localised (*n* = 134), APCCC 2026 Part 2 metastatic (*n* = 181), and St. Gallen 2025 (*n* = 129).
+- **4×2 Frontier Model Matrix (7,224 synchronised native-API runs, 31 December 2026 UTC):**
+  - **Anthropic:** `claude-opus-5-6` (Flagship) vs `claude-sonnet-5-6` (Balanced)
+  - **Google:** `gemini-4-neon` (Flagship) vs `gemini-3.8-flash` (Balanced)
+  - **OpenAI:** `gpt-6.3-astra` (Flagship) vs `gpt-6.2-sol` (Balanced)
+  - **DeepSeek:** `deepseek-v4-pro` Reasoning ON vs Reasoning OFF (same-weight reasoning ablation)
+- **Stress Tests & Robustness:**
+  - 20 curated longitudinal clinical paradigm reversals (`2015–2026`, *n* = 95 items)
+  - Paired ideal-world vs real-world regional anchoring (`Global APCCC 2024` vs `Netherlands APCCC 2026`, *n* = 75 identical question pairs; plus `APAC APCS 2025` resource-limited subset, *n* = 10)
+  - Verbatim vs narrative wording invariance (`APCCC 2022`, *n* = 58 paired items)
+  - Independent cross-region test–retest replication (`China` vs `Australia`, *N* = 1,458 runs)
+
+---
+
+## Repository Structure
+
+```text
+OncoConsensus-LLM-Benchmark/
+├── data/
+│   ├── corpus_metadata/             # Master 1,181-item corpus & 20 curated longitudinal shift groups
+│   └── benchmark_packs/             # 7 core evaluation JSONL packs + optional full 1,052-item APCCC pack
+├── results/
+│   ├── primary_australia_7224/      # Immutable anonymised native-API logs (56 JSONL files, 7,224 OK runs)
+│   ├── retest_china_1458/           # Cross-region replication logs (9 JSONL files, 1,458 OK runs)
+│   └── SHA256SUMS.txt               # Cryptographic SHA-256 manifest for all 76 data and log files
+├── scripts/
+│   ├── evaluation/                  # Native-API runner (run_apccc_eval.py), analyzer & experiment launcher
+│   ├── analysis/                    # Statistical pipeline (Python + R exact tests + table generator)
+│   └── figures/                     # European Urology 190 mm publication figure scripts (Figs 1–6, Supp Figs 1–4)
+├── outputs/
+│   ├── plot_data/                   # Tidy source CSVs for every main and supplementary figure
+│   ├── tables/                      # Full statistical output tables (14 CSVs)
+│   └── publication_tables/          # Formatted submission tables (Main Tables 1–2, Supp Tables 1–3)
+├── reproduce_all.sh                 # End-to-end reproduction script (stats, tables, and figures)
+├── LICENSE                          # MIT License (code)
+└── README.md
+```
+
+---
+
+## Quick Reproduction
+
+### 1. Verify Data & Log Integrity
+
+```bash
+shasum -a 256 -c results/SHA256SUMS.txt
+```
+
+### 2. Reproduce All Statistical Tables & Source Data (from Raw JSONL Logs)
+
+Requires Python 3 (standard library only for statistical extraction; no external Python packages needed) and R (≥ 4.3 with `dplyr`, `tidyr`, `readr`, `ggplot2`, `scales`, `patchwork`, `ggrepel`, `ggridges`, `cowplot`, `ragg`, `magick`).
+
+```bash
+# Run complete statistical extraction (2,000x percentile bootstrap, seed = 2026)
+python3 scripts/analysis/01_run_full_statistical_analysis.py
+
+# Run exact non-parametric inference (McNemar, Wilcoxon signed-rank, Spearman, BH-FDR)
+Rscript scripts/analysis/02_exact_hypothesis_tests.R
+
+# Build supplementary figure source datasets (error architecture, 6-D radar, 8 subspecialties)
+python3 scripts/analysis/03_prepare_supplementary_data.py
+python3 scripts/analysis/05_prepare_figS1_v2_data.py
+
+# Generate formatted publication CSV tables
+python3 scripts/analysis/EU_generate_tables.py
+```
+
+Or run the full pipeline (statistics + tables + all 10 publication figures) in one command:
+
+```bash
+bash reproduce_all.sh
+```
+
+### 3. Re-Run Live API Evaluations (Optional)
+
+API keys are read exclusively from environment variables (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, or `OPENROUTER_API_KEY`). No credentials are stored in this repository.
+
+```bash
+# Example: evaluate a single model on the 532-item prospective core
+export ANTHROPIC_API_KEY="your_key_here"
+python3 scripts/evaluation/run_apccc_eval.py \
+  --input data/benchmark_packs/01_main_dual_cancer_prospective_532.jsonl \
+  --provider anthropic \
+  --model claude-opus-5-6 \
+  --mode single \
+  --workers 8 \
+  --output results/custom_run.jsonl
+```
+
+---
+
+## Data Provenance & Ethics
+
+- All expert voting distributions were extracted from publicly published aggregate consensus reports of APCCC (2015–2026), APCCC Diagnostics 2025, APCCC-NL 2026, APAC APCS 2025, and St. Gallen 2025. No individual patient data or copyrighted full-text journal PDFs are redistributed in this repository.
+- Institutional review board approval and informed consent were not required because the study analysed published aggregate consensus voting statistics only.
+
+## Funding
+
+Supported by the Scientific Research Project of Anhui Provincial Health Commission (Grant No. `AHWJ:2025BAd20016`).
+
+## Contact
+
+Corresponding author: **Shanghu Wang, MD, PhD** (`wangshanghu@mail.ustc.edu.cn`), Department of Radiation Therapy, Anhui Chest Hospital, Hefei, Anhui 230026, China.

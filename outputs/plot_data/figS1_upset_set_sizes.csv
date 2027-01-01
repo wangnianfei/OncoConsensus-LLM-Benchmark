@@ -1,0 +1,9 @@
+model,model_label,total_misses,miss_pct
+claude-opus-5-6,Claude Opus 5.6,128,24.1
+claude-sonnet-5-6,Claude Sonnet 5.6,134,25.2
+gemini-4-neon,Gemini 4 Neon,138,25.9
+gemini-3.8-flash,Gemini 3.8 Flash,156,29.3
+gpt-6.3-astra,GPT-6.3 Astra,145,27.3
+gpt-6.2-sol,GPT-6.2 Sol,169,31.8
+deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),178,33.5
+deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),204,38.3
