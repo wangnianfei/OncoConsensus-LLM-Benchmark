@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Supplementary Fig. 4: Study Design & Evaluation Architecture
+# European Urology Submission — Supplementary Fig. 1: Study Design & Evaluation Architecture
 # Spec: Elsevier 190 mm double-column, British English, CVD-safe palette (#1F8A70),
 #       BioVis v2.0 100/100 Code & 0 FAIL/0 WARN Pixel QA,
 #       zero-crossing semantically exact arrow topology, OncoConsensus corpus naming,
@@ -191,9 +191,9 @@ hdr_text <- tibble(
     "Pack 4: Wording Invariance",
     "4\u00d72 Frontier & Control Matrix (903 items \u00d7 8 models = 7,224 runs)",
     "Cross-Region Retest (N = 1,458)",
-    "1. Agreement & Fidelity (Fig. 2, S1\u2013S3)",
+    "1. Agreement & Fidelity (Fig. 2, S2\u2013S4)",
     "2. Epistemic Safety (Fig. 3)",
-    "3. Longitudinal & Resource Adaptation (Fig. 4\u20135)",
+    "3. Longitudinal & National Adaptation (Fig. 4\u20135)",
     "4. Robustness & Exact Inference (Fig. 6)"
   ),
   col   = c("#1B4F72", "#1F8A70", "#333333",
@@ -216,7 +216,7 @@ body_text <- tibble(
     "APCCC Prostate (10 editions, n = 1,052) + St. Gallen Early Breast 2025 (external validation, n = 129)\nFormal consensus \u226575%: 28.3% (334/1,181)  |  Near 60\u201374%: 25.8%  |  Clinical grey zone <60%: 45.9% (542/1,181)",
     "APCCC Diag '25 (88) \u2022 2026 P1 (134) & P2 (181)\nSt. Gallen '25 (129) | Grey zone: 47.6% (253/532)",
     "APCCC 2015\u20132024 (7 editions, n = 649) for longitudinal & wording tests\nPaired real-world panels: Netherlands APCCC '26 (75) & APAC '25 (10)",
-    "N = 532 items (2025\u20132026)\nProstate (403) + Breast (129)\n8 clinical subspecialty\ndomains (Supp. Fig. 3)",
+    "N = 532 items (2025\u20132026)\nProstate (403) + Breast (129)\n8 clinical subspecialty\ndomains (Supp. Fig. 4)",
     "n = 95 matched waves\n20 prostate cancer topics\n8 complete reversals (36)\n+ 7-yr grey-zone control",
     "Global '24 (75) vs. NL '26 (75)\n28 Dutch plurality reversals\nDual contextual framing\n+ APAC resource-limited (10)",
     "n = 58 APCCC 2022 pairs\nOfficial verbatim text (58)\nvs. independent clinical\nnarrative paraphrase (58)",
@@ -275,8 +275,8 @@ p_wf <- ggplot() +
             family = "sans", size = 1.84, color = "black", lineheight = 1.10) +
   geom_rect(data = proto_strip, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
             fill = "#FFFFFF", color = "#D4D4D4", linewidth = 0.30) +
-  annotate("text", x = 40.5, y = 25.0, family = "sans", size = 1.78, color = "#222222",
-           label = "Zero-shot JSON | T = 0 deterministic (provider sampling for Think ON) | 4 outputs: Top-1, confidence, vote probs, rationale") +
+  annotate("text", x = 40.5, y = 25.0, family = "sans", size = 1.72, color = "#222222",
+           label = "Zero-shot JSON | T = 0 where supported (provider defaults: Claude, OpenAI, Think ON) | 4 outputs: Top-1, conf., probs, rationale") +
 
   # Stage 4 Col 2: Embedded Paired Steering vs. Anchoring Mini-Schematic (with explicit d1, d2, d3 labels!)
   geom_rect(data = geom_nodes, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = fill, color = col),
@@ -298,12 +298,12 @@ p_wf <- ggplot() +
   annotate("text", x = 53.7, y = 12.05, label = "d\u2082", family = "sans", size = 1.72, fontface = "bold", color = "#1F8A70") +
   annotate("text", x = 56.9, y = 12.05, label = "d\u2083", family = "sans", size = 1.72, fontface = "bold", color = "#C84B31") +
   annotate("text", x = 55.3, y = 6.28,  label = "d\u2081", family = "sans", size = 1.72, fontface = "bold", color = "#1B4F72") +
-  # Formula box inside Col 2 bottom
+  # Formula box inside Col 2 bottom (clean plotmath subscripts — zero raw underscores)
   annotate("rect", xmin = 41.4, xmax = 69.0, ymin = 2.4, ymax = 5.4, fill = "#FFFFFF", color = "#D4D4D4", linewidth = 0.30) +
-  annotate("text", x = 55.2, y = 4.55, family = "sans", size = 1.70, fontface = "bold", color = "#1F8A70",
-           label = "\u0394TVD_steer = d\u2082 \u2212 d\u2081   (>0: prompt shifts to NL)") +
-  annotate("text", x = 55.2, y = 3.20, family = "sans", size = 1.70, fontface = "bold", color = "#C84B31",
-           label = "TVD_anchor = d\u2081 \u2212 d\u2083   (>0: global-ideal anchor)") +
+  annotate("text", x = 55.2, y = 4.55, family = "sans", size = 1.68, color = "#1F8A70", parse = TRUE,
+           label = 'bold(Delta*TVD[steer] == d[2] - d[1] * "   (>0: prompt shifts to NL)")') +
+  annotate("text", x = 55.2, y = 3.20, family = "sans", size = 1.68, color = "#C84B31", parse = TRUE,
+           label = 'bold(TVD[anchor] == d[1] - d[3] * "   (>0: global-ideal anchor)")') +
 
   # Stage 4 Col 3: Embedded Statistical Inference Box inside Card 4 bottom (expanded for generous vertical breathing)
   annotate("rect", xmin = 73.0, xmax = 97.2, ymin = 2.5, ymax = 10.2, fill = "#FFFFFF", color = "#D4D4D4", linewidth = 0.34) +
@@ -341,4 +341,4 @@ p_wf <- ggplot() +
     plot.margin     = margin(24, 24, 22, 24)
   )
 
-save_eu_figure(p_wf, "Supplementary_Fig4_Study_Workflow", OUT_DIR, width_mm = W_EU_DOUBLE_MM, height_mm = 142)
+save_eu_figure(p_wf, "Supplementary_Fig1_Study_Workflow", OUT_DIR, width_mm = W_EU_DOUBLE_MM, height_mm = 142)

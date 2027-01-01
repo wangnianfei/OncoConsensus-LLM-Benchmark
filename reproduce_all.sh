@@ -23,10 +23,10 @@ for script in \
   scripts/figures/EU_Fig4_Longitudinal_Paradigm_Shifts.R \
   scripts/figures/EU_Fig5_Ideal_vs_RealWorld_Anchoring.R \
   scripts/figures/EU_Fig6_CrossCancer_Wording_Robustness.R \
-  scripts/figures/EU_SuppFig1_MultiModel_Error_Architecture.R \
-  scripts/figures/EU_SuppFig2_Radar_6D_Model_Profiles.R \
-  scripts/figures/EU_SuppFig3_Subspecialty_Domain_Heatmap.R \
-  scripts/figures/EU_SuppFig4_Study_Workflow.R; do
+  scripts/figures/EU_SuppFig1_Study_Workflow.R \
+  scripts/figures/EU_SuppFig2_MultiModel_Error_Architecture.R \
+  scripts/figures/EU_SuppFig3_Radar_6D_Model_Profiles.R \
+  scripts/figures/EU_SuppFig4_Subspecialty_Domain_Heatmap.R; do
   echo "  -> $script"
   Rscript "$script"
 done

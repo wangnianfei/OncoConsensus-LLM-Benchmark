@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Supplementary Fig. 2: 6-Dimensional Capability Radar Profiles (4x2 Matrix)
+# European Urology Submission — Supplementary Fig. 3: 6-Dimensional Capability Radar Profiles (4x2 Matrix)
 # Spec: Elsevier 190 mm double-column, British English (normalised), straight-edge Cartesian hex radar, 500 DPI TIFF
 
 source("scripts/figures/design_tokens_EU.R")
@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
   library(ggh4x)
 })
 
-PLOT_DIR <- "outputs/plot_data"
+PLOT_DIR <- "/Users/wangnianfei/Desktop/VULT/Publication_Analysis/plot_data"
 OUT_DIR  <- "outputs/figures/supplementary"
 
 rad <- read_csv(file.path(PLOT_DIR, "figS2_radar_6d_profiles.csv"), show_col_types = FALSE)
@@ -134,4 +134,4 @@ figS2_eu <- ggplot(rad, aes(x = x, y = y, group = facet_f)) +
     plot.margin = margin(6, 8, 6, 8)
   )
 
-save_eu_figure(figS2_eu, "Supplementary_Fig2_Radar_6D_Model_Profiles", OUT_DIR, width_mm = W_EU_DOUBLE_MM, height_mm = 142)
+save_eu_figure(figS2_eu, "Supplementary_Fig3_Radar_6D_Model_Profiles", OUT_DIR, width_mm = W_EU_DOUBLE_MM, height_mm = 142)

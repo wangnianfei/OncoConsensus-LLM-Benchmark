@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Supplementary Fig. 3: Oncology Subspecialty Performance Heatmap (N = 532)
+# European Urology Submission — Supplementary Fig. 4: Oncology Subspecialty Performance Heatmap (N = 532)
 # Spec: Elsevier 190 mm double-column, British English (Radiotherapy), CVD #1F8A70, 500 DPI LZW TIFF + PDF + PNG
 
 source("scripts/figures/design_tokens_EU.R")
@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
   library(patchwork)
 })
 
-PLOT_DIR <- "outputs/plot_data"
+PLOT_DIR <- "/Users/wangnianfei/Desktop/VULT/Publication_Analysis/plot_data"
 OUT_DIR  <- "outputs/figures/supplementary"
 
 hm_df   <- read_csv(file.path(PLOT_DIR, "figS3_subspecialty_heatmap.csv"), show_col_types = FALSE)
@@ -126,4 +126,4 @@ figS3_eu <- (p_top | plot_spacer()) / (p_main | p_right) +
     )
   )
 
-save_eu_figure(figS3_eu, "Supplementary_Fig3_Subspecialty_Domain_Heatmap", OUT_DIR, width_mm = W_EU_DOUBLE_MM, height_mm = 132)
+save_eu_figure(figS3_eu, "Supplementary_Fig4_Subspecialty_Domain_Heatmap", OUT_DIR, width_mm = W_EU_DOUBLE_MM, height_mm = 132)

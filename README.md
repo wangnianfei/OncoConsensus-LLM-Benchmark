@@ -111,6 +111,10 @@ python3 scripts/evaluation/run_apccc_eval.py \
 
 Supported by the Scientific Research Project of Anhui Provincial Health Commission (Grant No. `AHWJ:2025BAd20016`).
 
+## Acknowledgments
+
+We thank Xiangyu Dong, PhD, for technical assistance in executing the primary native-API evaluations.
+
 ## Contact
 
 Corresponding author: **Shanghu Wang, MD, PhD** (`wangshanghu@mail.ustc.edu.cn`), Department of Radiation Therapy, Anhui Chest Hospital, Hefei, Anhui 230026, China.

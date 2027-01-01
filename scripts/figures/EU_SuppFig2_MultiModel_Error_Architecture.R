@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Supplementary Fig. 1: Multi-Model Error Architecture (N = 532)
+# European Urology Submission — Supplementary Fig. 2: Multi-Model Error Architecture (N = 532)
 # Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, zero-void 3-panel layout, 500 DPI LZW TIFF + PDF + PNG
 
 source("scripts/figures/design_tokens_EU.R")
@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
   library(patchwork)
 })
 
-PLOT_DIR <- "outputs/plot_data"
+PLOT_DIR <- "/Users/wangnianfei/Desktop/VULT/Publication_Analysis/plot_data"
 OUT_DIR  <- "outputs/figures/supplementary"
 
 mult_df <- read_csv(file.path(PLOT_DIR, "figS1v2_multiplicity.csv"), show_col_types = FALSE)
@@ -194,4 +194,4 @@ figS1_eu <- (free(top_row, side = "l") / p_c) +
   plot_annotation(tag_levels = "A", tag_prefix = "(", tag_suffix = ")") &
   theme(plot.tag = element_text(face = "bold", size = 10.5, color = "black"))
 
-save_eu_figure(figS1_eu, "Supplementary_Fig1_MultiModel_Error_Architecture", OUT_DIR, width_mm = W_EU_DOUBLE_MM, height_mm = 146)
+save_eu_figure(figS1_eu, "Supplementary_Fig2_MultiModel_Error_Architecture", OUT_DIR, width_mm = W_EU_DOUBLE_MM, height_mm = 146)
