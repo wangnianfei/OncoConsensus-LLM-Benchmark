@@ -84,7 +84,7 @@ for (i in seq_len(length(models) - 1)) {
       jsd_b = round(mean(d2$jsd), 4),
       jsd_diff = round(mean(d1$jsd) - mean(d2$jsd), 4),
       wilcox_jsd_p = w_jsd$p,
-      grey_gap_diff_pp = round(w_gry$mean_diff, 2),
+      grey_gap_diff_pp = round(w_gry$mean_diff, 6),
       wilcox_grey_gap_p = w_gry$p
     )
     idx <- idx + 1

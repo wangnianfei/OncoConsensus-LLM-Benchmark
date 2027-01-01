@@ -11,7 +11,7 @@ Fixes applied over Nature draft:
   2. Adds raw numerators n (%) to Formal Consensus >=75% per Vickers & Assel (Eur Urol 2020).
   3. Eliminates spurious precision (1 decimal for %, 2 decimals for entropy/rho/kappa, 3 decimals for JSD/TVD).
   4. Formats all p-values per Assel et al. (Eur Urol 2019): lowercase p, "<0.001", 3 dec for 0.001–0.009,
-     2 dec for >=0.01, ">0.99" for 1.000; NEVER prints "NS" or raw scientific notation.
+     2 dec for >=0.01 (3 dec for 0.045–0.055), ">0.99" for 1.000; NEVER prints "NS" or raw scientific notation.
   5. Replaces all raw code slugs (claude-opus-5-6, 01_main_prospective_532) with clean publication names.
   6. Uses British English ("normalised", "localised", "panellists") & en-dashes in all 95% CIs.
 """
@@ -96,6 +96,8 @@ def fmt_eu_p(val):
         return f"{x:.3f}"
     if x > 0.99:
         return ">0.99"
+    if 0.045 <= x < 0.055:  # show on which side of 0.05 the value falls
+        return f"{x:.3f}"
     return f"{x:.2f}"
 
 
