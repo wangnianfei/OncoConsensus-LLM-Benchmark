@@ -60,7 +60,7 @@ p_a <- ggplot(t2_ord, aes(y = row_id)) +
   scale_x_continuous(limits = c(0, 219), breaks = c(55, 70, 85, 100), expand = c(0, 0)) +
   scale_y_continuous(limits = c(-0.68, 9.6), expand = c(0, 0)) +
   coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL, title = "Zero-contamination dual-cancer prospective benchmark (N = 532)") +
+  labs(x = NULL, y = NULL, title = "Dual-cancer 2025\u20132026 core benchmark (N = 532)") +
   theme_classic(base_size = 8.0) +
   eu_classic_overrides(8.0) +
   theme(

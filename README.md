@@ -1,6 +1,6 @@
 # OncoConsensus-LLM-Benchmark
 
-**Overconfidence and Covert Hesitation of Frontier Large Language Models in Clinical Grey Zones of Prostate Cancer: A Multi-Year Evaluation Against International Expert Consensus (2015–2026)**
+**Overconfidence of Frontier Large Language Models in Clinical Grey Zones of Prostate Cancer: A Multi-Year Evaluation Against International Expert Consensus (2015–2026)**
 
 Nianfei Wang, Chiyu Sheng, Jian Qi, Shumin Shen, and Shanghu Wang\*
 
@@ -11,15 +11,15 @@ Nianfei Wang, Chiyu Sheng, Jian Qi, Shumin Shen, and Shanghu Wang\*
 `OncoConsensus` is a multi-year, dual-cancer clinical consensus benchmark and reproducibility package evaluating frontier large language models (LLMs) against international multidisciplinary expert panel votes across settled consensus areas and unresolved clinical grey zones.
 
 - **Master Corpus (*N* = 1,181 unique voting items):** 10 editions of the Advanced Prostate Cancer Consensus Conference (APCCC, 2015–2026; *n* = 1,052) plus St. Gallen 2025 Early Breast Cancer Consensus (*n* = 129) for cross-cancer external validation.
-- **Zero-Contamination Prospective Core (*N* = 532):** APCCC Diagnostics 2025 (*n* = 88), APCCC 2026 Part 1 localised (*n* = 134), APCCC 2026 Part 2 metastatic (*n* = 181), and St. Gallen 2025 (*n* = 129).
+- **2025–2026 Core (*N* = 532):** APCCC Diagnostics 2025 (*n* = 88), APCCC 2026 Part 1 localised (*n* = 134), APCCC 2026 Part 2 metastatic (*n* = 181), and St. Gallen 2025 (*n* = 129). These are the most recent items, but training-data exposure cannot be excluded (see [Training cutoffs](#training-cutoffs)). File names containing `prospective_532` refer to this core and are kept so that the SHA-256 manifest stays valid.
 - **4×2 Frontier Model Matrix (7,224 synchronised native-API runs, 31 December 2026 UTC):**
   - **Anthropic:** `claude-opus-5-6` (Flagship) vs `claude-sonnet-5-6` (Balanced)
   - **Google:** `gemini-4-neon` (Flagship) vs `gemini-3.8-flash` (Balanced)
   - **OpenAI:** `gpt-6.3-astra` (Flagship) vs `gpt-6.2-sol` (Balanced)
   - **DeepSeek:** `deepseek-v4-pro` Reasoning ON vs Reasoning OFF (same-weight reasoning ablation)
 - **Stress Tests & Robustness:**
-  - 20 curated longitudinal clinical paradigm reversals (`2015–2026`, *n* = 95 items)
-  - Paired ideal-world vs real-world regional anchoring (`Global APCCC 2024` vs `Netherlands APCCC 2026`, *n* = 75 identical question pairs; plus `APAC APCS 2025` resource-limited subset, *n* = 10)
+  - 20 longitudinal prostate cancer topics, including eight complete reversals (`2015–2026`, *n* = 95 items)
+  - Paired ideal-world vs real-world national adaptation (`Global APCCC 2024` vs `Netherlands APCCC 2026`, *n* = 75 identical question pairs; plus `APAC APCS 2025` resource-limited subset, *n* = 10)
   - Verbatim vs narrative wording invariance (`APCCC 2022`, *n* = 58 paired items)
   - Independent cross-region test–retest replication (`China` vs `Australia`, *N* = 1,458 runs)
 
@@ -39,15 +39,55 @@ OncoConsensus-LLM-Benchmark/
 ├── scripts/
 │   ├── evaluation/                  # Native-API runner (run_apccc_eval.py), analyzer & experiment launcher
 │   ├── analysis/                    # Statistical pipeline (Python + R exact tests + table generator)
-│   └── figures/                     # European Urology 190 mm publication figure scripts (Figs 1–6, Supp Figs 1–4)
+│   └── figures/                     # European Urology 190 mm publication figure scripts (see numbering map below)
 ├── outputs/
 │   ├── plot_data/                   # Tidy source CSVs for every main and supplementary figure
 │   ├── tables/                      # Full statistical output tables (14 CSVs)
-│   └── publication_tables/          # Formatted submission tables (Main Tables 1–2, Supp Tables 1–3)
+│   └── publication_tables/          # Formatted submission tables (see numbering map below)
 ├── reproduce_all.sh                 # End-to-end reproduction script (stats, tables, and figures)
 ├── LICENSE                          # MIT License (code)
 └── README.md
 ```
+
+---
+
+### Numbering Map: Repository Files to Manuscript
+
+Script and CSV names keep their original numbering. They correspond to the manuscript as follows.
+
+| Repository file | Manuscript item |
+| :--- | :--- |
+| `EU_Fig2_Main_Benchmark_4x2.R` | Fig. 1 |
+| `EU_Fig3_GreyZone_Calibration_Reasoning.R` | Fig. 2 |
+| `EU_Fig4_Longitudinal_Paradigm_Shifts.R` | Fig. 3 |
+| `EU_Fig5_Ideal_vs_RealWorld_Anchoring.R` | Fig. 4 |
+| `EU_SuppFig1_Study_Workflow.R` | Supplementary Fig. 1 |
+| `EU_Fig1_Consensus_Landscape.R` | Supplementary Fig. 2 |
+| `EU_SuppFig2_MultiModel_Error_Architecture.R` | Supplementary Fig. 3 |
+| `EU_SuppFig3_Radar_6D_Model_Profiles.R` | Supplementary Fig. 4 |
+| `EU_SuppFig4_Subspecialty_Domain_Heatmap.R` | Supplementary Fig. 5 |
+| `EU_Fig6_CrossCancer_Wording_Robustness.R` | Supplementary Fig. 6 |
+| `Table1_Corpus_Baseline.csv` | Table 1 |
+| `Table2_Prospective_Benchmark_4x2.csv` | Supplementary Table 1 |
+| `Supplementary_Table1_Pairwise_Exact_FDR_Tests.csv` | Supplementary Table 2 |
+| `Supplementary_Table2a_*.csv`, `Supplementary_Table2b_*.csv` | Supplementary Table 3 (Parts A, B) |
+| `Supplementary_Table3a_*.csv`, `Supplementary_Table3b_*.csv` | Supplementary Table 4 (Parts A, B) |
+| `Supplementary_Table5_Posthoc_Sensitivity.csv` | Supplementary Table 5 |
+
+---
+
+## Training Cutoffs
+
+Vendor-stated cutoffs, read from the vendors' own pages on 1 January 2027. Some core sources were published before some of these dates, so the core is described as recent, not contamination-free.
+
+| Model | Stated cutoff | Source |
+| :--- | :--- | :--- |
+| `claude-opus-5-6`, `claude-sonnet-5-6` | October 2026 | [Anthropic](https://support.claude.com/en/articles/8114494-how-up-to-date-is-claudes-training-data) |
+| `gemini-4-neon` | March 2026 (may be less up to date in some domains) | [Google DeepMind](https://deepmind.google/models/model-cards/gemini-4-neon/) |
+| `gemini-3.8-flash` | March 2026 (January 2025 in some domains) | [Google DeepMind](https://deepmind.google/models/model-cards/gemini-3-8-flash/) |
+| `gpt-6.3-astra` | 18 May 2026 | [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.3-astra) |
+| `gpt-6.2-sol` | 1 June 2026 | [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) |
+| `deepseek-v4-pro` | Not stated (model released 24 April 2026) | [DeepSeek](https://fe-static.deepseek.com/chat/transparency/deepseek-V4-model-card-EN.pdf) |
 
 ---
 
@@ -76,6 +116,9 @@ python3 scripts/analysis/05_prepare_figS1_v2_data.py
 
 # Generate formatted publication CSV tables
 python3 scripts/analysis/EU_generate_tables.py
+
+# Post hoc sensitivity analyses (Supplementary Table 5; standard library only)
+python3 scripts/analysis/06_posthoc_sensitivity.py
 ```
 
 Or run the full pipeline (statistics + tables + all 10 publication figures) in one command:
@@ -89,7 +132,7 @@ bash reproduce_all.sh
 API keys are read exclusively from environment variables (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, or `OPENROUTER_API_KEY`). No credentials are stored in this repository.
 
 ```bash
-# Example: evaluate a single model on the 532-item prospective core
+# Example: evaluate a single model on the 532-item 2025–2026 core
 export ANTHROPIC_API_KEY="your_key_here"
 python3 scripts/evaluation/run_apccc_eval.py \
   --input data/benchmark_packs/01_main_dual_cancer_prospective_532.jsonl \

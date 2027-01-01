@@ -493,7 +493,7 @@ def build_main_532_and_cross_cancer():
                 "reasoning_tok_mean": round(statistics.mean(rt_sub), 1) if rt_sub else "",
             })
 
-        # Table S1: Reasoning tokens covert hesitation (models with reasoning_tokens)
+        # Table S1: Reasoning tokens by consensus tier (models with reasoning_tokens)
         rt_items = [x for x in m_items if x["reasoning_tokens"] != "" and x["reasoning_tokens"] > 0]
         if len(rt_items) >= 50:
             by_b = {}
@@ -553,7 +553,7 @@ def build_main_532_and_cross_cancer():
     write_csv(PLOT_DIR / "fig2_main_532_items.csv", list(item_rows[0].keys()), item_rows)
     write_csv(TABLES_DIR / "Table2_Main_Prospective_532_Overview.csv", list(t2_rows[0].keys()), t2_rows)
     write_csv(TABLES_DIR / "Table2b_Main_Prospective_By_Consensus_Tier.csv", list(t2b_rows[0].keys()), t2b_rows)
-    write_csv(TABLES_DIR / "TableS1_Reasoning_Tokens_Covert_Hesitation.csv", list(ts1_rows[0].keys()), ts1_rows)
+    write_csv(TABLES_DIR / "TableS1_Reasoning_Tokens_by_Tier.csv", list(ts1_rows[0].keys()), ts1_rows)
     write_csv(TABLES_DIR / "TableS3_Cross_Cancer_Prostate_vs_Breast.csv", list(ts3_rows[0].keys()), ts3_rows)
     print(f"[OK] Main 532 + Table2 + Table2b + TableS1 + TableS3 written ({len(item_rows)} rows)")
 

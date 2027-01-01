@@ -183,18 +183,18 @@ hdr_text <- tibble(
             16.18,  8.48, 17.95, 17.95),
   label = c(
     "OncoConsensus Multi-Year International Oncology Consensus Corpus (N = 1,181 unique voting items; 2015\u20132026)",
-    "Zero-Contamination Prospective Core (N = 532)",
+    "Recent Core, 2025\u20132026 (N = 532)",
     "Historical Archive (n = 649) & Regional Satellites",
-    "Pack 1: Prospective Core",
+    "Pack 1: 2025\u20132026 Core",
     "Pack 2: Longitudinal Shifts",
     "Pack 3: Ideal vs. Real-World",
     "Pack 4: Wording Invariance",
     "4\u00d72 Frontier & Control Matrix (903 items \u00d7 8 models = 7,224 runs)",
     "Cross-Region Retest (N = 1,458)",
-    "1. Agreement & Fidelity (Fig. 2, S2\u2013S4)",
-    "2. Epistemic Safety (Fig. 3)",
-    "3. Longitudinal & National Adaptation (Fig. 4\u20135)",
-    "4. Robustness & Exact Inference (Fig. 6)"
+    "1. Agreement & Fidelity (Fig. 1, S3\u2013S5)",
+    "2. Epistemic Safety (Fig. 2)",
+    "3. Longitudinal & National Adaptation (Fig. 3\u20134)",
+    "4. Robustness & Exact Inference (Supp. Fig. 6)"
   ),
   col   = c("#1B4F72", "#1F8A70", "#333333",
             "#1F8A70", "#1B4F72", "#C84B31", "#7B3294",
@@ -216,14 +216,14 @@ body_text <- tibble(
     "APCCC Prostate (10 editions, n = 1,052) + St. Gallen Early Breast 2025 (external validation, n = 129)\nFormal consensus \u226575%: 28.3% (334/1,181)  |  Near 60\u201374%: 25.8%  |  Clinical grey zone <60%: 45.9% (542/1,181)",
     "APCCC Diag '25 (88) \u2022 2026 P1 (134) & P2 (181)\nSt. Gallen '25 (129) | Grey zone: 47.6% (253/532)",
     "APCCC 2015\u20132024 (7 editions, n = 649) for longitudinal & wording tests\nPaired real-world panels: Netherlands APCCC '26 (75) & APAC '25 (10)",
-    "N = 532 items (2025\u20132026)\nProstate (403) + Breast (129)\n8 clinical subspecialty\ndomains (Supp. Fig. 4)",
+    "N = 532 items (2025\u20132026)\nProstate (403) + Breast (129)\n8 clinical subspecialty\ndomains (Supp. Fig. 5)",
     "n = 95 matched waves\n20 prostate cancer topics\n8 complete reversals (36)\n+ 7-yr grey-zone control",
     "Global '24 (75) vs. NL '26 (75)\n28 Dutch plurality reversals\nDual contextual framing\n+ APAC resource-limited (10)",
     "n = 58 APCCC 2022 pairs\nOfficial verbatim text (58)\nvs. independent clinical\nnarrative paraphrase (58)",
     "Independent API runs:\nChina vs. Australia\n9 overlapping packs\nT = 0: \u03ba = 0.91\u20131.00\nThink ON: \u03ba = 0.82",
     "Top-1 plurality match & Base-2 JSD\nEntropy Spearman \u03c1 | Co-failure Jaccard\n6-D capability profile & 8 domains",
-    "Grey-zone overconfidence (\u0394OC, \u226580%)\nCovert epistemic hesitation: internal\nreasoning-token fold (Strong \u2192 Grey)",
-    "Recency advantage (8 reversals, 2024\u201326 vs. \u22642022)\nPaired Global '24 vs. NL '26 TVD geometry (n = 75):",
+    "Grey-zone overconfidence (\u0394OC, \u226580%)\nReasoning effort:\nreasoning-token fold (Strong \u2192 Grey)",
+    "Recency difference (8 reversals, 2024\u201326 vs. \u22642022)\nPaired Global '24 vs. NL '26 TVD geometry (n = 75):",
     "Cross-cancer transfer (Prostate vs. Breast, r)\nWording invariance (58 verbatim vs. narrative)\nCross-region test\u2013retest agreement (\u03ba)"
   ),
   sz    = c(2.02, 1.96, 1.96,
@@ -254,7 +254,7 @@ p_wf <- ggplot() +
   geom_rect(data = col1_container, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
             fill = "#FFFFFF", color = "#1B4F72", linewidth = 0.44, linetype = "dashed") +
   annotate("text", x = 25.0, y = 18.6, family = "sans", fontface = "bold", size = 1.94, color = "#1B4F72",
-           label = "Core Prospective Endpoints (Pack 1, N = 532)") +
+           label = "Core Endpoints (Pack 1, N = 532)") +
 
   # Main Card Bodies, Top Accent Stripes & Header Divider Rules
   geom_rect(data = df_body, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = fill, color = color),

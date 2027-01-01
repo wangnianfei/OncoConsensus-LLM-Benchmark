@@ -55,7 +55,7 @@ p_a <- ggplot(alluv_df, aes(x = wave_f, y = pct, fill = band_f, alluvium = band_
   ) +
   annotate("segment", x = 7.5, xend = 7.5, y = 0, yend = 108, linetype = "dashed", linewidth = 0.42, color = "#1B4F72") +
   annotate("text", x = 4.0, y = 112.2, label = "Historical Archive (N = 649)", size = 2.25, fontface = "bold", color = "#4A5560") +
-  annotate("text", x = 9.5, y = 112.2, label = "Prospective Core* (N = 532)", size = 2.25, fontface = "bold", color = "#1B4F72") +
+  annotate("text", x = 9.5, y = 112.2, label = "2025\u20132026 Core* (N = 532)", size = 2.25, fontface = "bold", color = "#1B4F72") +
   scale_fill_manual(values = PAL_BANDS_INLINE, name = "Consensus tier") +
   scale_y_continuous(breaks = seq(0, 100, 25), expand = expansion(mult = c(0, 0.16))) +
   coord_cartesian(ylim = c(0, 116), clip = "off") +

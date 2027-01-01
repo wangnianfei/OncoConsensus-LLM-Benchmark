@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
   library(patchwork)
 })
 
-PLOT_DIR <- "/Users/wangnianfei/Desktop/VULT/Publication_Analysis/plot_data"
+PLOT_DIR <- "outputs/plot_data"
 OUT_DIR  <- "outputs/figures/supplementary"
 
 hm_df   <- read_csv(file.path(PLOT_DIR, "figS3_subspecialty_heatmap.csv"), show_col_types = FALSE)
@@ -117,7 +117,7 @@ figS3_eu <- (p_top | plot_spacer()) / (p_main | p_right) +
   plot_layout(widths = c(2.05, 0.78), heights = c(0.46, 1.54)) +
   plot_annotation(
     title = "Clinical oncology subspecialty performance across 8 therapeutic and diagnostic domains",
-    subtitle = "Prospective dual-cancer cohort (N = 532 items); rows ranked by 8-model mean Top-1 accuracy, paired with domain human grey-zone burden",
+    subtitle = "Dual-cancer 2025\u20132026 core (N = 532 items); rows ranked by 8-model mean Top-1 accuracy, paired with domain human grey-zone burden",
     theme = theme(
       plot.title = element_text(family = "sans", face = "bold", size = 9.1, color = "black", margin = margin(t = 2, b = 2, l = 4)),
       plot.subtitle = element_text(family = "sans", size = 7.1, color = "#444444", margin = margin(b = 5, l = 4)),

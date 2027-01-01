@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Figure 3: Calibration Curve + Gradient Overconfidence Ridgelines + Covert Reasoning
+# European Urology Submission — Figure 3: Calibration Curve + Gradient Overconfidence Ridgelines + Reasoning Effort
 # Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, lowercase p < 0.001 (Assel/Vickers), 500 DPI TIFF
 
 source("scripts/figures/design_tokens_EU.R")
@@ -102,7 +102,7 @@ p_b <- ggplot(grey_df, aes(x = overconf_gap, y = short_f, fill = after_stat(x)))
     legend.text = element_text(size = 6.0)
   )
 
-# --- Panel (C): Covert Epistemic Hesitation (European Urology Assel/Vickers p < 0.001 / p = 0.17 FDR) ---
+# --- Panel (C): Reasoning Effort (European Urology Assel/Vickers p < 0.001 / p = 0.17 FDR) ---
 rt_focus <- c("gemini-4-neon", "gemini-3.8-flash", "deepseek-v4-pro_thinking-on", "gpt-6.3-astra")
 tier_abbr <- c("strong" = "Strong", "consensus" = "Cons.", "near" = "Near", "no" = "Grey")
 
@@ -143,7 +143,7 @@ p_c <- ggplot(rt_df, aes(x = band_short, y = reasoning_tokens, fill = band_short
   labs(
     x = "Human consensus tier (Strong \u226590%, Cons. 75\u201389%, Near 60\u201374%, Grey <60%; N = 532)",
     y = "Reasoning tokens (log\u2081\u2080)",
-    title = "Covert epistemic hesitation: internal reasoning expands 2.3\u00d7\u20135.3\u00d7 in clinical grey zones"
+    title = "Reasoning effort: tokens rise 2.3\u00d7\u20135.3\u00d7 in grey zones in the three full-trace models"
   ) +
   theme_test(base_size = 7.9) +
   eu_box_overrides(7.9) +

@@ -7,7 +7,7 @@ Generates:
   - Editable Microsoft Word .docx files via pandoc (EU_Main_Tables_1_2.docx & EU_Supplementary_Tables_1_3.docx)
 
 Fixes applied over Nature draft:
-  1. Fixes Table 1 Prospective Core year ("2025–2026") & panel voter range ("59–133"; St. Gallen "Up to 75").
+  1. Fixes Table 1 recent-core year ("2025–2026") & panel voter range ("59–133"; St. Gallen "Up to 75").
   2. Adds raw numerators n (%) to Formal Consensus >=75% per Vickers & Assel (Eur Urol 2020).
   3. Eliminates spurious precision (1 decimal for %, 2 decimals for entropy/rho/kappa, 3 decimals for JSD/TVD).
   4. Formats all p-values per Assel et al. (Eur Urol 2019): lowercase p, "<0.001", 3 dec for 0.001–0.009,
@@ -52,7 +52,7 @@ EDITION_DISPLAY = {
 }
 
 PACK_DISPLAY = {
-    "01_main_prospective_532": "Prospective core (2025–2026)",
+    "01_main_prospective_532": "2025–2026 core",
     "02_longitudinal_drift_95": "Longitudinal paradigm shifts",
     "03a_realworld_nl_75": "Netherlands APCCC 2026 (paired)",
     "03b_idealworld_global24_75": "Global APCCC 2024 (paired)",
@@ -140,7 +140,7 @@ for r in t1_raw:
         voters_lbl = "41–133"
         prosp_lbl = "Mixed"
     elif ed == "ALL" and "Prospective Core" in ct:
-        cohort_lbl = "Subtotal: Dual-cancer prospective core"
+        cohort_lbl = "Subtotal: 2025–2026 core"
         yr_lbl = "2025–2026"
         voters_lbl = "59–133ᵃ"
         prosp_lbl = "Core"
@@ -168,14 +168,14 @@ for r in t1_raw:
         "Mean Top-1 support, %": fmt_num(r["mean_top1_pct"], 1),
         "Mean normalised entropy": fmt_num(r["mean_norm_entropy"], 2),
         "Median abstention, %": abst,
-        "Prospective core": prosp_lbl,
+        "2025–2026 core": prosp_lbl,
     })
 
 t1_cols = list(t1_rows[0].keys())
 write_csv_dicts(OUT_DIR / "Table1_Corpus_Baseline.csv", t1_cols, t1_rows)
 
 # ==============================================================================
-# MAIN TABLE 2 — Zero-Contamination Prospective 4x2 Benchmark (N = 532)
+# MAIN TABLE 2 — 2025–2026 Core 4x2 Benchmark (N = 532)
 # ==============================================================================
 t2_raw = read_csv_dicts("Table2_Main_Prospective_532_Overview.csv")
 ts1b = {r["model"]: r for r in read_csv_dicts("TableS1b_Calibration_ExactTests.csv")}
@@ -252,7 +252,7 @@ for r in t2_raw:
         "Model": r["model_label"],
         "Pre-reversal ≤2022, %": fmt_num(lg.get("rev_pre2022_top1_pct"), 1),
         "Post-reversal 2024–2026, %": fmt_num(lg.get("rev_2024_2026_top1_pct"), 1),
-        "Recency advantage, pp": fmt_num(lg.get("recency_advantage_pp"), 1),
+        "Recency difference, pp": fmt_num(lg.get("recency_advantage_pp"), 1),
         "Global 2024 to NL 2026 drop, pp": fmt_num(rw.get("top1_drop_ideal_to_nl_pp"), 1),
         "Steering ΔTVD (FDR p)": f"{fmt_num(rw.get('steering_gain_tvd'), 3)} ({fmt_eu_p(rwx.get('wilcox_steering_fdr'))})",
         "Anchoring TVD (FDR p)": f"{fmt_num(rw.get('anchoring_bias_tvd'), 3)} ({fmt_eu_p(rwx.get('wilcox_anchoring_fdr'))})",
@@ -313,7 +313,7 @@ main_md = "\n".join([
     "\nAPCCC = Advanced Prostate Cancer Consensus Conference; NR = not reported in source publication.  ",
     "ᵃ St. Gallen 2025 convened a 75-member expert consensus panel; per-item integer denominators were omitted for a subset of questions in the published voting tables (reported percentages were complete for all 129 items). Formal consensus combines strong consensus (≥90%) and consensus (75–89%).\n",
     "\n---\n",
-    "**Table 2 – Prospective benchmark performance, distributional fidelity, and clinical grey-zone calibration across the 4×2 model matrix (N = 532)**\n",
+    "**Table 2 – Benchmark performance, distributional fidelity, and clinical grey-zone calibration across the 4×2 model matrix (N = 532)**\n",
     md_table(t2_cols, t2_rows),
     "\nCI = confidence interval (two-sided 95% percentile bootstrap, 2,000 resamples); JSD = Jensen–Shannon divergence (lower indicates closer alignment with human panel vote distributions); pp = percentage points; ρ = two-sided Spearman rank correlation.  ",
     "ᵃ All eight models demonstrated statistically significant verbalised overconfidence within the clinical grey zone (n = 253 items; two-sided one-sample Wilcoxon signed-rank test against zero bias, all *p* < 0.001).\n",
@@ -321,12 +321,12 @@ main_md = "\n".join([
 
 supp_md = "\n".join([
     "# Supplementary Tables — *European Urology* Submission\n",
-    "**Supplementary Table 1 – Pairwise exact statistical comparisons across all 28 model pairs on the prospective core (N = 532)**\n",
+    "**Supplementary Table 1 – Pairwise exact statistical comparisons across all 28 model pairs on the 2025–2026 core (N = 532)**\n",
     md_table(ts1_cols, ts1_rows),
     "\nFDR = Benjamini–Hochberg false discovery rate; JSD = Jensen–Shannon divergence; pp = percentage points. Differences are calculated as Model A minus Model B (negative JSD and overconfidence differences favour Model A). Binary comparisons used two-sided exact McNemar tests; continuous paired comparisons used two-sided paired Wilcoxon signed-rank tests. Exact *p* values are reported per *European Urology* statistical reporting guidelines (Assel et al., *Eur Urol* 2019).\n",
     "\n---\n",
-    "**Supplementary Table 2 – Mechanistic reasoning-token expansion and clinical generalisation stress tests across the 4×2 model matrix**\n",
-    "### Part A – Covert epistemic hesitation: internal reasoning-token expansion by human consensus tier\n",
+    "**Supplementary Table 2 – Reasoning-token use and clinical generalisation stress tests across the 4×2 model matrix**\n",
+    "### Part A – Reasoning effort: reasoning-token use by human consensus tier\n",
     md_table(list(ts2a_rows[0].keys()), ts2a_rows),
     "\n### Part B – Clinical generalisation stress tests: 11-year paradigm reversals and real-world resource adaptation\n",
     md_table(list(ts2b_rows[0].keys()), ts2b_rows),

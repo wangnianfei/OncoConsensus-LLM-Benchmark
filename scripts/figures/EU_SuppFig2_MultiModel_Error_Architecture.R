@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
   library(patchwork)
 })
 
-PLOT_DIR <- "/Users/wangnianfei/Desktop/VULT/Publication_Analysis/plot_data"
+PLOT_DIR <- "outputs/plot_data"
 OUT_DIR  <- "outputs/figures/supplementary"
 
 mult_df <- read_csv(file.path(PLOT_DIR, "figS1v2_multiplicity.csv"), show_col_types = FALSE)
@@ -52,7 +52,7 @@ p_a <- ggplot(mult_df, aes(x = k_f, y = count, fill = band_f)) +
   scale_y_continuous(limits = c(0, 222), breaks = seq(0, 200, 50), expand = expansion(mult = c(0, 0.02))) +
   labs(
     x = "Number of models missing Top-1 (out of 8)",
-    y = "Prospective clinical items (n)",
+    y = "Clinical items (n)",
     title = "Error multiplicity spectrum (N = 532)"
   ) +
   theme_classic(base_size = 7.9) +
@@ -170,7 +170,7 @@ p_c <- ggplot(anat_df, aes(x = count, y = short_f, fill = cat_f)) +
   scale_fill_manual(values = pal_anat, breaks = rev(cat_levels), name = "Miss category") +
   scale_x_continuous(limits = c(0, 278), breaks = seq(0, 200, 50), expand = expansion(mult = c(0, 0.02))) +
   labs(
-    x = "Number of missed prospective items (out of N = 532)",
+    x = "Number of missed items (out of N = 532)",
     y = NULL,
     title = "Per-model miss anatomy: frontier flagships make only 2\u20134 solo errors (<0.8% of corpus)"
   ) +

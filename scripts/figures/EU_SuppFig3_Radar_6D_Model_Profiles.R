@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
   library(ggh4x)
 })
 
-PLOT_DIR <- "/Users/wangnianfei/Desktop/VULT/Publication_Analysis/plot_data"
+PLOT_DIR <- "outputs/plot_data"
 OUT_DIR  <- "outputs/figures/supplementary"
 
 rad <- read_csv(file.path(PLOT_DIR, "figS2_radar_6d_profiles.csv"), show_col_types = FALSE)

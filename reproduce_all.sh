@@ -14,8 +14,9 @@ echo "=== [4/5] Building supplementary datasets and formatted publication tables
 python3 scripts/analysis/03_prepare_supplementary_data.py
 python3 scripts/analysis/05_prepare_figS1_v2_data.py
 python3 scripts/analysis/EU_generate_tables.py
+python3 scripts/analysis/06_posthoc_sensitivity.py
 
-echo "=== [5/5] Rendering European Urology Main Figures (1-6) & Supplementary Figures (1-4) ==="
+echo "=== [5/5] Rendering all publication figures (numbering map in README.md) ==="
 for script in \
   scripts/figures/EU_Fig1_Consensus_Landscape.R \
   scripts/figures/EU_Fig2_Main_Benchmark_4x2.R \
