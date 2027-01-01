@@ -78,7 +78,7 @@ band = {u: t["agreement_band"] for u, t in truth.items()}
 grey = [u for u in U if band[u] not in ("strong", "consensus", "near")]
 strong = [u for u in U if band[u] == "strong"]
 part2 = [u for u in U if cards[u]["edition"] == "APCCC_2026_Part2"]
-assert (len(U), len(grey), len(strong), len(part2)) == (532, 253, 39, 181)
+assert (len(U), len(grey), len(strong), len(part2)) == (532, 251, 41, 181)
 
 # Adjustment covariates for the token-plurality association (ranks of option count and prompt length)
 ADJ = [ranks([cards[u]["num_options"] for u in U]),
@@ -112,8 +112,8 @@ for m in MODELS:
         "pred_minus_actual_share_grey_pp": boot([share[u] for u in grey]),
         "part2_top1_pct": f"{mean([hit[u] for u in part2]):.1f}",
         "part2_grey_overconfidence_pp": f"{mean([conf[u] - truth[u]['top1_percent'] for u in part2 if u in set(grey)]):.1f}",
-        "reasoned_strong_n39": ns if has else "", "reasoned_grey_n253": ng if has else "",
-        "fisher_p": f"{fisher(ns, 39 - ns, ng, 253 - ng):.2g}" if has else "",
+        "reasoned_strong_n41": ns if has else "", "reasoned_grey_n251": ng if has else "",
+        "fisher_p": f"{fisher(ns, 41 - ns, ng, 251 - ng):.2g}" if has else "",
         "rho_tokens_confidence": f"{spearman(list(tok.values()), list(conf.values())):.2f}" if has else "",
         "auc_confidence": f"{auc([-conf[u] for u in U], lab):.2f}",
         "auc_tokens": f"{auc([tok[u] for u in U], lab):.2f}" if has else "",

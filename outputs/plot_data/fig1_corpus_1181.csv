@@ -476,7 +476,7 @@ APCCC_2024_Q7,Prostate Cancer (APCCC),2024,APCCC_2024,1. High-risk localised and
 APCCC_2024_Q8,Prostate Cancer (APCCC),2024,APCCC_2024,1. High-risk localised and locally advanced prostate cancer,3,106,5.66,no,46.0,0.9565,0
 APCCC_2024_Q9,Prostate Cancer (APCCC),2024,APCCC_2024,1. High-risk localised and locally advanced prostate cancer,3,106,5.66,consensus,80.0,0.5579,0
 APCCC_2024_Q10,Prostate Cancer (APCCC),2024,APCCC_2024,1. High-risk localised and locally advanced prostate cancer,3,106,0.94,near,64.76,0.7177,0
-APCCC_2024_Q11,Prostate Cancer (APCCC),2024,APCCC_2024,1. High-risk localised and locally advanced prostate cancer,2,106,0.0,near,74.53,0.8186,0
+APCCC_2024_Q11,Prostate Cancer (APCCC),2024,APCCC_2024,1. High-risk localised and locally advanced prostate cancer,2,106,0.0,consensus,74.53,0.8186,0
 APCCC_2024_Q12,Prostate Cancer (APCCC),2024,APCCC_2024,1. High-risk localised and locally advanced prostate cancer,3,106,17.92,no,43.68,0.9763,0
 APCCC_2024_Q13,Prostate Cancer (APCCC),2024,APCCC_2024,1. High-risk localised and locally advanced prostate cancer,3,106,16.98,near,61.36,0.8105,0
 APCCC_2024_Q14,Prostate Cancer (APCCC),2024,APCCC_2024,1. High-risk localised and locally advanced prostate cancer,3,106,17.92,near,70.11,0.7137,0
@@ -508,7 +508,7 @@ APCCC_2024_Q39,Prostate Cancer (APCCC),2024,APCCC_2024,2. PSA Persistence and Bi
 APCCC_2024_Q40,Prostate Cancer (APCCC),2024,APCCC_2024,2. PSA Persistence and Biochemical Recurrence,3,106,1.89,near,63.46,0.5975,0
 APCCC_2024_Q41,Prostate Cancer (APCCC),2024,APCCC_2024,2. PSA Persistence and Biochemical Recurrence,3,106,22.64,no,50.0,0.839,0
 APCCC_2024_Q42,Prostate Cancer (APCCC),2024,APCCC_2024,2. PSA Persistence and Biochemical Recurrence,3,106,31.13,near,61.64,0.7249,0
-APCCC_2024_Q43,Prostate Cancer (APCCC),2024,APCCC_2024,2. PSA Persistence and Biochemical Recurrence,2,106,0.94,consensus,89.52,0.484,0
+APCCC_2024_Q43,Prostate Cancer (APCCC),2024,APCCC_2024,2. PSA Persistence and Biochemical Recurrence,2,106,0.94,strong,89.52,0.484,0
 APCCC_2024_Q44,Prostate Cancer (APCCC),2024,APCCC_2024,2. PSA Persistence and Biochemical Recurrence,4,106,3.77,near,61.76,0.6744,0
 APCCC_2024_Q45,Prostate Cancer (APCCC),2024,APCCC_2024,2. PSA Persistence and Biochemical Recurrence,2,106,17.92,near,72.41,0.8498,0
 APCCC_2024_Q46,Prostate Cancer (APCCC),2024,APCCC_2024,2. PSA Persistence and Biochemical Recurrence,2,106,16.98,no,52.27,0.9985,0
@@ -572,7 +572,7 @@ APCCC_2024_Q108,Prostate Cancer (APCCC),2024,APCCC_2024,mCRPC,5,106,6.6,consensu
 APCCC_2024_Q109,Prostate Cancer (APCCC),2024,APCCC_2024,mCRPC,5,106,6.6,near,72.73,0.5018,0
 APCCC_2024_Q110,Prostate Cancer (APCCC),2024,APCCC_2024,mCRPC,3,106,6.6,consensus,83.84,0.5034,0
 APCCC_2024_Q111,Prostate Cancer (APCCC),2024,APCCC_2024,mCRPC,5,106,6.6,consensus,87.88,0.3143,0
-APCCC_2024_Q112,Prostate Cancer (APCCC),2024,APCCC_2024,mCRPC,5,106,6.6,near,74.75,0.4545,0
+APCCC_2024_Q112,Prostate Cancer (APCCC),2024,APCCC_2024,mCRPC,5,106,6.6,consensus,74.75,0.4545,0
 APCCC_2024_Q113,Prostate Cancer (APCCC),2024,APCCC_2024,mCRPC,3,106,16.98,no,40.91,0.9882,0
 APCCC_2024_Q114,Prostate Cancer (APCCC),2024,APCCC_2024,mCRPC,3,106,20.75,no,52.38,0.9255,0
 APCCC_2024_Q115,Prostate Cancer (APCCC),2024,APCCC_2024,mCRPC,3,106,11.32,consensus,89.36,0.3676,0
@@ -622,7 +622,7 @@ APCCC_2024_Q159,Prostate Cancer (APCCC),2024,APCCC_2024,6. Side effects,3,106,1.
 APCCC_2024_Q160,Prostate Cancer (APCCC),2024,APCCC_2024,6. Side effects,3,106,0.94,strong,95.24,0.1959,0
 APCCC_2024_Q161,Prostate Cancer (APCCC),2024,APCCC_2024,6. Side effects,3,106,1.89,consensus,75.0,0.6523,0
 APCCC_2024_Q162,Prostate Cancer (APCCC),2024,APCCC_2024,6. Side effects,4,106,2.83,near,70.87,0.594,0
-APCCC_2024_Q163,Prostate Cancer (APCCC),2024,APCCC_2024,6. Side effects,2,106,3.77,no,59.8,0.9721,0
+APCCC_2024_Q163,Prostate Cancer (APCCC),2024,APCCC_2024,6. Side effects,2,106,3.77,near,59.8,0.9721,0
 APCCC_2024_Q164,Prostate Cancer (APCCC),2024,APCCC_2024,6. Side effects,3,106,6.6,no,50.51,0.7984,0
 APCCC_2024_Q165,Prostate Cancer (APCCC),2024,APCCC_2024,6. Side effects,7,106,18.87,no,43.02,0.8147,0
 APCCC_2024_Q166,Prostate Cancer (APCCC),2024,APCCC_2024,6. Side effects,5,106,6.6,no,58.59,0.5957,0
@@ -670,7 +670,7 @@ APCCC_Diag2025_Q19,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,2. How To
 APCCC_Diag2025_Q20,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,2. How To Stage Prostate Cancer,6,59,35.59,near,60.53,0.6783,1
 APCCC_Diag2025_Q21,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,2. How To Stage Prostate Cancer,2,59,11.86,strong,92.31,0.3912,1
 APCCC_Diag2025_Q22,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,2. How To Stage Prostate Cancer,3,59,33.9,no,46.15,0.963,1
-APCCC_Diag2025_Q23,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,2. How To Stage Prostate Cancer,3,59,18.64,consensus,89.58,0.3681,1
+APCCC_Diag2025_Q23,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,2. How To Stage Prostate Cancer,3,59,18.64,strong,89.58,0.3681,1
 APCCC_Diag2025_Q24,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,2. How To Stage Prostate Cancer,3,59,16.95,consensus,83.67,0.5033,1
 APCCC_Diag2025_Q25,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,2. How To Stage Prostate Cancer,3,59,15.25,no,46.0,0.9657,1
 APCCC_Diag2025_Q26,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,2. How To Stage Prostate Cancer,3,59,15.25,near,62.0,0.7553,1
@@ -719,7 +719,7 @@ APCCC_Diag2025_Q68,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,5. Monito
 APCCC_Diag2025_Q69,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,5. Monitoring Metastatic Pc,5,59,10.17,no,39.62,0.7609,1
 APCCC_Diag2025_Q70,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,5. Monitoring Metastatic Pc,5,59,13.56,no,39.22,0.8007,1
 APCCC_Diag2025_Q71,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,5. Monitoring Metastatic Pc,5,59,18.64,no,43.75,0.8315,1
-APCCC_Diag2025_Q72,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,5. Monitoring Metastatic Pc,4,59,11.86,no,59.62,0.7383,1
+APCCC_Diag2025_Q72,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,5. Monitoring Metastatic Pc,4,59,11.86,near,59.62,0.7383,1
 APCCC_Diag2025_Q73,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,5. Monitoring Metastatic Pc,4,59,11.86,no,51.92,0.8098,1
 APCCC_Diag2025_Q74,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,5. Monitoring Metastatic Pc,4,59,11.86,no,40.38,0.8765,1
 APCCC_Diag2025_Q75,Prostate Cancer (APCCC),2025,APCCC_Diagnostics_2025,5. Monitoring Metastatic Pc,3,59,16.95,no,53.06,0.7554,1
@@ -904,7 +904,7 @@ APCCC_2026_Part2_Q142,Prostate Cancer (APCCC),2026,APCCC_2026_Part2,1. Managemen
 APCCC_2026_Part2_Q143,Prostate Cancer (APCCC),2026,APCCC_2026_Part2,1. Management of metastatic hormone-sensitive prostate cancer,4,133,12.03,near,72.65,0.6212,1
 APCCC_2026_Part2_Q144,Prostate Cancer (APCCC),2026,APCCC_2026_Part2,1. Management of metastatic hormone-sensitive prostate cancer,3,133,6.77,no,47.58,0.793,1
 APCCC_2026_Part2_Q145,Prostate Cancer (APCCC),2026,APCCC_2026_Part2,1. Management of metastatic hormone-sensitive prostate cancer,4,133,8.27,no,45.08,0.7434,1
-APCCC_2026_Part2_Q146,Prostate Cancer (APCCC),2026,APCCC_2026_Part2,1. Management of metastatic hormone-sensitive prostate cancer,4,133,10.53,near,74.79,0.5505,1
+APCCC_2026_Part2_Q146,Prostate Cancer (APCCC),2026,APCCC_2026_Part2,1. Management of metastatic hormone-sensitive prostate cancer,4,133,10.53,consensus,74.79,0.5505,1
 APCCC_2026_Part2_Q147,Prostate Cancer (APCCC),2026,APCCC_2026_Part2,1. Management of metastatic hormone-sensitive prostate cancer,4,133,12.03,no,39.32,0.9259,1
 APCCC_2026_Part2_Q148,Prostate Cancer (APCCC),2026,APCCC_2026_Part2,1. Management of metastatic hormone-sensitive prostate cancer,3,133,8.27,no,46.72,0.8817,1
 APCCC_2026_Part2_Q149,Prostate Cancer (APCCC),2026,APCCC_2026_Part2,1. Management of metastatic hormone-sensitive prostate cancer,4,133,9.77,strong,90.0,0.2973,1
@@ -1066,7 +1066,7 @@ StGallen_2025_Main_Q012,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Duct
 StGallen_2025_Main_Q013,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,6,65,0.0,near,61.54,0.644,1
 StGallen_2025_Main_Q014,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,3,0,0.0,no,38.71,0.9872,1
 StGallen_2025_Main_Q015,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,2,64,0.0,strong,100.0,0.0,1
-StGallen_2025_Main_Q016,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,2,67,0.0,no,59.7,0.9727,1
+StGallen_2025_Main_Q016,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,2,67,0.0,near,59.7,0.9727,1
 StGallen_2025_Main_Q017,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,6,4,0.0,no,24.81,0.942,1
 StGallen_2025_Main_Q018,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,3,68,0.0,strong,94.12,0.2407,1
 StGallen_2025_Main_Q019,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,3,65,0.0,no,49.23,0.8696,1
@@ -1155,7 +1155,7 @@ StGallen_2025_Main_Q101,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Olig
 StGallen_2025_Main_Q102,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Oligometastatic breast cancer,3,61,0.0,consensus,75.41,0.5956,1
 StGallen_2025_Main_Q103,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Oligometastatic breast cancer,4,69,0.0,near,68.12,0.6255,1
 StGallen_2025_Main_Q104,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Additional questions,2,66,0.0,consensus,75.76,0.799,1
-StGallen_2025_Main_Q105,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Additional questions,2,68,0.0,consensus,89.71,0.4781,1
+StGallen_2025_Main_Q105,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Additional questions,2,68,0.0,strong,89.71,0.4781,1
 StGallen_2025_Main_Q106,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Additional questions,2,69,0.0,strong,95.65,0.2581,1
 StGallen_2025_Main_Q107,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Additional questions,3,59,0.0,no,49.15,0.9516,1
 StGallen_2025_Live_N1,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Live Consensus Session,2,68,0.0,near,60.3,0.9692,1

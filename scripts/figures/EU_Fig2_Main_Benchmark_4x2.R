@@ -54,13 +54,13 @@ p_a <- ggplot(t2_ord, aes(y = row_id)) +
   annotate("text", x = 2,   y = 9.08, label = "Model (4\u00d72 matrix)", hjust = 0, fontface = "bold", size = 2.30) +
   annotate("text", x = 77,  y = 9.08, label = "Agreement (%, 95% CI)", hjust = 0.5, fontface = "bold", size = 2.30) +
   annotate("text", x = 110, y = 9.08, label = "Overall Top-1 (N = 532)", hjust = 0, fontface = "bold", size = 2.20, color = "#C84B31") +
-  annotate("text", x = 148, y = 9.08, label = "Consensus \u226575% (n = 144)", hjust = 0, fontface = "bold", size = 2.20, color = "#1B4F72") +
+  annotate("text", x = 148, y = 9.08, label = "Consensus \u226575% (n = 145)", hjust = 0, fontface = "bold", size = 2.20, color = "#1B4F72") +
   annotate("text", x = 192, y = 9.08, label = "Mean JSD", hjust = 0.5, fontface = "bold", size = 2.20) +
   annotate("text", x = 210, y = 9.08, label = "Entropy \u03c1", hjust = 0.5, fontface = "bold", size = 2.20) +
   annotate("point", x = 4, y = -0.32, shape = 22, size = 2.05, fill = "#C84B31", color = "black", stroke = 0.36) +
   annotate("text",  x = 8, y = -0.32, label = "Overall Top-1 (N = 532)", hjust = 0, size = 2.05, color = "black") +
   annotate("point", x = 112, y = -0.32, shape = 21, size = 2.05, fill = "#1B4F72", color = "black", stroke = 0.36) +
-  annotate("text",  x = 116, y = -0.32, label = "Formal Consensus \u226575% (n = 144)", hjust = 0, size = 2.05, color = "black") +
+  annotate("text",  x = 116, y = -0.32, label = "Formal Consensus \u226575% (n = 145)", hjust = 0, size = 2.05, color = "black") +
   scale_x_continuous(limits = c(0, 219), breaks = c(55, 70, 85, 100), expand = c(0, 0)) +
   scale_y_continuous(limits = c(-0.68, 9.6), expand = c(0, 0)) +
   coord_cartesian(clip = "off") +

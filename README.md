@@ -12,6 +12,7 @@ Nianfei Wang, Chiyu Sheng, Jian Qi, Shumin Shen, and Shanghu Wang\*
 
 - **Master Corpus (*N* = 1,181 unique voting items):** 10 editions of the Advanced Prostate Cancer Consensus Conference (APCCC, 2015–2026; *n* = 1,052) plus St. Gallen 2025 Early Breast Cancer Consensus (*n* = 129) for cross-cancer external validation.
 - **2025–2026 Core (*N* = 532):** APCCC Diagnostics 2025 (*n* = 88), APCCC 2026 Part 1 localised (*n* = 134), APCCC 2026 Part 2 metastatic (*n* = 181), and St. Gallen 2025 (*n* = 129). These are the most recent items, but training-data exposure cannot be excluded (see [Training cutoffs](#training-cutoffs)). File names containing `prospective_532` refer to this core and are kept so that the SHA-256 manifest stays valid.
+- **Consensus tiers:** strong (≥90%), consensus (75–89%), near (60–74%), and grey zone (<60%), assigned after rounding the plurality vote share to the nearest integer, as in APCCC reports (so 74.79% counts as 75%). `top1_percent` keeps the unrounded value. APCCC 2026 Part 2 includes two terminology questions (Q314–Q315) from an additional panellist survey; APCCC 2024 excludes Q128, which the organisers deleted.
 - **4×2 Frontier Model Matrix (7,224 synchronised native-API runs, 31 December 2026 UTC):**
   - **Anthropic:** `claude-opus-5-6` (Flagship) vs `claude-sonnet-5-6` (Balanced)
   - **Google:** `gemini-4-neon` (Flagship) vs `gemini-3.8-flash` (Balanced)

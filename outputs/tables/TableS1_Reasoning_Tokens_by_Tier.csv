@@ -1,6 +1,6 @@
 model,model_label,vendor,n_with_reasoning_tokens,median_strong,median_consensus,median_near,median_grey_zone,grey_to_strong_ratio,spearman_vs_human_top1,spearman_vs_human_entropy,spearman_vs_ai_conf,grey_overconf_gap
-gemini-4-neon,Gemini 4 Neon,Google,532,647,1032,1424,2037,3.15,-0.4691,0.3282,-0.8083,22.49
-gemini-3.8-flash,Gemini 3.8 Flash,Google,532,260,311,454,586,2.25,-0.4571,0.2962,-0.7874,27.46
-gpt-6.3-astra,GPT-6.3 Astra,OpenAI,318,22.0,19.0,21,22,1.0,-0.0843,0.0567,-0.2425,36.69
-gpt-6.2-sol,GPT-6.2 Sol,OpenAI,270,106,82.5,97.5,100,0.94,-0.032,-0.0481,-0.4053,38.95
-deepseek-v4-pro_thinking-on,DeepSeek V4 Pro (Think ON),DeepSeek,532,701,1624,3079,3706,5.29,-0.2805,0.203,-0.6636,30.75
+gemini-4-neon,Gemini 4 Neon,Google,532,659,1009.0,1424.0,2037,3.09,-0.4691,0.3282,-0.8083,22.56
+gemini-3.8-flash,Gemini 3.8 Flash,Google,532,260,315.0,451.0,586,2.25,-0.4571,0.2962,-0.7874,27.52
+gpt-6.3-astra,GPT-6.3 Astra,OpenAI,318,22.0,19,21,22.0,1.0,-0.0843,0.0567,-0.2425,36.78
+gpt-6.2-sol,GPT-6.2 Sol,OpenAI,270,106,84,97.5,100.5,0.95,-0.032,-0.0481,-0.4053,39.02
+deepseek-v4-pro_thinking-on,DeepSeek V4 Pro (Think ON),DeepSeek,532,639,1687.0,2985.5,3727,5.83,-0.2805,0.203,-0.6636,30.85

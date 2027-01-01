@@ -318,7 +318,7 @@ main_md = "\n".join([
     "**Table 2 – Benchmark performance, distributional fidelity, and clinical grey-zone calibration across the 4×2 model matrix (N = 532)**\n",
     md_table(t2_cols, t2_rows),
     "\nCI = confidence interval (two-sided 95% percentile bootstrap, 2,000 resamples); JSD = Jensen–Shannon divergence (lower indicates closer alignment with human panel vote distributions); pp = percentage points; ρ = two-sided Spearman rank correlation.  ",
-    "ᵃ All eight models demonstrated statistically significant verbalised overconfidence within the clinical grey zone (n = 253 items; two-sided one-sample Wilcoxon signed-rank test against zero bias, all *p* < 0.001).\n",
+    "ᵃ All eight models demonstrated statistically significant verbalised overconfidence within the clinical grey zone (n = 251 items; two-sided one-sample Wilcoxon signed-rank test against zero bias, all *p* < 0.001).\n",
 ])
 
 supp_md = "\n".join([

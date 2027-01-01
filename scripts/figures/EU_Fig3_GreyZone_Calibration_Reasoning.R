@@ -86,7 +86,7 @@ p_b <- ggplot(grey_df, aes(x = overconf_gap, y = short_f, fill = after_stat(x)))
   scale_x_continuous(breaks = seq(-20, 60, 20)) +
   coord_cartesian(xlim = c(-22, 97), clip = "off") +
   labs(
-    x = "Overconfidence error: AI conf. \u2212 Human Top-1 (pp, n = 253)",
+    x = "Overconfidence error: AI conf. \u2212 Human Top-1 (pp, n = 251)",
     y = NULL,
     title = "Grey-zone overconfidence distribution (% \u226580% conf.)"
   ) +
@@ -111,15 +111,15 @@ rt_df <- items %>%
   mutate(
     band_short = factor(tier_abbr[agreement_band], levels = unname(tier_abbr[BAND_LEVELS])),
     facet_lab = case_when(
-      model == "gemini-4-neon" ~ "Gemini 4 Neon\n3.15\u00d7 | \u03c1 = \u22120.47, p < 0.001",
+      model == "gemini-4-neon" ~ "Gemini 4 Neon\n3.09\u00d7 | \u03c1 = \u22120.47, p < 0.001",
       model == "gemini-3.8-flash" ~ "Gemini 3.8 Flash\n2.25\u00d7 | \u03c1 = \u22120.46, p < 0.001",
-      model == "deepseek-v4-pro_thinking-on" ~ "DeepSeek V4 (Think ON)\n5.29\u00d7 | \u03c1 = \u22120.28, p < 0.001",
+      model == "deepseek-v4-pro_thinking-on" ~ "DeepSeek V4 (Think ON)\n5.83\u00d7 | \u03c1 = \u22120.28, p < 0.001",
       model == "gpt-6.3-astra" ~ "GPT-6.3 Astra (default)\n1.00\u00d7 | \u03c1 = \u22120.08, p = 0.17"
     ),
     facet_f = factor(facet_lab, levels = c(
-      "Gemini 4 Neon\n3.15\u00d7 | \u03c1 = \u22120.47, p < 0.001",
+      "Gemini 4 Neon\n3.09\u00d7 | \u03c1 = \u22120.47, p < 0.001",
       "Gemini 3.8 Flash\n2.25\u00d7 | \u03c1 = \u22120.46, p < 0.001",
-      "DeepSeek V4 (Think ON)\n5.29\u00d7 | \u03c1 = \u22120.28, p < 0.001",
+      "DeepSeek V4 (Think ON)\n5.83\u00d7 | \u03c1 = \u22120.28, p < 0.001",
       "GPT-6.3 Astra (default)\n1.00\u00d7 | \u03c1 = \u22120.08, p = 0.17"
     ))
   )
@@ -143,7 +143,7 @@ p_c <- ggplot(rt_df, aes(x = band_short, y = reasoning_tokens, fill = band_short
   labs(
     x = "Human consensus tier (Strong \u226590%, Cons. 75\u201389%, Near 60\u201374%, Grey <60%; N = 532)",
     y = "Reasoning tokens (log\u2081\u2080)",
-    title = "Reasoning effort: tokens rise 2.3\u00d7\u20135.3\u00d7 in grey zones in the three full-trace models"
+    title = "Reasoning effort: tokens rise 2.3\u00d7\u20135.8\u00d7 in grey zones in the three full-trace models"
   ) +
   theme_test(base_size = 7.9) +
   eu_box_overrides(7.9) +

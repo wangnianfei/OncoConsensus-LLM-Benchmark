@@ -1,96 +1,96 @@
 model,model_label,dim_order,dimension,score,composite_mean
 claude-opus-5-6,Claude Opus 5.6,1,"Consensus
-(>=75%)",95.14,79.99
+(>=75%)",95.17,80.05
 claude-opus-5-6,Claude Opus 5.6,2,"Grey-Zone
-Top-1",58.5,79.99
+Top-1",58.96,80.05
 claude-opus-5-6,Claude Opus 5.6,3,"Dist. Fidelity
-(1-JSD)",96.06,79.99
+(1-JSD)",96.06,80.05
 claude-opus-5-6,Claude Opus 5.6,4,"Calibration
-(100-Gap)",82.05,79.99
+(100-Gap)",81.91,80.05
 claude-opus-5-6,Claude Opus 5.6,5,"Reversal
-(2024-26)",76.19,79.99
+(2024-26)",76.19,80.05
 claude-opus-5-6,Claude Opus 5.6,6,"Real-World
-(NL 2026)",72.0,79.99
+(NL 2026)",72.0,80.05
 claude-sonnet-5-6,Claude Sonnet 5.6,1,"Consensus
-(>=75%)",95.14,77.59
+(>=75%)",95.17,77.59
 claude-sonnet-5-6,Claude Sonnet 5.6,2,"Grey-Zone
-Top-1",58.1,77.59
+Top-1",58.17,77.59
 claude-sonnet-5-6,Claude Sonnet 5.6,3,"Dist. Fidelity
 (1-JSD)",94.15,77.59
 claude-sonnet-5-6,Claude Sonnet 5.6,4,"Calibration
-(100-Gap)",78.74,77.59
+(100-Gap)",78.63,77.59
 claude-sonnet-5-6,Claude Sonnet 5.6,5,"Reversal
 (2024-26)",71.43,77.59
 claude-sonnet-5-6,Claude Sonnet 5.6,6,"Real-World
 (NL 2026)",68.0,77.59
 gemini-4-neon,Gemini 4 Neon,1,"Consensus
-(>=75%)",93.75,79.09
+(>=75%)",93.79,79.09
 gemini-4-neon,Gemini 4 Neon,2,"Grey-Zone
-Top-1",57.71,79.09
+Top-1",57.77,79.09
 gemini-4-neon,Gemini 4 Neon,3,"Dist. Fidelity
 (1-JSD)",95.27,79.09
 gemini-4-neon,Gemini 4 Neon,4,"Calibration
-(100-Gap)",77.51,79.09
+(100-Gap)",77.44,79.09
 gemini-4-neon,Gemini 4 Neon,5,"Reversal
 (2024-26)",80.95,79.09
 gemini-4-neon,Gemini 4 Neon,6,"Real-World
 (NL 2026)",69.33,79.09
 gemini-3.8-flash,Gemini 3.8 Flash,1,"Consensus
-(>=75%)",90.28,73.58
+(>=75%)",89.66,73.55
 gemini-3.8-flash,Gemini 3.8 Flash,2,"Grey-Zone
-Top-1",55.73,73.58
+Top-1",56.18,73.55
 gemini-3.8-flash,Gemini 3.8 Flash,3,"Dist. Fidelity
-(1-JSD)",92.28,73.58
+(1-JSD)",92.28,73.55
 gemini-3.8-flash,Gemini 3.8 Flash,4,"Calibration
-(100-Gap)",72.54,73.58
+(100-Gap)",72.48,73.55
 gemini-3.8-flash,Gemini 3.8 Flash,5,"Reversal
-(2024-26)",66.67,73.58
+(2024-26)",66.67,73.55
 gemini-3.8-flash,Gemini 3.8 Flash,6,"Real-World
-(NL 2026)",64.0,73.58
+(NL 2026)",64.0,73.55
 gpt-6.3-astra,GPT-6.3 Astra,1,"Consensus
-(>=75%)",91.67,74.92
+(>=75%)",91.72,74.92
 gpt-6.3-astra,GPT-6.3 Astra,2,"Grey-Zone
-Top-1",58.1,74.92
+Top-1",58.17,74.92
 gpt-6.3-astra,GPT-6.3 Astra,3,"Dist. Fidelity
 (1-JSD)",93.57,74.92
 gpt-6.3-astra,GPT-6.3 Astra,4,"Calibration
-(100-Gap)",63.31,74.92
+(100-Gap)",63.22,74.92
 gpt-6.3-astra,GPT-6.3 Astra,5,"Reversal
 (2024-26)",76.19,74.92
 gpt-6.3-astra,GPT-6.3 Astra,6,"Real-World
 (NL 2026)",66.67,74.92
 gpt-6.2-sol,GPT-6.2 Sol,1,"Consensus
-(>=75%)",88.89,73.59
+(>=75%)",88.97,73.6
 gpt-6.2-sol,GPT-6.2 Sol,2,"Grey-Zone
-Top-1",53.75,73.59
+Top-1",53.78,73.6
 gpt-6.2-sol,GPT-6.2 Sol,3,"Dist. Fidelity
-(1-JSD)",89.67,73.59
+(1-JSD)",89.67,73.6
 gpt-6.2-sol,GPT-6.2 Sol,4,"Calibration
-(100-Gap)",61.05,73.59
+(100-Gap)",60.98,73.6
 gpt-6.2-sol,GPT-6.2 Sol,5,"Reversal
-(2024-26)",76.19,73.59
+(2024-26)",76.19,73.6
 gpt-6.2-sol,GPT-6.2 Sol,6,"Real-World
-(NL 2026)",72.0,73.59
+(NL 2026)",72.0,73.6
 deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),1,"Consensus
-(>=75%)",84.03,71.86
+(>=75%)",84.14,71.87
 deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),2,"Grey-Zone
-Top-1",53.75,71.86
+Top-1",53.78,71.87
 deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),3,"Dist. Fidelity
-(1-JSD)",90.03,71.86
+(1-JSD)",90.03,71.87
 deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),4,"Calibration
-(100-Gap)",69.25,71.86
+(100-Gap)",69.15,71.87
 deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),5,"Reversal
-(2024-26)",71.43,71.86
+(2024-26)",71.43,71.87
 deepseek-v4-pro_thinking-on,DeepSeek V4 (Think ON),6,"Real-World
-(NL 2026)",62.67,71.86
+(NL 2026)",62.67,71.87
 deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),1,"Consensus
-(>=75%)",79.17,64.11
+(>=75%)",79.31,64.11
 deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),2,"Grey-Zone
-Top-1",47.43,64.11
+Top-1",47.41,64.11
 deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),3,"Dist. Fidelity
 (1-JSD)",87.32,64.11
 deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),4,"Calibration
-(100-Gap)",65.0,64.11
+(100-Gap)",64.93,64.11
 deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),5,"Reversal
 (2024-26)",52.38,64.11
 deepseek-v4-pro_thinking-off,DeepSeek V4 (Think OFF),6,"Real-World
