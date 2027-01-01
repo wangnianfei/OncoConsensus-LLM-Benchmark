@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Figure 2: 4x2 Benchmark Forest Table + Pareto Frontier + 2x2 Vendor Ribbons
-# Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, CVD #1F8A70, 1000 DPI LZW TIFF + PDF + PNG
+# Figure 2: 4x2 Benchmark Forest Table + Pareto Frontier + 2x2 Vendor Ribbons
+# Spec: 190 mm double-column, (A)/(B)/(C) uppercase bold tags, CVD #1F8A70, 1000 DPI LZW TIFF + PDF + PNG
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({

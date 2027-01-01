@@ -1,10 +1,10 @@
 # ==============================================================================
-# OncoConsensus Oncology AI Benchmark — European Urology (Elsevier/EAU) Design System
+# OncoConsensus Oncology AI Benchmark — Figure Design System
 # Single source of truth across Figures 1–6 & Supplementary Figures 1–3
 # Compliance:
-#   - Elsevier Artwork Spec: 190 mm exact double-column print width (90 / 140 / 190 mm)
+#   - Figure size: 190 mm exact double-column print width (90 / 140 / 190 mm)
 #   - Tri-format export: Vector PDF (cairo_pdf, embedded sans-serif Arial/Helvetica) +
-#                        1000 DPI LZW-compressed TIFF (Elsevier combination artwork spec) +
+#                        1000 DPI LZW-compressed TIFF (print quality) +
 #                        300 DPI PNG (visual review & BioVis v2.0 pixel QA)
 #   - House Style: Uppercase bold (A), (B), (C), (D) subpanel tags; lowercase italic p;
 #                  British English typography; CVD-vetted Okabe-Ito 4x2 palette (#1F8A70 fix)
@@ -16,7 +16,7 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
-# Exact Elsevier / European Urology physical column widths (mm)
+# Physical column widths (mm)
 W_EU_SINGLE_MM <- 90
 W_EU_MID_MM    <- 140
 W_EU_DOUBLE_MM <- 190
@@ -102,7 +102,7 @@ STRIP_TINT_PLUM  <- "#ECE2F2"
 STRIP_TINT_GREY  <- "#ECEEF1"
 ZEBRA_FILL       <- "#F5F7FA"
 
-# European Urology (Assel, Vickers, Sjoberg et al., Eur Urol 2019) p-value formatter:
+# (Assel, Vickers, Sjoberg et al., Eur Urol 2019) p-value formatter:
 # Lowercase p; <0.001 for very low values; 3 decimals for 0.001..0.009; 2 decimals for >=0.01 (never "NS")
 fmt_eu_p <- function(p) {
   sapply(p, function(x) {
@@ -114,7 +114,7 @@ fmt_eu_p <- function(p) {
   })
 }
 
-# Open L-axis overrides (pair ONLY with theme_classic()) — Elsevier >=6 pt min, 7–8 pt normal
+# Open L-axis overrides (pair ONLY with theme_classic()) — >=6 pt min, 7–8 pt normal
 eu_classic_overrides <- function(base_size = 8.2) {
   theme(
     text              = element_text(family = "sans", color = "black"),
@@ -150,9 +150,9 @@ eu_box_overrides <- function(base_size = 8.2) {
   )
 }
 
-# European Urology Tri-Format Export:
+# Three-Format Export:
 #   1. Vector PDF (cairo_pdf, embedded sans-serif fonts)
-#   2. 1000 DPI LZW-compressed TIFF (Elsevier combination artwork print standard)
+#   2. 1000 DPI LZW-compressed TIFF (print quality)
 #   3. 300 DPI PNG (visual inspection & automated BioVis v2.0 pixel QA)
 save_eu_figure <- function(plot_obj, stem, out_dir, width_mm = W_EU_DOUBLE_MM, height_mm = 136) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)

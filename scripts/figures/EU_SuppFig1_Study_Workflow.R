@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Supplementary Fig. 1: Study design and outcome measures
+# Supplementary Fig. 1: Study design and outcome measures
 # One top-to-bottom flow: corpus -> four question sets -> eight models -> what each set measures.
 # Coordinates are millimetres on a 190 x 104 mm canvas.
 

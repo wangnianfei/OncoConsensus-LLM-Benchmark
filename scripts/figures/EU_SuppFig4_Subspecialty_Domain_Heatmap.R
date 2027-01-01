@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Supplementary Fig. 4: Oncology Subspecialty Performance Heatmap (N = 532)
-# Spec: Elsevier 190 mm double-column, British English (Radiotherapy), CVD #1F8A70, 1000 DPI LZW TIFF + PDF + PNG
+# Supplementary Fig. 4: Oncology Subspecialty Performance Heatmap (N = 532)
+# Spec: 190 mm double-column, British English (Radiotherapy), CVD #1F8A70, 1000 DPI LZW TIFF + PDF + PNG
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({

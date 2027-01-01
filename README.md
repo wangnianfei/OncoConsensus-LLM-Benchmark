@@ -40,7 +40,7 @@ OncoConsensus-LLM-Benchmark/
 ├── scripts/
 │   ├── evaluation/                  # Native-API runner (run_apccc_eval.py), analyzer & experiment launcher
 │   ├── analysis/                    # Statistical pipeline (Python + R exact tests + table generator)
-│   └── figures/                     # European Urology 190 mm publication figure scripts (see numbering map below)
+│   └── figures/                     # 190 mm publication figure scripts (see numbering map below)
 ├── outputs/
 │   ├── plot_data/                   # Tidy source CSVs for every main and supplementary figure
 │   ├── tables/                      # Full statistical output tables (14 CSVs)

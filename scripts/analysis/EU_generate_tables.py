@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-European Urology Submission — Assel, Vickers & Sjoberg (Eur Urol 2019; 2020) Compliant Tables
+Assel, Vickers & Sjoberg (Eur Urol 2019; 2020) Compliant Tables
 Generates:
   - Clean CSVs (2 Main Tables + 3 Supplementary Tables)
   - Single publication Markdown compendium (EU_TABLES_COMPENDIUM.md)
@@ -306,10 +306,10 @@ write_csv_dicts(OUT_DIR / "Supplementary_Table3a_Wording_Invariance.csv", list(t
 write_csv_dicts(OUT_DIR / "Supplementary_Table3b_CrossRegion_Reproducibility.csv", list(ts3b_rows[0].keys()), ts3b_rows)
 
 # ==============================================================================
-# Build European Urology Markdown Compendia + Editable Word (.docx) via pandoc
+# Build Markdown Compendia + Editable Word (.docx) via pandoc
 # ==============================================================================
 main_md = "\n".join([
-    "# Main Tables — *European Urology* Submission\n",
+    "# Main Tables\n",
     "**Table 1 – Baseline characteristics and consensus composition of the OncoConsensus dual-cancer international expert consensus corpus (N = 1,181)**\n",
     md_table(t1_cols, t1_rows),
     "\nAPCCC = Advanced Prostate Cancer Consensus Conference; NR = not reported in source publication.  ",
@@ -322,10 +322,10 @@ main_md = "\n".join([
 ])
 
 supp_md = "\n".join([
-    "# Supplementary Tables — *European Urology* Submission\n",
+    "# Supplementary Tables\n",
     "**Supplementary Table 1 – Pairwise exact statistical comparisons across all 28 model pairs on the 2025–2026 core (N = 532)**\n",
     md_table(ts1_cols, ts1_rows),
-    "\nFDR = Benjamini–Hochberg false discovery rate; JSD = Jensen–Shannon divergence; pp = percentage points. Differences are calculated as Model A minus Model B (negative JSD and overconfidence differences favour Model A). Binary comparisons used two-sided exact McNemar tests; continuous paired comparisons used two-sided paired Wilcoxon signed-rank tests. Exact *p* values are reported per *European Urology* statistical reporting guidelines (Assel et al., *Eur Urol* 2019).\n",
+    "\nFDR = Benjamini–Hochberg false discovery rate; JSD = Jensen–Shannon divergence; pp = percentage points. Differences are calculated as Model A minus Model B (negative JSD and overconfidence differences favour Model A). Binary comparisons used two-sided exact McNemar tests; continuous paired comparisons used two-sided paired Wilcoxon signed-rank tests. Exact *p* values are reported per published statistical reporting guidelines (Assel et al., *Eur Urol* 2019).\n",
     "\n---\n",
     "**Supplementary Table 2 – Reasoning-token use and clinical generalisation stress tests across the 4×2 model matrix**\n",
     "### Part A – Reasoning effort: reasoning-token use by human consensus tier\n",
@@ -346,7 +346,7 @@ supp_md = "\n".join([
 (OUT_DIR / "EU_Supplementary_Tables_1_3.md").write_text(supp_md, encoding="utf-8")
 (OUT_DIR / "EU_TABLES_COMPENDIUM.md").write_text(main_md + "\n\n" + supp_md, encoding="utf-8")
 
-# Convert to editable Word (.docx) using pandoc (Elsevier / European Urology editable table requirement)
+# Convert to editable Word (.docx) using pandoc (editable tables)
 for stem in ("EU_Main_Tables_1_2", "EU_Supplementary_Tables_1_3"):
     subprocess.run(
         ["/opt/homebrew/bin/pandoc", str(OUT_DIR / f"{stem}.md"), "-o", str(OUT_DIR / f"{stem}.docx")],

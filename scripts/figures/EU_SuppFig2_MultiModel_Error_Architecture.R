@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Supplementary Fig. 2: Multi-Model Error Architecture (N = 532)
-# Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, zero-void 3-panel layout, 1000 DPI LZW TIFF + PDF + PNG
+# Supplementary Fig. 2: Multi-Model Error Architecture (N = 532)
+# Spec: 190 mm double-column, (A)/(B)/(C) uppercase bold tags, zero-void 3-panel layout, 1000 DPI LZW TIFF + PDF + PNG
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({

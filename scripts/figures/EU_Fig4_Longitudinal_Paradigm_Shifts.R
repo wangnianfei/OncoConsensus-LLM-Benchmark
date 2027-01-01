@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Figure 4: 11-Year Oncology Paradigm Shifts (2017–2026)
-# Spec: Elsevier 190 mm double-column, (A)/(B) uppercase bold tags, CVD #1F8A70, 1000 DPI LZW TIFF + PDF + PNG
+# Figure 4: 11-Year Oncology Paradigm Shifts (2017–2026)
+# Spec: 190 mm double-column, (A)/(B) uppercase bold tags, CVD #1F8A70, 1000 DPI LZW TIFF + PDF + PNG
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({

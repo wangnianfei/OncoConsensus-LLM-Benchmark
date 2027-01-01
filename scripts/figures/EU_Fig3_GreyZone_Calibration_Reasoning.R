@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# European Urology Submission — Figure 3: Calibration Curve + Gradient Overconfidence Ridgelines + Reasoning Effort
-# Spec: Elsevier 190 mm double-column, (A)/(B)/(C) uppercase bold tags, lowercase p < 0.001 (Assel/Vickers), 1000 DPI TIFF
+# Figure 3: Calibration Curve + Gradient Overconfidence Ridgelines + Reasoning Effort
+# Spec: 190 mm double-column, (A)/(B)/(C) uppercase bold tags, lowercase p < 0.001 (Assel/Vickers), 1000 DPI TIFF
 
 source("scripts/figures/design_tokens_EU.R")
 suppressPackageStartupMessages({
@@ -102,7 +102,7 @@ p_b <- ggplot(grey_df, aes(x = overconf_gap, y = short_f, fill = after_stat(x)))
     legend.text = element_text(size = 6.0)
   )
 
-# --- Panel (C): Reasoning Effort (European Urology Assel/Vickers p < 0.001 / p = 0.17 FDR) ---
+# --- Panel (C): Reasoning Effort (Assel/Vickers p < 0.001 / p = 0.17 FDR) ---
 rt_focus <- c("gemini-4-neon", "gemini-3.8-flash", "deepseek-v4-pro_thinking-on", "gpt-6.3-astra")
 tier_abbr <- c("strong" = "Strong", "consensus" = "Cons.", "near" = "Near", "no" = "Grey")
 
