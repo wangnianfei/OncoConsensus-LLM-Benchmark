@@ -172,7 +172,7 @@ p_c <- ggplot(anat_df, aes(x = count, y = short_f, fill = cat_f)) +
   labs(
     x = "Number of missed items (out of N = 532)",
     y = NULL,
-    title = "Per-model miss anatomy: frontier flagships make only 2\u20134 solo errors (<0.8% of corpus)"
+    title = "Per-model miss anatomy: three proprietary flagships make only 2\u20134 solo errors (<0.8%)"
   ) +
   theme_classic(base_size = 7.9) +
   eu_classic_overrides(7.9) +

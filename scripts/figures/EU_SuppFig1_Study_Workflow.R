@@ -194,7 +194,7 @@ hdr_text <- tibble(
     "1. Agreement & Fidelity (Fig. 1, S3\u2013S5)",
     "2. Epistemic Safety (Fig. 2)",
     "3. Longitudinal & National Adaptation (Fig. 3\u20134)",
-    "4. Robustness & Exact Inference (Supp. Fig. 6)"
+    "4. Robustness & Inference (Supp. Fig. 6)"
   ),
   col   = c("#1B4F72", "#1F8A70", "#333333",
             "#1F8A70", "#1B4F72", "#C84B31", "#7B3294",

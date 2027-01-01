@@ -36,6 +36,25 @@ def spearman(a, b):
         sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
 
 
+def residual(y, xs):
+    """Residual of y after least-squares adjustment for xs (Gram-Schmidt)."""
+    basis = [[1.0] * len(y)]
+    def strip(v):
+        for q in basis:
+            c = sum(a * b for a, b in zip(v, q)) / sum(a * a for a in q)
+            v = [a - c * b for a, b in zip(v, q)]
+        return v
+    for x in xs:
+        basis.append(strip(list(x)))
+    return strip(list(y))
+
+
+def pearson(a, b):
+    ma, mb = mean(a), mean(b)
+    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / sqrt(
+        sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
+
+
 def auc(score, label):
     r, n1 = ranks(score), sum(label)
     return (sum(x for x, y in zip(r, label) if y) - n1 * (n1 + 1) / 2) / (n1 * (len(label) - n1))
@@ -61,6 +80,22 @@ strong = [u for u in U if band[u] == "strong"]
 part2 = [u for u in U if cards[u]["edition"] == "APCCC_2026_Part2"]
 assert (len(U), len(grey), len(strong), len(part2)) == (532, 253, 39, 181)
 
+# Adjustment covariates for the token-plurality association (ranks of option count and prompt length)
+ADJ = [ranks([cards[u]["num_options"] for u in U]),
+       ranks([len(json.dumps([o["label"] for o in cards[u]["options"]]) + cards[u]["prompt_question"]
+                  + cards[u]["clinical_assumptions"]) for u in U])]
+PLUR = residual(ranks([truth[u]["top1_percent"] for u in U]), ADJ)
+reversal = {r["model"]: r for r in csv.DictReader((REPO / "outputs/tables/TableS2_Longitudinal_20_Paradigm_Shifts.csv").open())}
+
+
+def reversal_p(m):
+    """Fisher exact test of Top-1 agreement in post- versus pre-reversal waves."""
+    r = reversal[m]
+    n1, n0 = int(r["rev_2024_2026_n"]), int(r["rev_pre2022_n"])
+    k1, k0 = round(float(r["rev_2024_2026_top1_pct"]) * n1 / 100), round(float(r["rev_pre2022_top1_pct"]) * n0 / 100)
+    return fisher(k1, n1 - k1, k0, n0 - k0)
+
+
 rows = []
 for m in MODELS:
     r = load(REPO / f"results/primary_australia_7224/01_main_prospective_532_single/eval_{m}_single_01_main_prospective_532.jsonl")
@@ -82,6 +117,8 @@ for m in MODELS:
         "rho_tokens_confidence": f"{spearman(list(tok.values()), list(conf.values())):.2f}" if has else "",
         "auc_confidence": f"{auc([-conf[u] for u in U], lab):.2f}",
         "auc_tokens": f"{auc([tok[u] for u in U], lab):.2f}" if has else "",
+        "partial_rho_tokens_plurality": f"{pearson(residual(ranks(list(tok.values())), ADJ), PLUR):.2f}" if has else "",
+        "reversal_fisher_p": f"{reversal_p(m):.2f}",
     })
 with OUT.open("w", newline="") as f:
     w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
