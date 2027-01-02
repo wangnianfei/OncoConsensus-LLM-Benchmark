@@ -32,14 +32,14 @@ Nianfei Wang, Chiyu Sheng, Jian Qi, Shumin Shen, and Shanghu Wang\*
 OncoConsensus-LLM-Benchmark/
 ├── data/
 │   ├── corpus_metadata/             # Master 1,161-item corpus, source checks & 20 curated longitudinal shift groups
-│   ├── csv/                         # Questions, expert votes, and model answers as plain CSV (start here)
+│   ├── csv/                         # Questions, expert votes, model answers, and prompts as plain CSV (start here)
 │   └── benchmark_packs/             # 7 core evaluation JSONL packs + optional full 1,052-item APCCC pack
 ├── results/
 │   ├── primary_australia_7224/      # Immutable anonymised native-API logs (56 JSONL files, 7,224 OK runs)
 │   ├── retest_china_1458/           # Cross-region replication logs (9 JSONL files, 1,458 OK runs)
 │   └── SHA256SUMS.txt               # Cryptographic SHA-256 manifest for all 82 data and log files
 ├── scripts/
-│   ├── evaluation/                  # Native-API runner (run_apccc_eval.py), analyzer & experiment launcher
+│   ├── evaluation/                  # Native-API runner (as executed and general version), analyzer & experiment launcher
 │   ├── analysis/                    # Statistical pipeline (Python + R exact tests + table generator)
 │   └── figures/                     # 190 mm publication figure scripts (see numbering map below)
 ├── outputs/
@@ -76,6 +76,7 @@ Script and CSV names keep their original numbering. They correspond to the manus
 | `Supplementary_Table2a_*.csv`, `Supplementary_Table2b_*.csv` | Supplementary Table 3 (Parts A, B) |
 | `Supplementary_Table3a_*.csv`, `Supplementary_Table3b_*.csv` | Supplementary Table 4 (Parts A, B) |
 | `Supplementary_Table5_Posthoc_Sensitivity.csv` | Supplementary Table 5 |
+| `data/csv/08_longitudinal_questions.csv` | Supplementary Table 6 (reversal questions) |
 
 ---
 
@@ -129,6 +130,9 @@ Rscript scripts/analysis/07_normality_and_small_sample_checks.R
 # Plain CSV tables, and the main results recalculated from them alone
 python3 scripts/analysis/08_build_open_csv.py
 python3 scripts/analysis/09_reproduce_from_csv.py
+
+# Prompts as sent, and the questions behind the consensus reversals
+python3 scripts/analysis/10_build_prompts_and_reversals.py
 ```
 
 Or run the full pipeline (statistics + tables + all 10 publication figures) in one command:
@@ -137,21 +141,38 @@ Or run the full pipeline (statistics + tables + all 10 publication figures) in o
 bash reproduce_all.sh
 ```
 
-### 3. Re-Run Live API Evaluations (Optional)
+### 3. Prompts and Model Calls
 
-API keys are read exclusively from environment variables (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, or `OPENROUTER_API_KEY`). No credentials are stored in this repository.
+- **Exact prompts:** `data/csv/07_prompts_as_sent.csv` holds the full system and user prompt of all 903 question-set entries. All eight configurations received the same text. As a check, the input-token counts logged for both OpenAI models were compared with the token counts of these prompts (`o200k_base`): the difference was 10 tokens in all 1,806 calls.
+- **Code used for the primary runs:** `scripts/evaluation/run_apccc_eval_as_executed.py`. It was rebuilt from the runner and the change file returned with the results; only cost and budget records were removed, and names and default paths changed. `run_apccc_eval.py` is the general runner from which it was derived. It builds the same prompts but calls OpenAI through Chat Completions and uses other output limits and retry rules.
+- **Output limits (tokens):** 4,096 for Claude, GPT, and Gemini 3.8 Flash; 8,192 for Gemini 4 Neon and DeepSeek think-on; 1,024 for DeepSeek think-off.
+- **Retries:** each call was tried once per pass. Only the 173 truncated answers were repeated, with a limit of 24,576 tokens (`ONCO_RETRY_TRUNCATED=1`); nine of them needed a third pass with 32,768 (DeepSeek) or 49,152 tokens (Gemini) (`ONCO_RETRY_LAST_NINE=1` as well). Both settings act only with `--resume`.
+- **Temperature:** 0 for both Gemini models and DeepSeek think-off; not sent for the others. Vendors may change models under the same name, so new runs may not give identical answers.
+
+API keys are read only from environment variables (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`). No credentials are stored in this repository. Live calls are charged by the vendors.
 
 ```bash
-# Example: evaluate a single model on the 532 questions sent for the 2025–2026 core
+# Test the whole path without API calls or keys (built-in mock model, 5 questions)
+bash scripts/evaluation/run_all_paper_experiments.sh smoke mock
+
+# One model on the 532 questions sent for the 2025-2026 core
 export ANTHROPIC_API_KEY="your_key_here"
-python3 scripts/evaluation/run_apccc_eval.py \
-  --input data/benchmark_packs/01_main_dual_cancer_prospective_532.jsonl \
-  --provider anthropic \
-  --model claude-opus-5-6 \
-  --mode single \
-  --workers 8 \
-  --output results/custom_run.jsonl
+python3 scripts/evaluation/run_apccc_eval_as_executed.py \
+  --dataset data/benchmark_packs/01_main_dual_cancer_prospective_532.jsonl \
+  --provider anthropic --model claude-opus-5-6 --workers 8 --resume \
+  --output rerun/claude-opus-5-6_core.jsonl
+
+# All eight configurations on all seven question sets; answers are written to rerun/
+bash scripts/evaluation/run_all_paper_experiments.sh core native
 ```
+
+---
+
+## Questions on Which Expert Opinion Reversed
+
+`data/csv/08_longitudinal_questions.csv` lists all 95 longitudinal questions with the year, the wording sent, every option with its expert share, the most-voted option, and the choice of each model. Filter `trajectory = Complete Reversal` and `used_in_analysis = yes` for the 30 questions on the seven reversal topics.
+
+The authors assigned the label *complete reversal* to topics on which the most-voted answer to the same clinical issue changed between conference editions. It does **not** mean that formal consensus (>=75%) existed on both sides; this was not the case for any of the seven topics. Patient groups, answer options, and wording sometimes differed between years, and the questions from 2019 and 2022 were reconstructed from article text. The evidence is weakest for node-positive disease after prostatectomy (`SHIFT_13`): with one or two positive nodes, monitoring was the most-voted answer in 2022, 2024, and 2026. Results without this topic are in `outputs/tables/TableS2c_Reversals_Without_pN1_Topic.csv`.
 
 ---
 

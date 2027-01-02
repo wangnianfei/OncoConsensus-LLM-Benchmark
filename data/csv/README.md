@@ -1,6 +1,6 @@
 # Questions, expert votes, and model answers as CSV
 
-These tables hold the study data in plain form (UTF-8; they open directly in Excel). They are built from the question packs and raw model logs by `scripts/analysis/08_build_open_csv.py`.
+These tables hold the study data in plain form (UTF-8; they open directly in Excel). They are built from the question packs and raw model logs by `scripts/analysis/08_build_open_csv.py`; files 07 and 08 are built by `10_build_prompts_and_reversals.py`.
 
 | File | One row is | Rows |
 | :--- | :--- | ---: |
@@ -10,6 +10,8 @@ These tables hold the study data in plain form (UTF-8; they open directly in Exc
 | `04_answers_side_by_side.csv` | one question as sent, with all eight models side by side | 903 |
 | `05_repeat_run_answers.csv` | one answer from the repeat runs | 1,458 |
 | `06_reproduced_results.csv` | one result recalculated from these tables and compared with `outputs/tables/` | 185 |
+| `07_prompts_as_sent.csv` | the full system and user prompt of one question in one question set | 903 |
+| `08_longitudinal_questions.csv` | one longitudinal question, with its topic, all expert votes, and the choice of each model | 95 |
 
 `uid` links all tables.
 
@@ -33,7 +35,7 @@ These tables hold the study data in plain form (UTF-8; they open directly in Exc
 - **Consensus tier** (`consensus_tier`): share of the most-voted option, rounded to a whole number. Strong consensus >=90%, consensus 75-89%, near-consensus 60-74%, grey zone <60%. Abstentions are not counted.
 - **Cancer type and conference**: from the source report.
 - **Clinical domain** (`clinical_domain_core_only`): eight domains, assigned to the core questions by keyword rules in a fixed order; see `classify_subspecialty` in `scripts/analysis/03_prepare_supplementary_data.py`.
-- **Longitudinal topic and trajectory**: 20 topics chosen by the authors; see `data/corpus_metadata/apccc_curated_paradigm_shifts_2015_2026.csv`.
+- **Longitudinal topic and trajectory**: 20 topics chosen by the authors; see `data/corpus_metadata/apccc_curated_paradigm_shifts_2015_2026.csv`. *Complete reversal* means that the most-voted answer changed between editions, not that formal consensus existed on both sides; see the main README.
 
 ## Question wording and votes
 
@@ -41,7 +43,7 @@ These tables hold the study data in plain form (UTF-8; they open directly in Exc
 - `wording_status`: `official` means that the question comes from an official supplement, table, or voting page. `reconstructed from article text` applies to APCCC 2015, 2017, 2019, and 2022, whose articles describe the votes in sentences. These are **not the original ballot questions**.
 - Options were reordered before they were sent, so letters differ from the source. `option_letter_source` is the original letter. In 36 of the 58 `wording_narrative` questions the order differed again; use `option_letter_narrative_set` for that set.
 - `expert_votes` is empty where the source gives percentages only. `expert_share_used` is the value used in the calculations.
-- The full prompt is built by `get_system_prompt` and `build_user_prompt` in `scripts/evaluation/run_apccc_eval.py`.
+- The full prompts are in `07_prompts_as_sent.csv`. They are built by `get_system_prompt` and `build_user_prompt` in `scripts/evaluation/run_apccc_eval.py`.
 
 ## Model answers
 
@@ -63,6 +65,7 @@ Six `wording_narrative` questions have an option that reads only "It" or "Do so"
 ```bash
 python3 scripts/analysis/08_build_open_csv.py       # raw logs -> CSV
 python3 scripts/analysis/09_reproduce_from_csv.py   # CSV -> results, compared with outputs/tables/
+python3 scripts/analysis/10_build_prompts_and_reversals.py   # prompts and longitudinal questions
 ```
 
 Only Python 3 is needed. Confidence intervals, significance tests, and figures are produced by `reproduce_all.sh`.

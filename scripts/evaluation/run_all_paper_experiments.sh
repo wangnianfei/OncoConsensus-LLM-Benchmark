@@ -40,10 +40,10 @@
 # ==============================================================================
 set -euo pipefail
 
-KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RUNNER="${KIT_DIR}/scripts/evaluation/run_apccc_eval.py"
+KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+RUNNER="${KIT_DIR}/scripts/evaluation/run_apccc_eval_as_executed.py"
 ANALYZER="${KIT_DIR}/scripts/evaluation/analyze_apccc_results.py"
-DATA_DIR="${KIT_DIR}/datasets"
+DATA_DIR="${KIT_DIR}/data/benchmark_packs"
 
 ACTION="${1:-help}"
 CHANNEL="${2:-openrouter}"     # openrouter | native | mock
@@ -62,7 +62,7 @@ run_one_model() {
   local tag="$7"
   local thinking="$8"
 
-  local out_dir="${KIT_DIR}/results/${pack_name}_${mode}"
+  local out_dir="${KIT_DIR}/rerun/results/${pack_name}_${mode}"
   mkdir -p "${out_dir}"
   local out_file="${out_dir}/eval_${tag}_${mode}_${pack_name}.jsonl"
 
@@ -92,7 +92,7 @@ run_one_model() {
   echo "------------------------------------------------------------------"
   echo "[${pack_name} | ${mode}] tag=${tag} | provider=${provider} | model=${model_id} | think=${thinking} | workers=${WORKERS}"
   if [[ "${DRY_RUN}" == "1" ]]; then
-    printf '  DRY-RUN: %q ' "${cmd[@]}"
+    printf '%q ' '  DRY-RUN:' "${cmd[@]}"
     echo ""
   else
     "${cmd[@]}"
@@ -144,8 +144,8 @@ run_matrix_on_pack() {
     exit 1
   fi
 
-  local res_dir="${KIT_DIR}/results/${pack_name}_${mode}"
-  local rep_dir="${KIT_DIR}/analysis_reports/${pack_name}_${mode}"
+  local res_dir="${KIT_DIR}/rerun/results/${pack_name}_${mode}"
+  local rep_dir="${KIT_DIR}/rerun/analysis_reports/${pack_name}_${mode}"
   if [[ "${DRY_RUN}" == "1" ]]; then
     echo "  [DRY-RUN ANALYZE] ${res_dir} -> ${rep_dir}"
   else
@@ -200,7 +200,7 @@ case "${ACTION}" in
   pack-results)
     STAMP="$(date +%Y%m%d_%H%M)"
     ZIP_OUT="${KIT_DIR}/OncoConsensus_RESULTS_RETURN_PACKAGE_${STAMP}.zip"
-    (cd "${KIT_DIR}" && zip -r -q "${ZIP_OUT}" results analysis_reports)
+    (cd "${KIT_DIR}/rerun" && zip -r -q "${ZIP_OUT}" results analysis_reports)
     echo "=================================================================="
     echo "SUCCESS! Return package created:"
     ls -lh "${ZIP_OUT}"

@@ -18,6 +18,7 @@ python3 scripts/analysis/06_posthoc_sensitivity.py
 Rscript scripts/analysis/07_normality_and_small_sample_checks.R
 python3 scripts/analysis/08_build_open_csv.py
 python3 scripts/analysis/09_reproduce_from_csv.py
+python3 scripts/analysis/10_build_prompts_and_reversals.py
 
 echo "=== [5/5] Rendering all publication figures (numbering map in README.md) ==="
 for script in \

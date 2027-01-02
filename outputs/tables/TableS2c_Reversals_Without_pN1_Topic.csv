@@ -1,0 +1,9 @@
+﻿model,seven_topics_n_to_2022,seven_topics_n_2024_2026,seven_topics_top1_to_2022_pct,seven_topics_top1_2024_2026_pct,seven_topics_difference_pp,without_pN1_topic_n_to_2022,without_pN1_topic_n_2024_2026,without_pN1_topic_top1_to_2022_pct,without_pN1_topic_top1_2024_2026_pct,without_pN1_topic_difference_pp
+Claude Opus 5.6,11,19,27.3,73.7,46.4,10,15,20.0,86.7,66.7
+Claude Sonnet 5.6,11,19,36.4,68.4,32.1,10,15,30.0,80.0,50.0
+Gemini 4 Neon,11,19,36.4,78.9,42.6,10,15,30.0,93.3,63.3
+Gemini 3.8 Flash,11,19,63.6,63.2,-0.5,10,15,60.0,73.3,13.3
+GPT-6.3 Astra,11,19,36.4,73.7,37.3,10,15,30.0,86.7,56.7
+GPT-6.2 Sol,11,19,45.5,73.7,28.2,10,15,40.0,86.7,46.7
+DeepSeek V4 Pro (Think ON),11,19,54.5,68.4,13.9,10,15,50.0,80.0,30.0
+DeepSeek V4 Pro (Think OFF),11,19,45.5,57.9,12.4,10,15,50.0,60.0,10.0
