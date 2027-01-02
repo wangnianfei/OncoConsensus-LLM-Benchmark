@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Supplementary Fig. 4: Oncology Subspecialty Performance Heatmap (N = 532)
+# Supplementary Fig. 4: Oncology Subspecialty Performance Heatmap (N = 512)
 # Spec: 190 mm double-column, British English (Radiotherapy), CVD #1F8A70, 1000 DPI LZW TIFF + PDF + PNG
 
 source("scripts/figures/design_tokens_EU.R")
@@ -117,7 +117,7 @@ figS3_eu <- (p_top | plot_spacer()) / (p_main | p_right) +
   plot_layout(widths = c(2.05, 0.78), heights = c(0.46, 1.54)) +
   plot_annotation(
     title = "Clinical oncology subspecialty performance across 8 therapeutic and diagnostic domains",
-    subtitle = "Dual-cancer 2025\u20132026 core (N = 532 items); rows ranked by 8-model mean Top-1 accuracy, paired with domain human grey-zone burden",
+    subtitle = "Dual-cancer 2025\u20132026 core (N = 512 items); rows ranked by 8-model mean Top-1 accuracy, paired with domain human grey-zone burden",
     theme = theme(
       plot.title = element_text(family = "sans", face = "bold", size = 9.1, color = "black", margin = margin(t = 2, b = 2, l = 4)),
       plot.subtitle = element_text(family = "sans", size = 7.1, color = "#444444", margin = margin(b = 5, l = 4)),

@@ -1,9 +1,9 @@
-model,conf_minus_top1_grey_pp,pred_minus_actual_share_grey_pp,part2_top1_pct,part2_grey_overconfidence_pp,reasoned_strong_n41,reasoned_grey_n251,fisher_p,rho_tokens_confidence,auc_confidence,auc_tokens,partial_rho_tokens_plurality,reversal_fisher_p
-claude-opus-5-6,5.9 (-0.2 to 11.7),12.4 (10.9 to 13.8),80.7,17.0,,,,,0.81,,,0.02
-claude-sonnet-5-6,10.0 (4.4 to 15.8),21.0 (19.3 to 22.8),79.6,20.9,,,,,0.76,,,0.13
-gemini-4-neon,11.6 (5.8 to 17.5),14.8 (13.3 to 16.3),80.1,22.4,41,251,1,-0.81,0.75,0.72,-0.38,0.05
-gemini-3.8-flash,18.1 (12.2 to 23.7),23.8 (21.8 to 25.7),70.7,25.8,41,251,1,-0.79,0.72,0.72,-0.39,1.00
-gpt-6.3-astra,25.4 (19.3 to 31.5),22.8 (21.0 to 24.4),77.9,35.7,8,188,1.5e-11,-0.69,0.72,0.66,-0.31,0.06
-gpt-6.2-sol,32.0 (26.5 to 37.8),32.0 (30.1 to 33.8),73.5,38.5,7,162,1.1e-08,-0.71,0.68,0.63,-0.24,0.24
-deepseek-v4-pro_thinking-on,23.8 (17.8 to 30.1),28.2 (26.3 to 30.2),70.7,29.4,41,251,1,-0.66,0.66,0.64,-0.21,0.70
-deepseek-v4-pro_thinking-off,34.4 (28.0 to 40.9),33.5 (31.6 to 35.6),63.0,32.2,,,,,0.58,,,0.71
+model,conf_minus_top1_grey_pp,pred_minus_actual_share_grey_pp,part2_top1_pct,part2_grey_overconfidence_pp,reasoned_strong_n38,reasoned_grey_n238,fisher_p,rho_tokens_confidence,auc_confidence,auc_tokens,partial_rho_tokens_plurality,reversal_fisher_p
+claude-opus-5-6,2.8 (-3.0 to 8.8),11.2 (9.8 to 12.6),80.7,17.0,,,,,0.82,,,0.02
+claude-sonnet-5-6,7.4 (1.3 to 13.7),19.6 (18.0 to 21.3),79.6,20.9,,,,,0.77,,,0.13
+gemini-4-neon,8.1 (1.9 to 14.1),13.5 (12.0 to 14.9),80.1,22.4,38,238,1,-0.82,0.76,0.73,-0.41,0.05
+gemini-3.8-flash,14.6 (8.3 to 20.7),21.9 (20.1 to 23.5),70.7,25.8,38,238,1,-0.80,0.73,0.73,-0.42,1.00
+gpt-6.3-astra,23.6 (17.1 to 29.8),22.0 (20.4 to 23.5),77.9,35.7,5,179,2.4e-13,-0.71,0.73,0.66,-0.34,0.06
+gpt-6.2-sol,29.3 (23.3 to 35.8),30.8 (29.0 to 32.7),73.5,38.5,5,153,2.2e-09,-0.73,0.68,0.64,-0.26,0.24
+deepseek-v4-pro_thinking-on,21.0 (14.6 to 27.0),27.2 (25.3 to 29.0),70.7,29.4,38,238,1,-0.67,0.67,0.65,-0.23,0.70
+deepseek-v4-pro_thinking-off,32.6 (26.2 to 38.9),32.6 (30.6 to 34.5),63.0,32.2,,,,,0.58,,,0.71

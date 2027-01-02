@@ -12,11 +12,12 @@ suppressPackageStartupMessages({
   library(ggridges)
   library(patchwork)
 })
+set.seed(2026)  # fixes the random jitter of the points
 
 PLOT_DIR <- "outputs/plot_data"
 OUT_DIR  <- "outputs/figures/main"
 
-df <- read_csv(file.path(PLOT_DIR, "fig1_corpus_1181.csv"), show_col_types = FALSE)
+df <- read_csv(file.path(PLOT_DIR, "fig1_corpus.csv"), show_col_types = FALSE)
 
 wave_map <- c(
   "APCCC_2015"             = "'15",
@@ -38,7 +39,7 @@ df <- df %>%
     band_f = factor(BAND_LABELS_INLINE[agreement_band], levels = unname(BAND_LABELS_INLINE[BAND_LEVELS]))
   )
 
-# --- Panel (A): 11-Year Alluvial Consensus Flow (N = 1,181) ---
+# --- Panel (A): 11-Year Alluvial Consensus Flow (N = 1,161) ---
 alluv_df <- df %>%
   count(wave_f, band_f) %>%
   group_by(wave_f) %>%
@@ -55,14 +56,14 @@ p_a <- ggplot(alluv_df, aes(x = wave_f, y = pct, fill = band_f, alluvium = band_
   ) +
   annotate("segment", x = 7.5, xend = 7.5, y = 0, yend = 108, linetype = "dashed", linewidth = 0.42, color = "#1B4F72") +
   annotate("text", x = 4.0, y = 112.2, label = "Historical Archive (N = 649)", size = 2.25, fontface = "bold", color = "#4A5560") +
-  annotate("text", x = 9.5, y = 112.2, label = "2025\u20132026 Core* (N = 532)", size = 2.25, fontface = "bold", color = "#1B4F72") +
+  annotate("text", x = 9.5, y = 112.2, label = "2025\u20132026 Core* (N = 512)", size = 2.25, fontface = "bold", color = "#1B4F72") +
   scale_fill_manual(values = PAL_BANDS_INLINE, name = "Consensus tier") +
   scale_y_continuous(breaks = seq(0, 100, 25), expand = expansion(mult = c(0, 0.16))) +
   coord_cartesian(ylim = c(0, 116), clip = "off") +
   labs(
     x = "Consensus conference edition (top numbers = question count)",
     y = "Share of voting items (%)",
-    title = "Eleven-year consensus composition across prostate and breast oncology (N = 1,181)"
+    title = "Eleven-year consensus composition across prostate and breast oncology (N = 1,161)"
   ) +
   theme_classic(base_size = 8.1) +
   eu_classic_overrides(8.1) +
@@ -79,7 +80,7 @@ p_a <- ggplot(alluv_df, aes(x = wave_f, y = pct, fill = band_f, alluvium = band_
 ridge_df <- df %>%
   mutate(
     cohort_grp = case_when(
-      edition == "StGallen_2025"          ~ "St. Gallen 2025 Breast (n = 129)",
+      edition == "StGallen_2025"          ~ "St. Gallen 2025 Breast (n = 109)",
       edition == "APCCC_2026_Part2"       ~ "APCCC 2026 P2 Metastatic (n = 181)",
       edition == "APCCC_2026_Part1"       ~ "APCCC 2026 P1 Localised (n = 134)",
       edition == "APCCC_Diagnostics_2025" ~ "APCCC Diagnostics 2025 (n = 88)",
@@ -90,7 +91,7 @@ ridge_df <- df %>%
       "APCCC Diagnostics 2025 (n = 88)",
       "APCCC 2026 P1 Localised (n = 134)",
       "APCCC 2026 P2 Metastatic (n = 181)",
-      "St. Gallen 2025 Breast (n = 129)"
+      "St. Gallen 2025 Breast (n = 109)"
     )))
   )
 
@@ -99,7 +100,7 @@ pal_ridge <- c(
   "APCCC Diagnostics 2025 (n = 88)"         = "#4A90B8",
   "APCCC 2026 P1 Localised (n = 134)"       = "#1B4F72",
   "APCCC 2026 P2 Metastatic (n = 181)"      = "#1F8A70",
-  "St. Gallen 2025 Breast (n = 129)"        = "#C84B31"
+  "St. Gallen 2025 Breast (n = 109)"        = "#C84B31"
 )
 
 ridge_meds <- ridge_df %>%

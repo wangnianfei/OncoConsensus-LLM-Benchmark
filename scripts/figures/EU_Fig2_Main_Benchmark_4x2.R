@@ -14,14 +14,14 @@ suppressPackageStartupMessages({
 TAB_DIR <- "outputs/tables"
 OUT_DIR <- "outputs/figures/main"
 
-t2  <- read_csv(file.path(TAB_DIR, "Table2_Main_Prospective_532_Overview.csv"), show_col_types = FALSE)
+t2  <- read_csv(file.path(TAB_DIR, "Table2_Core_Overview.csv"), show_col_types = FALSE)
 # Label JSD from item-level means: the 4-decimal table value would be rounded twice
-jsd_exact <- read_csv(file.path(dirname(TAB_DIR), "plot_data", "fig2_main_532_items.csv"), show_col_types = FALSE) %>%
+jsd_exact <- read_csv(file.path(dirname(TAB_DIR), "plot_data", "fig2_core_items.csv"), show_col_types = FALSE) %>%
   group_by(model) %>% summarise(jsd_exact = mean(jsd))
 t2  <- left_join(t2, jsd_exact, by = "model")
 t2b <- read_csv(file.path(TAB_DIR, "Table2b_Main_Prospective_By_Consensus_Tier.csv"), show_col_types = FALSE)
 
-# --- Panel (A): Full-Width Forest Table-Plot (N = 532) ---
+# --- Panel (A): Full-Width Forest Table-Plot (N = 512) ---
 t2_ord <- t2 %>%
   mutate(short_label = MODEL_SHORT[model], concise_label = MODEL_CONCISE[model]) %>%
   arrange(desc(top1_pct)) %>%
@@ -53,18 +53,18 @@ p_a <- ggplot(t2_ord, aes(y = row_id)) +
   geom_text(aes(x = 210, label = rho_txt),  hjust = 0.5, size = 2.10, color = "black") +
   annotate("text", x = 2,   y = 9.08, label = "Model (4\u00d72 matrix)", hjust = 0, fontface = "bold", size = 2.30) +
   annotate("text", x = 77,  y = 9.08, label = "Agreement (%, 95% CI)", hjust = 0.5, fontface = "bold", size = 2.30) +
-  annotate("text", x = 110, y = 9.08, label = "Overall Top-1 (N = 532)", hjust = 0, fontface = "bold", size = 2.20, color = "#C84B31") +
-  annotate("text", x = 148, y = 9.08, label = "Consensus \u226575% (n = 145)", hjust = 0, fontface = "bold", size = 2.20, color = "#1B4F72") +
+  annotate("text", x = 110, y = 9.08, label = "Overall Top-1 (N = 512)", hjust = 0, fontface = "bold", size = 2.20, color = "#C84B31") +
+  annotate("text", x = 148, y = 9.08, label = "Consensus \u226575% (n = 140)", hjust = 0, fontface = "bold", size = 2.20, color = "#1B4F72") +
   annotate("text", x = 192, y = 9.08, label = "Mean JSD", hjust = 0.5, fontface = "bold", size = 2.20) +
   annotate("text", x = 210, y = 9.08, label = "Entropy \u03c1", hjust = 0.5, fontface = "bold", size = 2.20) +
   annotate("point", x = 4, y = -0.32, shape = 22, size = 2.05, fill = "#C84B31", color = "black", stroke = 0.36) +
-  annotate("text",  x = 8, y = -0.32, label = "Overall Top-1 (N = 532)", hjust = 0, size = 2.05, color = "black") +
+  annotate("text",  x = 8, y = -0.32, label = "Overall Top-1 (N = 512)", hjust = 0, size = 2.05, color = "black") +
   annotate("point", x = 112, y = -0.32, shape = 21, size = 2.05, fill = "#1B4F72", color = "black", stroke = 0.36) +
-  annotate("text",  x = 116, y = -0.32, label = "Formal Consensus \u226575% (n = 145)", hjust = 0, size = 2.05, color = "black") +
+  annotate("text",  x = 116, y = -0.32, label = "Formal Consensus \u226575% (n = 140)", hjust = 0, size = 2.05, color = "black") +
   scale_x_continuous(limits = c(0, 219), breaks = c(55, 70, 85, 100), expand = c(0, 0)) +
   scale_y_continuous(limits = c(-0.68, 9.6), expand = c(0, 0)) +
   coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL, title = "Dual-cancer 2025\u20132026 core benchmark (N = 532)") +
+  labs(x = NULL, y = NULL, title = "Dual-cancer 2025\u20132026 core benchmark (N = 512)") +
   theme_classic(base_size = 8.0) +
   eu_classic_overrides(8.0) +
   theme(
@@ -90,8 +90,8 @@ lbl_pos <- tibble(
             "gemini-3.8-flash", "gpt-6.2-sol", "deepseek-v4-pro_thinking-on", "deepseek-v4-pro_thinking-off"),
   concise = c("Opus 5.6", "Sonnet 5.6", "Gemini 4 Neon", "GPT-6.3 Astra",
               "Gemini Flash", "GPT-6.2 Sol", "DeepSeek ON", "DeepSeek OFF"),
-  lx = c(0.056, 0.090, 0.044, 0.102, 0.068, 0.128, 0.084, 0.114),
-  ly = c(79.8,  77.6,  69.6,  74.8,  66.2,  71.6,  62.6,  57.5)
+  lx = c(0.050, 0.078, 0.034, 0.090, 0.056, 0.122, 0.080, 0.108),
+  ly = c(81.6,  79.4,  72.3,  76.6,  68.6,  73.0,  65.0,  60.0)
 ) %>%
   left_join(t2_ord %>% select(model, jsd_mean, top1_pct), by = "model")
 

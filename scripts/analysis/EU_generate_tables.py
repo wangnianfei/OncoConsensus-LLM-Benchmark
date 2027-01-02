@@ -122,9 +122,9 @@ def extract_n(s):
 
 
 # ==============================================================================
-# MAIN TABLE 1 — Corpus Baseline (N = 1,181)
+# MAIN TABLE 1 — Corpus Baseline (N = 1,161)
 # ==============================================================================
-t1_raw = read_csv_dicts("Table1_Corpus_Baseline_1181.csv")
+t1_raw = read_csv_dicts("Table1_Corpus_Baseline.csv")
 t1_rows = []
 for r in t1_raw:
     ed = r["edition"]
@@ -177,9 +177,9 @@ t1_cols = list(t1_rows[0].keys())
 write_csv_dicts(OUT_DIR / "Table1_Corpus_Baseline.csv", t1_cols, t1_rows)
 
 # ==============================================================================
-# MAIN TABLE 2 — 2025–2026 Core 4x2 Benchmark (N = 532)
+# MAIN TABLE 2 — 2025–2026 Core 4x2 Benchmark (N = 512)
 # ==============================================================================
-t2_raw = read_csv_dicts("Table2_Main_Prospective_532_Overview.csv")
+t2_raw = read_csv_dicts("Table2_Core_Overview.csv")
 ts1b = {r["model"]: r for r in read_csv_dicts("TableS1b_Calibration_ExactTests.csv")}
 t2_rows = []
 for r in t2_raw:
@@ -310,20 +310,20 @@ write_csv_dicts(OUT_DIR / "Supplementary_Table3b_CrossRegion_Reproducibility.csv
 # ==============================================================================
 main_md = "\n".join([
     "# Main Tables\n",
-    "**Table 1 – Baseline characteristics and consensus composition of the OncoConsensus dual-cancer international expert consensus corpus (N = 1,181)**\n",
+    "**Table 1 – Baseline characteristics and consensus composition of the OncoConsensus dual-cancer international expert consensus corpus (N = 1,161)**\n",
     md_table(t1_cols, t1_rows),
     "\nAPCCC = Advanced Prostate Cancer Consensus Conference; NR = not reported in source publication.  ",
-    "ᵃ St. Gallen 2025 convened a 75-member expert consensus panel; per-item integer denominators were omitted for a subset of questions in the published voting tables (reported percentages were complete for all 129 items). Formal consensus combines strong consensus (≥90%) and consensus (75–89%).\n",
+    "ᵃ St. Gallen 2025 convened a 75-member expert consensus panel; per-item integer denominators were omitted for a subset of questions in the published voting tables (reported percentages were complete for all 109 items). Formal consensus combines strong consensus (≥90%) and consensus (75–89%).\n",
     "\n---\n",
-    "**Table 2 – Benchmark performance, distributional fidelity, and clinical grey-zone calibration across the 4×2 model matrix (N = 532)**\n",
+    "**Table 2 – Benchmark performance, distributional fidelity, and clinical grey-zone calibration across the 4×2 model matrix (N = 512)**\n",
     md_table(t2_cols, t2_rows),
     "\nCI = confidence interval (two-sided 95% percentile bootstrap, 2,000 resamples); JSD = Jensen–Shannon divergence (lower indicates closer alignment with human panel vote distributions); pp = percentage points; ρ = two-sided Spearman rank correlation.  ",
-    "ᵃ All eight models demonstrated statistically significant verbalised overconfidence within the clinical grey zone (n = 251 items; two-sided one-sample Wilcoxon signed-rank test against zero bias, all *p* < 0.001).\n",
+    "ᵃ All eight models demonstrated statistically significant verbalised overconfidence within the clinical grey zone (n = 238 items; two-sided one-sample Wilcoxon signed-rank test against zero bias, all *p* < 0.001).\n",
 ])
 
 supp_md = "\n".join([
     "# Supplementary Tables\n",
-    "**Supplementary Table 1 – Pairwise exact statistical comparisons across all 28 model pairs on the 2025–2026 core (N = 532)**\n",
+    "**Supplementary Table 1 – Pairwise exact statistical comparisons across all 28 model pairs on the 2025–2026 core (N = 512)**\n",
     md_table(ts1_cols, ts1_rows),
     "\nFDR = Benjamini–Hochberg false discovery rate; JSD = Jensen–Shannon divergence; pp = percentage points. Differences are calculated as Model A minus Model B (negative JSD and overconfidence differences favour Model A). Binary comparisons used two-sided exact McNemar tests; continuous paired comparisons used two-sided paired Wilcoxon signed-rank tests. Exact *p* values are reported per published statistical reporting guidelines (Assel et al., *Eur Urol* 2019).\n",
     "\n---\n",

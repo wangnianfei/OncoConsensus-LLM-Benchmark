@@ -51,7 +51,7 @@ mcnemar_safe <- function(a, b) {
 # ==============================================================================
 # 1. MAIN PROSPECTIVE 532: Pairwise McNemar (Top-1, Cons>=75%) & Wilcoxon (JSD, Grey-Zone Gap)
 # ==============================================================================
-main_df <- read_csv(file.path(PLOT_DIR, "fig2_main_532_items.csv"), show_col_types = FALSE)
+main_df <- read_csv(file.path(PLOT_DIR, "fig2_core_items.csv"), show_col_types = FALSE)
 models <- unique(main_df$model)
 
 pair_res <- list()
@@ -246,3 +246,18 @@ write_csv(w_test_df, file.path(TAB_DIR, "TableS4b_Wording_ExactTests.csv"))
 cat("[OK] TableS4b_Wording_ExactTests.csv written\n")
 
 cat("\nALL PART-2 EXACT HYPOTHESIS TESTS COMPLETED.\n")
+
+# Breast versus prostate Top-1 agreement in the core (post hoc, two-sided Fisher's exact test per model)
+core <- read.csv("outputs/plot_data/fig2_core_items.csv")
+core$breast <- !grepl("APCCC", core$uid)
+cc_rows <- lapply(unique(core$model), function(m) {
+  x <- core[core$model == m, ]
+  data.frame(model = m, prostate_n = sum(!x$breast), breast_n = sum(x$breast),
+             prostate_top1_pct = round(100 * mean(x$top1_match[!x$breast]), 2),
+             breast_top1_pct = round(100 * mean(x$top1_match[x$breast]), 2),
+             diff_pp = round(100 * (mean(x$top1_match[x$breast]) - mean(x$top1_match[!x$breast])), 2),
+             fisher_p = fisher.test(table(x$breast, x$top1_match))$p.value)
+})
+cc_rows <- do.call(rbind, cc_rows)
+cc_rows$fisher_fdr <- p.adjust(cc_rows$fisher_p, method = "BH")
+write.csv(cc_rows, "outputs/tables/TableS3b_Cross_Cancer_Difference_Tests.csv", row.names = FALSE)

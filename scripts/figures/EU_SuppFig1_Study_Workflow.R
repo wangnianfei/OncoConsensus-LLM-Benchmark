@@ -26,8 +26,8 @@ arr <- function(x, y1, y2, colour = grey)
            arrow = arrow(length = unit(1.7, "mm"), type = "closed"))
 
 set_name <- c("Recent core", "Topics over time", "Global vs. Dutch", "Question wording")
-set_n    <- c("532 questions", "88 questions", "75 question pairs", "58 question pairs")
-set_desc <- c("Prostate (403) and breast (129)\nconsensus votes, 2025\u20132026",
+set_n    <- c("512 questions", "88 questions", "75 question pairs", "58 question pairs")
+set_desc <- c("Prostate (403) and breast (109)\nconsensus votes, 2025\u20132026",
               "20 prostate cancer topics,\nincluding 7 complete reversals",
               "Same questions, two panels\n(+10 on limited resources)",
               "Official wording vs.\nclinical narrative (2022)")
@@ -41,8 +41,8 @@ out_fig <- c("Figs. 1 and 2", "Fig. 3", "Fig. 4", "Supplementary Fig. 6")
 p <- ggplot() +
   # Corpus
   box(xl, xr, 90, 102, "#F4F6F8", "#555555") +
-  txt(W / 2, 98.4, "OncoConsensus corpus: 1,181 expert-voted questions", 3.5, "bold") +
-  txt(W / 2, 93.4, "10 APCCC prostate cancer editions, 2015\u20132026 (1,052)  +  St. Gallen breast cancer 2025 (129)", 2.8) +
+  txt(W / 2, 98.4, "OncoConsensus corpus: 1,161 expert-voted questions", 3.5, "bold") +
+  txt(W / 2, 93.4, "10 APCCC prostate cancer editions, 2015\u20132026 (1,052)  +  St. Gallen breast cancer 2025 (109)", 2.8) +
   # Models
   box(xl, xr, 40.5, 54.5, "#F4F6F8", "#555555") +
   txt(W / 2, 51, "8 model configurations answered all four question sets (7,224 runs)", 3.3, "bold") +

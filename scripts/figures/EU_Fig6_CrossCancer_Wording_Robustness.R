@@ -35,8 +35,8 @@ cc_lbl <- tibble(
             "gpt-6.3-astra", "gpt-6.2-sol", "deepseek-v4-pro_thinking-on", "deepseek-v4-pro_thinking-off"),
   lbl   = c("Opus 5.6", "Sonnet 5.6", "Gemini 4 Neon", "Gemini Flash",
             "GPT-6.3 Astra", "GPT-6.2 Sol", "DeepSeek ON", "DeepSeek OFF"),
-  lx    = c(81.5, 80.2, 74.0, 73.2, 78.6, 66.8, 65.5, 70.8),
-  ly    = c(68.2, 55.6, 70.6, 56.2, 59.6, 65.6, 55.0, 48.2)
+  lx    = c(82.3, 82.0, 75.4, 70.8, 75.4, 66.4, 64.8, 68.0),
+  ly    = c(76.0, 64.4, 80.9, 78.2, 62.2, 74.6, 70.6, 50.2)
 ) %>%
   left_join(cc_wide %>% select(model, top1_pct_Prostate, top1_pct_Breast), by = "model")
 
@@ -47,14 +47,15 @@ p_a <- ggplot(cc_wide, aes(x = top1_pct_Prostate, y = top1_pct_Breast)) +
                color = "#999999", linewidth = 0.25) +
   geom_point(aes(fill = short_label, shape = short_label), size = 2.85, color = "black", stroke = 0.45) +
   geom_text(data = cc_lbl, aes(x = lx, y = ly, label = lbl), size = 2.00, color = "black", fontface = "bold") +
-  annotate("text", x = 62.6, y = 76.2,
+  annotate("text", x = 84.4, y = 50.0,
            label = sprintf("Pearson r = %.2f\n%s", ct_cc$estimate, fmt_eu_p(ct_cc$p.value)),
-           hjust = 0, size = 2.10, fontface = "bold", color = "#1B4F72", lineheight = 0.96) +
+           hjust = 1, size = 2.10, fontface = "bold", color = "#1B4F72", lineheight = 0.96) +
   scale_fill_manual(values = PAL_MODELS, guide = "none") +
   scale_shape_manual(values = SHAPE_MODELS, guide = "none") +
-  scale_x_continuous(limits = c(62, 85), breaks = seq(65, 80, 5)) +
-  scale_y_continuous(limits = c(46, 79), breaks = seq(50, 75, 5)) +
-  labs(x = "Prostate Top-1 (APCCC, n = 403, %)", y = "Breast Top-1 (St. Gallen, n = 129, %)", title = "Cross-cancer comparison") +
+  scale_x_continuous(breaks = seq(65, 80, 5)) +
+  scale_y_continuous(breaks = seq(50, 80, 5)) +
+  coord_cartesian(xlim = c(62, 85), ylim = c(46, 82)) +
+  labs(x = "Prostate Top-1 (APCCC, n = 403, %)", y = "Breast Top-1 (St. Gallen, n = 109, %)", title = "Cross-cancer comparison") +
   theme_test(base_size = 7.9) +
   eu_box_overrides(7.9) +
   theme(axis.text = element_text(color = "black", size = 7.0), legend.position = "none")
@@ -67,13 +68,13 @@ ed_sub <- ts3 %>%
       grepl("Diagnostics", cohort) ~ "Diag 25\n(n = 88)",
       grepl("Part 1", cohort)      ~ "2026 P1\n(n = 134)",
       grepl("Part 2", cohort)      ~ "2026 P2\n(n = 181)",
-      grepl("Breast", cohort)      ~ "St. Gallen\n(n = 129)"
+      grepl("Breast", cohort)      ~ "St. Gallen\n(n = 109)"
     ),
     cancer_facet = factor(
       ifelse(grepl("Breast", cohort), "Breast", "Prostate (APCCC)"),
       levels = c("Prostate (APCCC)", "Breast")
     ),
-    ed_f = factor(ed_clean, levels = c("Diag 25\n(n = 88)", "2026 P1\n(n = 134)", "2026 P2\n(n = 181)", "St. Gallen\n(n = 129)")),
+    ed_f = factor(ed_clean, levels = c("Diag 25\n(n = 88)", "2026 P1\n(n = 134)", "2026 P2\n(n = 181)", "St. Gallen\n(n = 109)")),
     short_f = factor(short_label, levels = rev(MODEL_SHORT[MODEL_LEVELS])),
     fidelity = 1 - jsd_mean
   )

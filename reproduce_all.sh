@@ -15,6 +15,9 @@ python3 scripts/analysis/03_prepare_supplementary_data.py
 python3 scripts/analysis/05_prepare_figS1_v2_data.py
 python3 scripts/analysis/EU_generate_tables.py
 python3 scripts/analysis/06_posthoc_sensitivity.py
+Rscript scripts/analysis/07_normality_and_small_sample_checks.R
+python3 scripts/analysis/08_build_open_csv.py
+python3 scripts/analysis/09_reproduce_from_csv.py
 
 echo "=== [5/5] Rendering all publication figures (numbering map in README.md) ==="
 for script in \
@@ -27,7 +30,8 @@ for script in \
   scripts/figures/EU_SuppFig1_Study_Workflow.R \
   scripts/figures/EU_SuppFig2_MultiModel_Error_Architecture.R \
   scripts/figures/EU_SuppFig3_Radar_6D_Model_Profiles.R \
-  scripts/figures/EU_SuppFig4_Subspecialty_Domain_Heatmap.R; do
+  scripts/figures/EU_SuppFig4_Subspecialty_Domain_Heatmap.R \
+  scripts/figures/EU_Graphical_Abstract.R; do
   echo "  -> $script"
   Rscript "$script"
 done

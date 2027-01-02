@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 OncoConsensus Oncology Consensus AI Benchmark — Master Statistical Pipeline (Part 1: Extraction, Metrics & 2,000x Bootstrap CIs)
-Reads immutable raw evaluation JSONLs (7,224 cells across 7 core studies x 8 models) + 1,181 baseline corpus items + local test-retest runs.
+Reads immutable raw evaluation JSONLs (7,224 cells across 7 core studies x 8 models) + 1,161 corpus questions + local test-retest runs.
 Outputs tidy source data CSVs (plot_data/) and publication summary tables (tables/).
 Zero external dependencies (pure Python 3 standard library).
 """
@@ -13,6 +13,10 @@ import random
 import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from source_corrections import EXCLUDED, VOTES, correct_cards, summary
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AUS_RES = REPO_ROOT / "results" / "primary_australia_7224"
@@ -277,7 +281,7 @@ def score_item(card: dict, rec: dict) -> dict:
 
 
 def build_fig1_and_table1():
-    """Corpus Baseline (1,181 unique items: APCCC 1,052 + St. Gallen 129)."""
+    """Corpus baseline (1,161 questions: APCCC 1,052 + St. Gallen 109; 20 St. Gallen questions excluded after the source check)."""
     apccc_path = META_DATA / "apccc_master_complete_2015_2026_questions.csv"
     sg_path = META_DATA / "stgallen_2025_questions.csv"
 
@@ -305,6 +309,11 @@ def build_fig1_and_table1():
     band_map_sg = {"strong_consensus": "strong", "consensus": "consensus", "near_consensus": "near", "no_consensus": "no"}
     with sg_path.open("r", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
+            if r["question_id"] in EXCLUDED:
+                continue
+            if r["question_id"] in VOTES:
+                fix = summary(VOTES[r["question_id"]])
+                r.update(consensus_tier=fix["tier"], top1_pct=fix["pct"], norm_entropy=fix["entropy"])
             b = band_map_sg.get(r["consensus_tier"], r["consensus_tier"])
             corpus_rows.append({
                 "uid": r["question_id"],
@@ -321,7 +330,7 @@ def build_fig1_and_table1():
                 "is_prospective_core": 1,
             })
 
-    write_csv(PLOT_DIR / "fig1_corpus_1181.csv", list(corpus_rows[0].keys()), corpus_rows)
+    write_csv(PLOT_DIR / "fig1_corpus.csv", list(corpus_rows[0].keys()), corpus_rows)
 
     # Table 1 by edition + totals
     by_ed = defaultdict(list)
@@ -379,13 +388,15 @@ def build_fig1_and_table1():
             "in_prospective_532": "Core" if n == 532 else "Mixed",
         })
 
-    write_csv(TABLES_DIR / "Table1_Corpus_Baseline_1181.csv", list(t1_rows[0].keys()), t1_rows)
+    write_csv(TABLES_DIR / "Table1_Corpus_Baseline.csv", list(t1_rows[0].keys()), t1_rows)
     print(f"[OK] Table1 & Fig1 corpus written: N={len(corpus_rows)}")
 
 
 def build_main_532_and_cross_cancer():
-    """Study 1: 532-item Dual-Cancer Prospective Benchmark (8 models x 532 = 4,256 rows)."""
-    cards = load_cards(KIT_DATA / "01_main_dual_cancer_prospective_532.jsonl")
+    """Study 1: 2025-2026 core (8 models x 512 questions = 4,096 rows; 532 were sent)."""
+    sent = load_cards(KIT_DATA / "01_main_dual_cancer_prospective_532.jsonl")
+    cards = correct_cards(sent)
+    ts1d_rows = []
     item_rows = []
     t2_rows = []
     t2b_rows = []
@@ -396,6 +407,16 @@ def build_main_532_and_cross_cancer():
         rec_map = load_jsonl_map(AUS_RES / "01_main_prospective_532_single" / f"eval_{m}_single_01_main_prospective_532.jsonl")
         m_items = [score_item(cards[uid], rec_map[uid]) for uid in sorted(cards)]
         item_rows.extend(m_items)
+        # Transparency: the same results with all 532 questions and the votes as first extracted
+        row = {"model": m, "model_label": MODEL_INFO[m]["label"]}
+        for tag, xs in (("before", [score_item(sent[u], rec_map[u]) for u in sorted(sent)]), ("after", m_items)):
+            gz = [x for x in xs if x["agreement_band"] == "no"]
+            br = [x for x in xs if x["cancer_type"] == "Breast Cancer"]
+            row.update({f"n_{tag}": len(xs), f"top1_pct_{tag}": round(100 * statistics.mean(x["top1_match"] for x in xs), 2),
+                        f"jsd_{tag}": round(statistics.mean(x["jsd"] for x in xs), 4), f"grey_n_{tag}": len(gz),
+                        f"grey_overconf_pp_{tag}": round(statistics.mean(x["overconf_gap"] for x in gz), 2),
+                        f"breast_n_{tag}": len(br), f"breast_top1_pct_{tag}": round(100 * statistics.mean(x["top1_match"] for x in br), 2)})
+        ts1d_rows.append(row)
 
         top1_all = [x["top1_match"] for x in m_items]
         top1_cons75 = [x["top1_match"] for x in m_items if x["agreement_band"] in ("strong", "consensus")]
@@ -523,7 +544,7 @@ def build_main_532_and_cross_cancer():
         # Table S3: Cross-cancer (Prostate 403 vs Breast 129) + by edition
         for grp_name, sub in [
             ("Prostate Cancer (APCCC 2025-2026, N=403)", [x for x in m_items if x["cancer_type"] == "Prostate Cancer"]),
-            ("Early Breast Cancer (St. Gallen 2025, N=129)", [x for x in m_items if x["cancer_type"] == "Breast Cancer"]),
+            ("Early Breast Cancer (St. Gallen 2025, N=109)", [x for x in m_items if x["cancer_type"] == "Breast Cancer"]),
             ("APCCC Diagnostics 2025 (N=88)", [x for x in m_items if x["edition"] == "APCCC_Diagnostics_2025"]),
             ("APCCC 2026 Part 1 Localised (N=134)", [x for x in m_items if x["edition"] == "APCCC_2026_Part1"]),
             ("APCCC 2026 Part 2 Metastatic (N=181)", [x for x in m_items if x["edition"] == "APCCC_2026_Part2"]),
@@ -550,8 +571,8 @@ def build_main_532_and_cross_cancer():
                 "grey_overconf_gap": round(bgg[0], 2),
             })
 
-    write_csv(PLOT_DIR / "fig2_main_532_items.csv", list(item_rows[0].keys()), item_rows)
-    write_csv(TABLES_DIR / "Table2_Main_Prospective_532_Overview.csv", list(t2_rows[0].keys()), t2_rows)
+    write_csv(PLOT_DIR / "fig2_core_items.csv", list(item_rows[0].keys()), item_rows)
+    write_csv(TABLES_DIR / "Table2_Core_Overview.csv", list(t2_rows[0].keys()), t2_rows)
     write_csv(TABLES_DIR / "Table2b_Main_Prospective_By_Consensus_Tier.csv", list(t2b_rows[0].keys()), t2b_rows)
     write_csv(TABLES_DIR / "TableS1_Reasoning_Tokens_by_Tier.csv", list(ts1_rows[0].keys()), ts1_rows)
     write_csv(TABLES_DIR / "TableS3_Cross_Cancer_Prostate_vs_Breast.csv", list(ts3_rows[0].keys()), ts3_rows)
@@ -570,7 +591,8 @@ def build_main_532_and_cross_cancer():
             row[f"grey_overconf_pp_{tag}"] = round(statistics.mean(x["overconf_gap"] for x in grey), 4)
         ts1c_rows.append(row)
     write_csv(TABLES_DIR / "TableS1c_Core_Without_Q165_Q166.csv", list(ts1c_rows[0].keys()), ts1c_rows)
-    print(f"[OK] Main 532 + Table2 + Table2b + TableS1 + TableS3 written ({len(item_rows)} rows)")
+    write_csv(TABLES_DIR / "TableS1d_Core_Before_After_Source_Check.csv", list(ts1d_rows[0].keys()), ts1d_rows)
+    print(f"[OK] Main core + Table2 + Table2b + TableS1 + TableS3 written ({len(item_rows)} rows)")
 
 
 def build_longitudinal_95():
@@ -889,8 +911,13 @@ def build_wording_58_and_retest():
         lc = [lm[u]["selected_option"] for u in uids]
         ac = [am[u]["selected_option"] for u in uids]
         agree = sum(1 for a, b in zip(lc, ac) if a == b)
-        sl = [score_item(cards[u], lm[u]) for u in uids]
-        sa = [score_item(cards[u], am[u]) for u in uids]
+        # Agreement between runs uses every question sent; agreement with experts uses valid questions only
+        valid = correct_cards(cards)
+        if pack.startswith("02_"):
+            with (META_DATA / "longitudinal_source_check_95.csv").open("r", encoding="utf-8") as f:
+                valid = {r["uid"]: cards[r["uid"]] for r in csv.DictReader(f) if r["used_in_analysis"] == "yes"}
+        sl = [score_item(valid[u], lm[u]) for u in uids if u in valid]
+        sa = [score_item(valid[u], am[u]) for u in uids if u in valid]
         btvd = [
             calc_tvd(
                 norm_prob(lm[u]["ai_prob_by_letter"], [o["letter"] for o in cards[u]["options"]]),
@@ -904,6 +931,7 @@ def build_wording_58_and_retest():
             "model": m,
             "model_label": MODEL_INFO[m]["label"],
             "n_overlap": len(uids),
+            "n_top1": len(sl),
             "exact_choice_agree_pct": round(100*agree/len(uids), 2),
             "cohens_kappa": round(cohen_kappa(lc, ac), 4),
             "local_top1_pct": round(100*statistics.mean(x["top1_match"] for x in sl), 2),

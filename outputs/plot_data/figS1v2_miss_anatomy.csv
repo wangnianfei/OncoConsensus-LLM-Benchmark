@@ -1,25 +1,25 @@
 model,category,count,total_misses,share_pct,grey_share_in_cat_pct
-claude-opus-5-6,Universal (≥7 models),65,128,50.8,84.6
-claude-opus-5-6,Partial shared (2–6 models),60,128,46.9,76.7
-claude-opus-5-6,Model-unique (1 model only),3,128,2.3,66.7
-claude-sonnet-5-6,Universal (≥7 models),65,134,48.5,84.6
-claude-sonnet-5-6,Partial shared (2–6 models),67,134,50.0,74.6
-claude-sonnet-5-6,Model-unique (1 model only),2,134,1.5,0.0
-gemini-4-neon,Universal (≥7 models),67,138,48.6,82.1
-gemini-4-neon,Partial shared (2–6 models),69,138,50.0,71.0
-gemini-4-neon,Model-unique (1 model only),2,138,1.4,100.0
-gpt-6.3-astra,Universal (≥7 models),69,145,47.6,82.6
-gpt-6.3-astra,Partial shared (2–6 models),72,145,49.7,61.1
-gpt-6.3-astra,Model-unique (1 model only),4,145,2.8,100.0
-gemini-3.8-flash,Universal (≥7 models),68,156,43.6,82.4
-gemini-3.8-flash,Partial shared (2–6 models),79,156,50.6,67.1
-gemini-3.8-flash,Model-unique (1 model only),9,156,5.8,11.1
-gpt-6.2-sol,Universal (≥7 models),68,169,40.2,82.4
-gpt-6.2-sol,Partial shared (2–6 models),91,169,53.8,59.3
-gpt-6.2-sol,Model-unique (1 model only),10,169,5.9,60.0
-deepseek-v4-pro_thinking-on,Universal (≥7 models),67,178,37.6,83.6
-deepseek-v4-pro_thinking-on,Partial shared (2–6 models),99,178,55.6,57.6
-deepseek-v4-pro_thinking-on,Model-unique (1 model only),12,178,6.7,25.0
-deepseek-v4-pro_thinking-off,Universal (≥7 models),58,204,28.4,82.8
-deepseek-v4-pro_thinking-off,Partial shared (2–6 models),93,204,45.6,62.4
-deepseek-v4-pro_thinking-off,Model-unique (1 model only),53,204,26.0,49.1
+claude-opus-5-6,Universal (≥7 models),49,110,44.5,87.8
+claude-opus-5-6,Partial shared (2–6 models),58,110,52.7,77.6
+claude-opus-5-6,Model-unique (1 model only),3,110,2.7,66.7
+claude-sonnet-5-6,Universal (≥7 models),51,120,42.5,84.3
+claude-sonnet-5-6,Partial shared (2–6 models),67,120,55.8,74.6
+claude-sonnet-5-6,Model-unique (1 model only),2,120,1.7,0.0
+gemini-4-neon,Universal (≥7 models),51,119,42.9,84.3
+gemini-4-neon,Partial shared (2–6 models),66,119,55.5,71.2
+gemini-4-neon,Model-unique (1 model only),2,119,1.7,100.0
+gpt-6.3-astra,Universal (≥7 models),53,128,41.4,84.9
+gpt-6.3-astra,Partial shared (2–6 models),71,128,55.5,62.0
+gpt-6.3-astra,Model-unique (1 model only),4,128,3.1,100.0
+gemini-3.8-flash,Universal (≥7 models),52,138,37.7,84.6
+gemini-3.8-flash,Partial shared (2–6 models),77,138,55.8,67.5
+gemini-3.8-flash,Model-unique (1 model only),9,138,6.5,11.1
+gpt-6.2-sol,Universal (≥7 models),52,150,34.7,84.6
+gpt-6.2-sol,Partial shared (2–6 models),88,150,58.7,59.1
+gpt-6.2-sol,Model-unique (1 model only),10,150,6.7,60.0
+deepseek-v4-pro_thinking-on,Universal (≥7 models),51,160,31.9,86.3
+deepseek-v4-pro_thinking-on,Partial shared (2–6 models),97,160,60.6,57.7
+deepseek-v4-pro_thinking-on,Model-unique (1 model only),12,160,7.5,25.0
+deepseek-v4-pro_thinking-off,Universal (≥7 models),44,189,23.3,86.4
+deepseek-v4-pro_thinking-off,Partial shared (2–6 models),91,189,48.1,61.5
+deepseek-v4-pro_thinking-off,Model-unique (1 model only),54,189,28.6,50.0

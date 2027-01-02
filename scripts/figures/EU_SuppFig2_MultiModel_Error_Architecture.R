@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Supplementary Fig. 2: Multi-Model Error Architecture (N = 532)
+# Supplementary Fig. 2: Multi-Model Error Architecture (N = 512)
 # Spec: 190 mm double-column, (A)/(B)/(C) uppercase bold tags, zero-void 3-panel layout, 1000 DPI LZW TIFF + PDF + PNG
 
 source("scripts/figures/design_tokens_EU.R")
@@ -17,13 +17,16 @@ mult_df <- read_csv(file.path(PLOT_DIR, "figS1v2_multiplicity.csv"), show_col_ty
 jacc_df <- read_csv(file.path(PLOT_DIR, "figS1v2_jaccard_matrix.csv"), show_col_types = FALSE)
 anat_df <- read_csv(file.path(PLOT_DIR, "figS1v2_miss_anatomy.csv"), show_col_types = FALSE)
 
-# --- Panel (A): Multi-Model Error Multiplicity Spectrum (0..8 models missed, N = 532) ---
+# --- Panel (A): Multi-Model Error Multiplicity Spectrum (0..8 models missed, N = 512) ---
 mult_df <- mult_df %>%
   mutate(
     k_f    = factor(n_models_missed, levels = 0:8),
     band_f = factor(BAND_LABELS_INLINE[agreement_band], levels = rev(unname(BAND_LABELS_INLINE[BAND_LEVELS])))
   )
 mult_tot <- mult_df %>% distinct(k_f, n_models_missed, mult_total, grey_pct)
+n_k <- function(k, bands = BAND_LEVELS) sum(mult_df$count[mult_df$n_models_missed == k & mult_df$agreement_band %in% bands])
+hit_all  <- n_k(0)
+miss_all <- n_k(8)
 
 p_a <- ggplot(mult_df, aes(x = k_f, y = count, fill = band_f)) +
   geom_col(width = 0.72, color = "white", linewidth = 0.25, alpha = 0.92) +
@@ -33,13 +36,13 @@ p_a <- ggplot(mult_df, aes(x = k_f, y = count, fill = band_f)) +
     inherit.aes = FALSE, size = 2.05, fontface = "bold", color = "black"
   ) +
   annotate("text", x = 3.2, y = 178,
-           label = "All 8 models match:\n198 items (37.2%);\n48.5% Consensus \u226575%",
+           label = sprintf("All 8 models match:\n%d items (%.1f%%);\n%.1f%% Consensus \u226575%%", hit_all, 100 * hit_all / sum(mult_df$count), 100 * n_k(0, c("strong", "consensus")) / hit_all),
            hjust = 0, size = 1.98, fontface = "italic", color = "#1B4F72", lineheight = 1.02) +
   annotate("curve", x = 3.05, xend = 1.48, y = 182, yend = 186,
            curvature = 0.18, linewidth = 0.38, color = "#1B4F72",
            arrow = arrow(length = unit(0.10, "cm"), type = "closed")) +
   annotate("text", x = 4.5, y = 104,
-           label = "Universal 8-model misses:\n39/44 (88.6%) Grey Zone\n(only 1/44 Consensus)",
+           label = sprintf("Universal 8-model misses:\n%d/%d (%.1f%%) Grey Zone\n(%d/%d Consensus)", n_k(8, "no"), miss_all, 100 * n_k(8, "no") / miss_all, n_k(8, c("strong", "consensus")), miss_all),
            hjust = 0, size = 1.98, fontface = "italic", color = "#A93226", lineheight = 1.02) +
   annotate("curve", x = 7.75, xend = 8.92, y = 85, yend = 56,
            curvature = -0.22, linewidth = 0.38, color = "#A93226",
@@ -53,7 +56,7 @@ p_a <- ggplot(mult_df, aes(x = k_f, y = count, fill = band_f)) +
   labs(
     x = "Number of models missing Top-1 (out of 8)",
     y = "Clinical items (n)",
-    title = "Error multiplicity spectrum (N = 532)"
+    title = "Error multiplicity spectrum (N = 512)"
   ) +
   theme_classic(base_size = 7.9) +
   eu_classic_overrides(7.9) +
@@ -89,7 +92,7 @@ jacc_df <- jacc_df %>%
     row_f = factor(mod_tiny[model_row], levels = rev(unname(mod_tiny[mod_ord_b]))),
     col_f = factor(mod_tiny[model_col], levels = unname(mod_tiny[mod_ord_b])),
     fill_val = ifelse(is_diag == 1, NA_real_, jaccard_pct),
-    cell_lbl = ifelse(is_diag == 1, sprintf("n=%d", shared_n), sprintf("%.0f", jaccard_pct)),
+    cell_lbl = ifelse(is_diag == 1, sprintf("n=%d", shared_n), sprintf("%.0f", 100 * shared_n / union_n)),
     txt_col  = case_when(
       is_diag == 1 ~ "#1B4F72",
       jaccard_pct >= 54 ~ "white",
@@ -170,7 +173,7 @@ p_c <- ggplot(anat_df, aes(x = count, y = short_f, fill = cat_f)) +
   scale_fill_manual(values = pal_anat, breaks = rev(cat_levels), name = "Miss category") +
   scale_x_continuous(limits = c(0, 278), breaks = seq(0, 200, 50), expand = expansion(mult = c(0, 0.02))) +
   labs(
-    x = "Number of missed items (out of N = 532)",
+    x = "Number of missed items (out of N = 512)",
     y = NULL,
     title = "Per-model miss anatomy: three proprietary flagships make only 2\u20134 solo errors (<0.8%)"
   ) +

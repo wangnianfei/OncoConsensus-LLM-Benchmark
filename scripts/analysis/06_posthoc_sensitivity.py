@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post hoc sensitivity analyses for Supplementary Table 5 (2025-2026 core, N = 532).
+"""Post hoc sensitivity analyses for Supplementary Table 5 (2025-2026 core, N = 512).
 
 Reads archived raw outputs only; standard library only; bootstrap seed fixed.
 Writes outputs/publication_tables/Supplementary_Table5_Posthoc_Sensitivity.csv
@@ -7,6 +7,8 @@ Writes outputs/publication_tables/Supplementary_Table5_Posthoc_Sensitivity.csv
 import csv, json, random
 from math import comb, sqrt
 from pathlib import Path
+
+from source_corrections import correct_cards
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "outputs" / "publication_tables" / "Supplementary_Table5_Posthoc_Sensitivity.csv"
@@ -72,13 +74,13 @@ def fisher(a, b, c, d):
     return sum(p for p in map(pm, range(max(0, k - n + r), min(r, k) + 1)) if p <= pm(a) * (1 + 1e-9))
 
 
-cards = load(REPO / "data/benchmark_packs/01_main_dual_cancer_prospective_532.jsonl")
+cards = correct_cards(load(REPO / "data/benchmark_packs/01_main_dual_cancer_prospective_532.jsonl"))
 U, truth = list(cards), {u: c["ground_truth_human"] for u, c in cards.items()}
 band = {u: t["agreement_band"] for u, t in truth.items()}
 grey = [u for u in U if band[u] not in ("strong", "consensus", "near")]
 strong = [u for u in U if band[u] == "strong"]
 part2 = [u for u in U if cards[u]["edition"] == "APCCC_2026_Part2"]
-assert (len(U), len(grey), len(strong), len(part2)) == (532, 251, 41, 181)
+assert (len(U), len(grey), len(strong), len(part2)) == (512, 238, 38, 181)
 
 # Adjustment covariates for the token-plurality association (ranks of option count and prompt length)
 ADJ = [ranks([cards[u]["num_options"] for u in U]),
@@ -112,8 +114,8 @@ for m in MODELS:
         "pred_minus_actual_share_grey_pp": boot([share[u] for u in grey]),
         "part2_top1_pct": f"{mean([hit[u] for u in part2]):.1f}",
         "part2_grey_overconfidence_pp": f"{mean([conf[u] - truth[u]['top1_percent'] for u in part2 if u in set(grey)]):.1f}",
-        "reasoned_strong_n41": ns if has else "", "reasoned_grey_n251": ng if has else "",
-        "fisher_p": f"{fisher(ns, 41 - ns, ng, 251 - ng):.2g}" if has else "",
+        "reasoned_strong_n38": ns if has else "", "reasoned_grey_n238": ng if has else "",
+        "fisher_p": f"{fisher(ns, 38 - ns, ng, 238 - ng):.2g}" if has else "",
         "rho_tokens_confidence": f"{spearman(list(tok.values()), list(conf.values())):.2f}" if has else "",
         "auc_confidence": f"{auc([-conf[u] for u in U], lab):.2f}",
         "auc_tokens": f"{auc([tok[u] for u in U], lab):.2f}" if has else "",

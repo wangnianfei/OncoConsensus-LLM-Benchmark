@@ -13,6 +13,10 @@ import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from source_corrections import correct_cards
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PLOT_DIR = REPO_ROOT / "outputs" / "plot_data"
 TAB_DIR = REPO_ROOT / "outputs" / "tables"
@@ -101,16 +105,18 @@ def classify_subspecialty(card: dict) -> str:
 
 
 def main():
-    # Load 532 cards
+    # Load core cards
     cards = {}
     with KIT_532.open("r", encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 c = json.loads(line)
                 cards[c["uid"]] = c
+    cards = correct_cards(cards)
+    N = len(cards)
 
-    # Load item-level 532 scores (4,256 rows)
-    items = list(csv.DictReader((PLOT_DIR / "fig2_main_532_items.csv").open("r", encoding="utf-8")))
+    # Load item-level 532 scores (4,096 rows)
+    items = list(csv.DictReader((PLOT_DIR / "fig2_core_items.csv").open("r", encoding="utf-8")))
     by_uid = defaultdict(dict)
     for r in items:
         by_uid[r["uid"]][r["model"]] = r
@@ -143,8 +149,8 @@ def main():
         [(pat, sum(bc.values()), bc) for pat, bc in pattern_counts.items()],
         key=lambda x: (-x[1], -len(x[0].split("|")))
     )
-    print(f"[S1 UpSet] Total items with >=1 model miss: {sum(x[1] for x in pat_totals)} / 532")
-    print(f"[S1 UpSet] All 8 models correct simultaneously: {532 - sum(x[1] for x in pat_totals)} / 532 ({100*(532 - sum(x[1] for x in pat_totals))/532:.1f}%)")
+    print(f"[S1 UpSet] Total items with >=1 model miss: {sum(x[1] for x in pat_totals)} / {N}")
+    print(f"[S1 UpSet] All 8 models correct simultaneously: {N - sum(x[1] for x in pat_totals)} / {N} ({100*(N - sum(x[1] for x in pat_totals))/N:.1f}%)")
     print("[S1 UpSet] Top 10 miss intersection patterns:")
     for pat, tot, bc in pat_totals[:10]:
         ms = [MODEL_SHORT[m].split()[0] + ("-" + MODEL_SHORT[m].split()[1] if len(MODEL_SHORT[m].split()) > 1 else "") for m in pat.split("|")]
@@ -176,7 +182,7 @@ def main():
             })
 
     upset_sets = [
-        {"model": m, "model_label": MODEL_SHORT[m], "total_misses": model_total_misses[m], "miss_pct": round(100 * model_total_misses[m] / 532, 1)}
+        {"model": m, "model_label": MODEL_SHORT[m], "total_misses": model_total_misses[m], "miss_pct": round(100 * model_total_misses[m] / N, 1)}
         for m in MODEL_ORDER
     ]
     write_csv(PLOT_DIR / "figS1_upset_bars.csv", list(upset_bars[0].keys()), upset_bars)
@@ -186,7 +192,7 @@ def main():
     # ------------------------------------------------------------------
     # 2. Fig S2: 6-Dimensional Capability Radar / Polar Rose Profiles
     # ------------------------------------------------------------------
-    t2 = {r["model"]: r for r in csv.DictReader((TAB_DIR / "Table2_Main_Prospective_532_Overview.csv").open("r", encoding="utf-8"))}
+    t2 = {r["model"]: r for r in csv.DictReader((TAB_DIR / "Table2_Core_Overview.csv").open("r", encoding="utf-8"))}
     ts2 = {r["model"]: r for r in csv.DictReader((TAB_DIR / "TableS2_Longitudinal_20_Paradigm_Shifts.csv").open("r", encoding="utf-8"))}
     t3 = {r["model"]: r for r in csv.DictReader((TAB_DIR / "Table3_RealWorld_NL75_Global75_APAC10.csv").open("r", encoding="utf-8"))}
 
@@ -221,7 +227,7 @@ def main():
     # ------------------------------------------------------------------
     uid_domain = {uid: classify_subspecialty(cards[uid]) for uid in cards}
     dom_counts = Counter(uid_domain.values())
-    print("\n[S3 Subspecialty Domains] Item counts across N=532:")
+    print(f"\n[S3 Subspecialty Domains] Item counts across N={N}:")
     for dom, cnt in dom_counts.most_common():
         print(f"  {dom:34s}: n={cnt}")
 

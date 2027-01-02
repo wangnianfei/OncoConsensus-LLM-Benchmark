@@ -1055,19 +1055,12 @@ StGallen_2025_Main_Q001,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Gene
 StGallen_2025_Main_Q002,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Genetic Testing,2,73,0.0,consensus,83.56,0.6447,1
 StGallen_2025_Main_Q003,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Genetic Testing,2,75,0.0,consensus,77.33,0.7722,1
 StGallen_2025_Main_Q004,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Genetic Testing,2,75,0.0,consensus,76.0,0.795,1
-StGallen_2025_Main_Q005,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Genetic Testing,7,4,0.0,no,25.69,0.8597,1
-StGallen_2025_Main_Q006,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Genetic Testing,3,1,0.0,no,39.35,0.9925,1
 StGallen_2025_Main_Q007,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Genetic Testing,4,66,0.0,near,65.15,0.6106,1
 StGallen_2025_Main_Q008,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Genetic Testing,4,66,0.0,consensus,78.79,0.4524,1
-StGallen_2025_Main_Q009,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Ductal carcinoma in situ,4,4,0.0,no,28.07,0.9953,1
-StGallen_2025_Main_Q010,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Ductal carcinoma in situ,3,0,0.0,no,36.34,0.9977,1
-StGallen_2025_Main_Q011,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Ductal carcinoma in situ,5,66,0.0,no,27.97,0.9637,1
-StGallen_2025_Main_Q012,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Ductal carcinoma in situ,2,0,0.0,strong,100.0,0.0,1
+StGallen_2025_Main_Q011,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Ductal carcinoma in situ,5,66,0.0,no,39.39,0.8853,1
 StGallen_2025_Main_Q013,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,6,65,0.0,near,61.54,0.644,1
-StGallen_2025_Main_Q014,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,3,0,0.0,no,38.71,0.9872,1
 StGallen_2025_Main_Q015,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,2,64,0.0,strong,100.0,0.0,1
 StGallen_2025_Main_Q016,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,2,67,0.0,near,59.7,0.9727,1
-StGallen_2025_Main_Q017,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Breast and Axillary surgery,6,4,0.0,no,24.81,0.942,1
 StGallen_2025_Main_Q018,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,3,68,0.0,strong,94.12,0.2407,1
 StGallen_2025_Main_Q019,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,3,65,0.0,no,49.23,0.8696,1
 StGallen_2025_Main_Q020,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,3,65,0.0,near,64.62,0.7894,1
@@ -1081,12 +1074,10 @@ StGallen_2025_Main_Q027,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radi
 StGallen_2025_Main_Q028,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,2,62,0.0,consensus,82.26,0.6744,1
 StGallen_2025_Main_Q029,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,4,61,0.0,no,59.02,0.6735,1
 StGallen_2025_Main_Q030,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,6,63,0.0,no,47.62,0.7489,1
-StGallen_2025_Main_Q031,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,2,2,0.0,no,54.72,0.9936,1
 StGallen_2025_Main_Q032,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,4,52,0.0,no,40.38,0.9313,1
 StGallen_2025_Main_Q033,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,4,47,0.0,no,29.79,0.9855,1
 StGallen_2025_Main_Q034,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,6,69,0.0,near,71.01,0.531,1
-StGallen_2025_Main_Q035,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,6,67,0.0,no,26.8,0.8947,1
-StGallen_2025_Main_Q036,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,2,0,0.0,no,58.65,0.9783,1
+StGallen_2025_Main_Q035,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,6,67,0.0,no,58.21,0.7334,1
 StGallen_2025_Main_Q037,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,5,66,0.0,no,43.94,0.8615,1
 StGallen_2025_Main_Q038,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,4,60,0.0,no,48.33,0.891,1
 StGallen_2025_Main_Q039,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,2,65,0.0,consensus,87.69,0.5382,1
@@ -1095,12 +1086,11 @@ StGallen_2025_Main_Q041,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radi
 StGallen_2025_Main_Q042,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,3,65,0.0,consensus,83.08,0.4608,1
 StGallen_2025_Main_Q043,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,2,66,0.0,consensus,84.85,0.6136,1
 StGallen_2025_Main_Q044,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,4,65,0.0,near,66.15,0.6048,1
-StGallen_2025_Main_Q045,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,2,0,0.0,near,69.13,0.8917,1
 StGallen_2025_Main_Q046,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,4,63,0.0,near,63.49,0.7042,1
 StGallen_2025_Main_Q047,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,2,61,0.0,strong,91.8,0.4092,1
 StGallen_2025_Main_Q048,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,5,64,0.0,no,54.69,0.7444,1
-StGallen_2025_Main_Q049,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,6,64,0.0,no,25.2,0.8726,1
-StGallen_2025_Main_Q050,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,5,69,0.0,no,28.99,0.9147,1
+StGallen_2025_Main_Q049,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,6,64,0.0,near,68.75,0.5694,1
+StGallen_2025_Main_Q050,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,5,69,0.0,no,52.17,0.7768,1
 StGallen_2025_Main_Q051,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,4,63,0.0,no,49.21,0.7974,1
 StGallen_2025_Main_Q052,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,4,61,0.0,no,39.34,0.9159,1
 StGallen_2025_Main_Q053,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,3,63,0.0,consensus,88.89,0.3866,1
@@ -1109,30 +1099,21 @@ StGallen_2025_Main_Q055,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radi
 StGallen_2025_Main_Q056,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,5,62,0.0,no,53.23,0.5876,1
 StGallen_2025_Main_Q057,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Radiation Therapy,2,58,0.0,near,60.34,0.9689,1
 StGallen_2025_Main_Q058,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,63,0.0,near,61.9,0.9587,1
-StGallen_2025_Main_Q059,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,5,62,0.0,no,48.44,0.8338,1
+StGallen_2025_Main_Q059,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,5,62,0.0,near,64.52,0.5716,1
 StGallen_2025_Main_Q060,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,63,0.0,no,52.38,0.9984,1
 StGallen_2025_Main_Q061,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,5,64,0.0,no,37.5,0.9201,1
 StGallen_2025_Main_Q062,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,4,64,0.0,no,54.69,0.7639,1
 StGallen_2025_Main_Q063,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,4,63,0.0,no,52.38,0.6599,1
 StGallen_2025_Main_Q064,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,61,0.0,no,54.1,0.9951,1
 StGallen_2025_Main_Q065,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,60,0.0,near,68.33,0.9008,1
-StGallen_2025_Main_Q066,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,3,0,0.0,near,72.69,0.6213,1
 StGallen_2025_Main_Q067,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,59,0.0,near,72.88,0.8432,1
 StGallen_2025_Main_Q068,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,60,0.0,consensus,85.0,0.6098,1
 StGallen_2025_Main_Q069,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,60,0.0,near,71.67,0.8599,1
 StGallen_2025_Main_Q070,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,59,0.0,near,66.1,0.9239,1
 StGallen_2025_Main_Q071,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,3,59,0.0,near,66.1,0.7826,1
-StGallen_2025_Main_Q072,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,3,1,0.0,near,64.31,0.7964,1
-StGallen_2025_Main_Q073,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,3,0,0.0,strong,100.0,0.0,1
-StGallen_2025_Main_Q074,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,4,0,0.0,strong,100.0,0.0,1
-StGallen_2025_Main_Q075,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,3,0,0.0,no,0.0,0.0,1
-StGallen_2025_Main_Q076,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,2,0.0,near,60.06,0.9706,1
-StGallen_2025_Main_Q077,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,0,0.0,consensus,82.4,0.6712,1
 StGallen_2025_Main_Q078,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,3,61,0.0,no,44.26,0.9017,1
-StGallen_2025_Main_Q079,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,3,1,0.0,no,52.95,0.9245,1
 StGallen_2025_Main_Q080,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,4,58,0.0,near,60.34,0.7383,1
 StGallen_2025_Main_Q081,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,4,59,0.0,no,33.9,0.8956,1
-StGallen_2025_Main_Q082,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,2,0.0,no,57.03,0.9857,1
 StGallen_2025_Main_Q083,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,2,60,0.0,strong,91.67,0.4137,1
 StGallen_2025_Main_Q084,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Let’s have a break!,4,62,0.0,no,56.45,0.6604,1
 StGallen_2025_Main_Q085,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Treatment of Older Breast Cancer Patients,4,67,0.0,near,64.18,0.6449,1
@@ -1145,7 +1126,7 @@ StGallen_2025_Main_Q091,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Trea
 StGallen_2025_Main_Q092,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Treatment of Older Breast Cancer Patients,2,67,0.0,near,71.64,0.8603,1
 StGallen_2025_Main_Q093,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Treatment of Older Breast Cancer Patients,3,65,0.0,no,52.31,0.9197,1
 StGallen_2025_Main_Q094,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Treatment of Older Breast Cancer Patients,3,59,0.0,no,35.59,0.999,1
-StGallen_2025_Main_Q095,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Treatment of Older Breast Cancer Patients,4,60,0.0,no,35.09,0.9328,1
+StGallen_2025_Main_Q095,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Treatment of Older Breast Cancer Patients,4,60,0.0,no,50.0,0.8714,1
 StGallen_2025_Main_Q096,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Treatment of Older Breast Cancer Patients,6,63,0.0,no,42.86,0.6983,1
 StGallen_2025_Main_Q097,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Treatment of Older Breast Cancer Patients,4,62,0.0,no,33.87,0.8907,1
 StGallen_2025_Main_Q098,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Oligometastatic breast cancer,4,66,0.0,near,71.21,0.5801,1
@@ -1168,7 +1149,6 @@ StGallen_2025_Live_S9,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Live C
 StGallen_2025_Live_S10,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Live Consensus Session,5,58,0.0,no,42.57,0.6834,1
 StGallen_2025_Live_N12,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Live Consensus Session,3,68,0.0,no,41.41,0.9871,1
 StGallen_2025_Live_N17,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Live Consensus Session,2,67,0.0,no,53.7,0.996,1
-StGallen_2025_Live_S13,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Live Consensus Session,2,70,0.0,consensus,87.1,0.5547,1
 StGallen_2025_Live_N13,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Live Consensus Session,5,66,0.0,no,49.5,0.7942,1
 StGallen_2025_Live_N5,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Live Consensus Session,3,62,0.0,near,74.0,0.6375,1
 StGallen_2025_Live_N19,Early Breast Cancer (St. Gallen),2025,StGallen_2025,Live Consensus Session,4,65,0.0,near,63.0,0.6435,1

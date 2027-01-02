@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Prepare data for Redesigned Supplementary Figure S1 (Zero-Void 3-Panel Error Architecture):
-  Panel a: Error Multiplicity Spectrum (0 to 8 models missing, N = 532), stacked by Human Consensus Tier
+  Panel a: Error Multiplicity Spectrum (0 to 8 models missing, N = 512), stacked by Human Consensus Tier
   Panel b: 8x8 Pairwise Co-Failure Matrix (Jaccard error similarity & shared miss count; diagonal = total misses)
   Panel c: Per-Model Miss Anatomy (Unique miss [1 model] vs. Partial shared [2-6] vs. Universal blind spot [7-8])
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PLOT_DIR = REPO_ROOT / "outputs" / "plot_data"
-IN_CSV = PLOT_DIR / "fig2_main_532_items.csv"
+IN_CSV = PLOT_DIR / "fig2_core_items.csv"
 
 MODEL_ORDER = [
     "claude-opus-5-6",
@@ -41,7 +41,8 @@ for r in rows:
         model_miss_items[m].add(qid)
 
 all_qids = sorted(item_band.keys())
-assert len(all_qids) == 532, f"Expected 532 items, got {len(all_qids)}"
+N = len(all_qids)
+assert N == 512, f"Expected 512 items, got {N}"
 
 # --- 1. Panel a: Error Multiplicity (0..8) x Consensus Tier ---
 mult_counts = Counter()
@@ -103,7 +104,7 @@ for k in range(0, 9):
     tot = mult_totals[k]
     g = mult_counts[(k, "no")]
     c75 = mult_counts[(k, "strong")] + mult_counts[(k, "consensus")]
-    print(f"  k={k}: total={tot:3d} ({100*tot/532:4.1f}%) | Cons>=75%={c75:3d} ({100*c75/tot:4.1f}%) | Grey={g:3d} ({100*g/tot:4.1f}%)")
+    print(f"  k={k}: total={tot:3d} ({100*tot/N:4.1f}%) | Cons>=75%={c75:3d} ({100*c75/tot:4.1f}%) | Grey={g:3d} ({100*g/tot:4.1f}%)")
 
 print("\n=== Panel c: Per-Model Miss Anatomy ===")
 for m in MODEL_ORDER:

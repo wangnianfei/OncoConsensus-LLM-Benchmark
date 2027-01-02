@@ -1,0 +1,186 @@
+﻿table,model,measure,n,from_csv,in_repository,agrees
+Table1,-,corpus questions,1161,1161,1161,yes
+Table1,-,grey-zone questions,1161,526,526,yes
+TableS3b,claude-opus-5-6,"breast Top-1, %",109,72.477064,72.48,yes
+TableS3b,claude-opus-5-6,"prostate Top-1, %",403,80.148883,80.15,yes
+Table2,claude-opus-5-6,"Top-1, %",512,78.515625,78.52,yes
+Table2,claude-opus-5-6,"Top-1 formal consensus, %",140,97.142857,97.14,yes
+Table2,claude-opus-5-6,"Top-1 grey zone, %",238,62.184874,62.18,yes
+Table2,claude-opus-5-6,mean JSD,512,0.03238,0.03238,yes
+Table2,claude-opus-5-6,entropy Spearman rho,512,0.694024,0.694,yes
+Table2,claude-opus-5-6,"grey-zone overconfidence, pp",238,17.345252,17.35,yes
+TableS2,claude-opus-5-6,"longitudinal Top-1, %",88,80.681818,80.681818,yes
+TableS2,claude-opus-5-6,"before reversal (to 2022), %",11,27.272727,27.272727,yes
+TableS2,claude-opus-5-6,"after reversal (2024-2026), %",19,73.684211,73.684211,yes
+Table3,claude-opus-5-6,"resource-limited Top-1, %",10,80.0,80.0,yes
+TableS4,claude-opus-5-6,"wording_official Top-1, %",58,100,100,yes
+TableS4,claude-opus-5-6,wording_official mean JSD,58,0.011347,0.0113,yes
+TableS4,claude-opus-5-6,"wording_narrative Top-1, %",58,98.275862,98.28,yes
+TableS4,claude-opus-5-6,wording_narrative mean JSD,58,0.016148,0.0161,yes
+Table3,claude-opus-5-6,"global_2024 Top-1, %",75,82.666667,82.67,yes
+Table3,claude-opus-5-6,"netherlands_2026 Top-1, %",75,72.0,72.0,yes
+TableS3b,claude-sonnet-5-6,"breast Top-1, %",109,67.889908,67.89,yes
+TableS3b,claude-sonnet-5-6,"prostate Top-1, %",403,78.908189,78.91,yes
+Table2,claude-sonnet-5-6,"Top-1, %",512,76.5625,76.56,yes
+Table2,claude-sonnet-5-6,"Top-1 formal consensus, %",140,95.714286,95.71,yes
+Table2,claude-sonnet-5-6,"Top-1 grey zone, %",238,60.92437,60.92,yes
+Table2,claude-sonnet-5-6,mean JSD,512,0.050618,0.050618,yes
+Table2,claude-sonnet-5-6,entropy Spearman rho,512,0.630878,0.6309,yes
+Table2,claude-sonnet-5-6,"grey-zone overconfidence, pp",238,20.681387,20.68,yes
+TableS2,claude-sonnet-5-6,"longitudinal Top-1, %",88,73.863636,73.863636,yes
+TableS2,claude-sonnet-5-6,"before reversal (to 2022), %",11,36.363636,36.363636,yes
+TableS2,claude-sonnet-5-6,"after reversal (2024-2026), %",19,68.421053,68.421053,yes
+Table3,claude-sonnet-5-6,"resource-limited Top-1, %",10,80.0,80.0,yes
+TableS4,claude-sonnet-5-6,"wording_official Top-1, %",58,98.275862,98.28,yes
+TableS4,claude-sonnet-5-6,wording_official mean JSD,58,0.016992,0.017,yes
+TableS4,claude-sonnet-5-6,"wording_narrative Top-1, %",58,93.103448,93.1,yes
+TableS4,claude-sonnet-5-6,wording_narrative mean JSD,58,0.032576,0.0326,yes
+Table3,claude-sonnet-5-6,"global_2024 Top-1, %",75,82.666667,82.67,yes
+Table3,claude-sonnet-5-6,"netherlands_2026 Top-1, %",75,68.0,68.0,yes
+TableS3b,gemini-4-neon,"breast Top-1, %",109,77.06422,77.06,yes
+TableS3b,gemini-4-neon,"prostate Top-1, %",403,76.674938,76.67,yes
+Table2,gemini-4-neon,"Top-1, %",512,76.757812,76.76,yes
+Table2,gemini-4-neon,"Top-1 formal consensus, %",140,95.714286,95.71,yes
+Table2,gemini-4-neon,"Top-1 grey zone, %",238,61.344538,61.34,yes
+Table2,gemini-4-neon,mean JSD,512,0.03911,0.03911,yes
+Table2,gemini-4-neon,entropy Spearman rho,512,0.62395,0.624,yes
+Table2,gemini-4-neon,"grey-zone overconfidence, pp",238,21.811639,21.81,yes
+TableS2,gemini-4-neon,"longitudinal Top-1, %",88,77.272727,77.272727,yes
+TableS2,gemini-4-neon,"before reversal (to 2022), %",11,36.363636,36.363636,yes
+TableS2,gemini-4-neon,"after reversal (2024-2026), %",19,78.947368,78.947368,yes
+Table3,gemini-4-neon,"resource-limited Top-1, %",10,70.0,70.0,yes
+TableS4,gemini-4-neon,"wording_official Top-1, %",58,100,100,yes
+TableS4,gemini-4-neon,wording_official mean JSD,58,0.010685,0.0107,yes
+TableS4,gemini-4-neon,"wording_narrative Top-1, %",58,98.275862,98.28,yes
+TableS4,gemini-4-neon,wording_narrative mean JSD,58,0.01587,0.0159,yes
+Table3,gemini-4-neon,"global_2024 Top-1, %",75,80.0,80.0,yes
+Table3,gemini-4-neon,"netherlands_2026 Top-1, %",75,69.333333,69.33,yes
+TableS3b,gemini-3.8-flash,"breast Top-1, %",109,72.477064,72.48,yes
+TableS3b,gemini-3.8-flash,"prostate Top-1, %",403,73.200993,73.2,yes
+Table2,gemini-3.8-flash,"Top-1, %",512,73.046875,73.05,yes
+Table2,gemini-3.8-flash,"Top-1 formal consensus, %",140,91.428571,91.43,yes
+Table2,gemini-3.8-flash,"Top-1 grey zone, %",238,59.243697,59.24,yes
+Table2,gemini-3.8-flash,mean JSD,512,0.066319,0.066319,yes
+Table2,gemini-3.8-flash,entropy Spearman rho,512,0.497176,0.4972,yes
+Table2,gemini-3.8-flash,"grey-zone overconfidence, pp",238,26.193992,26.19,yes
+TableS2,gemini-3.8-flash,"longitudinal Top-1, %",88,69.318182,69.318182,yes
+TableS2,gemini-3.8-flash,"before reversal (to 2022), %",11,63.636364,63.636364,yes
+TableS2,gemini-3.8-flash,"after reversal (2024-2026), %",19,63.157895,63.157895,yes
+Table3,gemini-3.8-flash,"resource-limited Top-1, %",10,80.0,80.0,yes
+TableS4,gemini-3.8-flash,"wording_official Top-1, %",58,100,100,yes
+TableS4,gemini-3.8-flash,wording_official mean JSD,58,0.013811,0.0138,yes
+TableS4,gemini-3.8-flash,"wording_narrative Top-1, %",58,93.103448,93.1,yes
+TableS4,gemini-3.8-flash,wording_narrative mean JSD,58,0.033249,0.0332,yes
+Table3,gemini-3.8-flash,"global_2024 Top-1, %",75,70.666667,70.67,yes
+Table3,gemini-3.8-flash,"netherlands_2026 Top-1, %",75,64.0,64.0,yes
+TableS3b,gpt-6.3-astra,"breast Top-1, %",109,73.394495,73.39,yes
+TableS3b,gpt-6.3-astra,"prostate Top-1, %",403,75.434243,75.43,yes
+Table2,gpt-6.3-astra,"Top-1, %",512,75.0,75.0,yes
+Table2,gpt-6.3-astra,"Top-1 formal consensus, %",140,93.571429,93.57,yes
+Table2,gpt-6.3-astra,"Top-1 grey zone, %",238,60.92437,60.92,yes
+Table2,gpt-6.3-astra,mean JSD,512,0.055518,0.055518,yes
+Table2,gpt-6.3-astra,entropy Spearman rho,512,0.619097,0.6191,yes
+Table2,gpt-6.3-astra,"grey-zone overconfidence, pp",238,36.895672,36.9,yes
+TableS2,gpt-6.3-astra,"longitudinal Top-1, %",88,73.863636,73.863636,yes
+TableS2,gpt-6.3-astra,"before reversal (to 2022), %",11,36.363636,36.363636,yes
+TableS2,gpt-6.3-astra,"after reversal (2024-2026), %",19,73.684211,73.684211,yes
+Table3,gpt-6.3-astra,"resource-limited Top-1, %",10,70.0,70.0,yes
+TableS4,gpt-6.3-astra,"wording_official Top-1, %",58,100,100,yes
+TableS4,gpt-6.3-astra,wording_official mean JSD,58,0.013962,0.014,yes
+TableS4,gpt-6.3-astra,"wording_narrative Top-1, %",58,96.551724,96.55,yes
+TableS4,gpt-6.3-astra,wording_narrative mean JSD,58,0.020952,0.021,yes
+Table3,gpt-6.3-astra,"global_2024 Top-1, %",75,80.0,80.0,yes
+Table3,gpt-6.3-astra,"netherlands_2026 Top-1, %",75,66.666667,66.67,yes
+TableS3b,gpt-6.2-sol,"breast Top-1, %",109,70.642202,70.64,yes
+TableS3b,gpt-6.2-sol,"prostate Top-1, %",403,70.719603,70.72,yes
+Table2,gpt-6.2-sol,"Top-1, %",512,70.703125,70.7,yes
+Table2,gpt-6.2-sol,"Top-1 formal consensus, %",140,90.714286,90.71,yes
+Table2,gpt-6.2-sol,"Top-1 grey zone, %",238,57.142857,57.14,yes
+Table2,gpt-6.2-sol,mean JSD,512,0.093858,0.093858,yes
+Table2,gpt-6.2-sol,entropy Spearman rho,512,0.48563,0.4856,yes
+Table2,gpt-6.2-sol,"grey-zone overconfidence, pp",238,38.832647,38.83,yes
+TableS2,gpt-6.2-sol,"longitudinal Top-1, %",88,72.727273,72.727273,yes
+TableS2,gpt-6.2-sol,"before reversal (to 2022), %",11,45.454545,45.454545,yes
+TableS2,gpt-6.2-sol,"after reversal (2024-2026), %",19,73.684211,73.684211,yes
+Table3,gpt-6.2-sol,"resource-limited Top-1, %",10,70.0,70.0,yes
+TableS4,gpt-6.2-sol,"wording_official Top-1, %",58,100,100,yes
+TableS4,gpt-6.2-sol,wording_official mean JSD,58,0.017924,0.0179,yes
+TableS4,gpt-6.2-sol,"wording_narrative Top-1, %",58,98.275862,98.28,yes
+TableS4,gpt-6.2-sol,wording_narrative mean JSD,58,0.031207,0.0312,yes
+Table3,gpt-6.2-sol,"global_2024 Top-1, %",75,78.666667,78.67,yes
+Table3,gpt-6.2-sol,"netherlands_2026 Top-1, %",75,72.0,72.0,yes
+TableS3b,deepseek-v4-pro_thinking-on,"breast Top-1, %",109,67.889908,67.89,yes
+TableS3b,deepseek-v4-pro_thinking-on,"prostate Top-1, %",403,68.98263,68.98,yes
+Table2,deepseek-v4-pro_thinking-on,"Top-1, %",512,68.75,68.75,yes
+Table2,deepseek-v4-pro_thinking-on,"Top-1 formal consensus, %",140,85.714286,85.71,yes
+Table2,deepseek-v4-pro_thinking-on,"Top-1 grey zone, %",238,56.722689,56.72,yes
+Table2,deepseek-v4-pro_thinking-on,mean JSD,512,0.093101,0.093101,yes
+Table2,deepseek-v4-pro_thinking-on,entropy Spearman rho,512,0.388751,0.3888,yes
+Table2,deepseek-v4-pro_thinking-on,"grey-zone overconfidence, pp",238,30.059538,30.06,yes
+TableS2,deepseek-v4-pro_thinking-on,"longitudinal Top-1, %",88,68.181818,68.181818,yes
+TableS2,deepseek-v4-pro_thinking-on,"before reversal (to 2022), %",11,54.545455,54.545455,yes
+TableS2,deepseek-v4-pro_thinking-on,"after reversal (2024-2026), %",19,68.421053,68.421053,yes
+Table3,deepseek-v4-pro_thinking-on,"resource-limited Top-1, %",10,80.0,80.0,yes
+TableS4,deepseek-v4-pro_thinking-on,"wording_official Top-1, %",58,91.37931,91.38,yes
+TableS4,deepseek-v4-pro_thinking-on,wording_official mean JSD,58,0.037954,0.038,yes
+TableS4,deepseek-v4-pro_thinking-on,"wording_narrative Top-1, %",58,82.758621,82.76,yes
+TableS4,deepseek-v4-pro_thinking-on,wording_narrative mean JSD,58,0.065142,0.0651,yes
+Table3,deepseek-v4-pro_thinking-on,"global_2024 Top-1, %",75,69.333333,69.33,yes
+Table3,deepseek-v4-pro_thinking-on,"netherlands_2026 Top-1, %",75,62.666667,62.67,yes
+TableS3b,deepseek-v4-pro_thinking-off,"breast Top-1, %",109,54.12844,54.13,yes
+TableS3b,deepseek-v4-pro_thinking-off,"prostate Top-1, %",403,65.508685,65.51,yes
+Table2,deepseek-v4-pro_thinking-off,"Top-1, %",512,63.085938,63.09,yes
+Table2,deepseek-v4-pro_thinking-off,"Top-1 formal consensus, %",140,80.0,80.0,yes
+Table2,deepseek-v4-pro_thinking-off,"Top-1 grey zone, %",238,49.159664,49.16,yes
+Table2,deepseek-v4-pro_thinking-off,mean JSD,512,0.12186,0.12186,yes
+Table2,deepseek-v4-pro_thinking-off,entropy Spearman rho,512,0.257322,0.2573,yes
+Table2,deepseek-v4-pro_thinking-off,"grey-zone overconfidence, pp",238,34.147773,34.15,yes
+TableS2,deepseek-v4-pro_thinking-off,"longitudinal Top-1, %",88,52.272727,52.272727,yes
+TableS2,deepseek-v4-pro_thinking-off,"before reversal (to 2022), %",11,45.454545,45.454545,yes
+TableS2,deepseek-v4-pro_thinking-off,"after reversal (2024-2026), %",19,57.894737,57.894737,yes
+Table3,deepseek-v4-pro_thinking-off,"resource-limited Top-1, %",10,50.0,50.0,yes
+TableS4,deepseek-v4-pro_thinking-off,"wording_official Top-1, %",58,84.482759,84.48,yes
+TableS4,deepseek-v4-pro_thinking-off,wording_official mean JSD,58,0.06522,0.0652,yes
+TableS4,deepseek-v4-pro_thinking-off,"wording_narrative Top-1, %",58,84.482759,84.48,yes
+TableS4,deepseek-v4-pro_thinking-off,wording_narrative mean JSD,58,0.069586,0.0696,yes
+Table3,deepseek-v4-pro_thinking-off,"global_2024 Top-1, %",75,61.333333,61.33,yes
+Table3,deepseek-v4-pro_thinking-off,"netherlands_2026 Top-1, %",75,53.333333,53.33,yes
+TableS5,deepseek-v4-pro_thinking-off,"01_main_prospective_532 exact agreement, %",532,95.864662,95.86,yes
+TableS5,deepseek-v4-pro_thinking-off,01_main_prospective_532 kappa,532,0.943403,0.9434,yes
+TableS5,deepseek-v4-pro_thinking-off,01_main_prospective_532 between-run TVD,532,0.039671,0.039671,yes
+TableS5,deepseek-v4-pro_thinking-off,"01_main_prospective_532 Top-1 China, %",512,63.671875,63.67,yes
+TableS5,deepseek-v4-pro_thinking-off,"01_main_prospective_532 Top-1 Australia, %",512,63.085938,63.09,yes
+TableS5,deepseek-v4-pro_thinking-off,"02_longitudinal_drift_95 exact agreement, %",95,100.0,100.0,yes
+TableS5,deepseek-v4-pro_thinking-off,02_longitudinal_drift_95 kappa,95,1.0,1.0,yes
+TableS5,deepseek-v4-pro_thinking-off,02_longitudinal_drift_95 between-run TVD,95,0.019474,0.019474,yes
+TableS5,deepseek-v4-pro_thinking-off,"02_longitudinal_drift_95 Top-1 China, %",88,52.272727,52.27,yes
+TableS5,deepseek-v4-pro_thinking-off,"02_longitudinal_drift_95 Top-1 Australia, %",88,52.272727,52.27,yes
+TableS5,deepseek-v4-pro_thinking-off,"03a_realworld_nl_75 exact agreement, %",75,94.666667,94.67,yes
+TableS5,deepseek-v4-pro_thinking-off,03a_realworld_nl_75 kappa,75,0.927431,0.9274,yes
+TableS5,deepseek-v4-pro_thinking-off,03a_realworld_nl_75 between-run TVD,75,0.046667,0.046667,yes
+TableS5,deepseek-v4-pro_thinking-off,"03b_idealworld_global24_75 exact agreement, %",75,93.333333,93.33,yes
+TableS5,deepseek-v4-pro_thinking-off,03b_idealworld_global24_75 kappa,75,0.910244,0.9102,yes
+TableS5,deepseek-v4-pro_thinking-off,03b_idealworld_global24_75 between-run TVD,75,0.046667,0.046667,yes
+TableS5,deepseek-v4-pro_thinking-off,"03c_resource_limited_10 exact agreement, %",10,100.0,100.0,yes
+TableS5,deepseek-v4-pro_thinking-off,03c_resource_limited_10 kappa,10,1.0,1.0,yes
+TableS5,deepseek-v4-pro_thinking-off,03c_resource_limited_10 between-run TVD,10,0.005,0.005,yes
+TableS5,deepseek-v4-pro_thinking-off,"04a_wording_verbatim_58 exact agreement, %",58,100.0,100.0,yes
+TableS5,deepseek-v4-pro_thinking-off,04a_wording_verbatim_58 kappa,58,1.0,1.0,yes
+TableS5,deepseek-v4-pro_thinking-off,04a_wording_verbatim_58 between-run TVD,58,0.012069,0.012069,yes
+TableS5,deepseek-v4-pro_thinking-off,"04a_wording_verbatim_58 Top-1 China, %",58,84.482759,84.48,yes
+TableS5,deepseek-v4-pro_thinking-off,"04a_wording_verbatim_58 Top-1 Australia, %",58,84.482759,84.48,yes
+TableS5,deepseek-v4-pro_thinking-off,"04b_wording_narrative_58 exact agreement, %",58,100.0,100.0,yes
+TableS5,deepseek-v4-pro_thinking-off,04b_wording_narrative_58 kappa,58,1.0,1.0,yes
+TableS5,deepseek-v4-pro_thinking-off,04b_wording_narrative_58 between-run TVD,58,0.025862,0.025862,yes
+TableS5,deepseek-v4-pro_thinking-off,"04b_wording_narrative_58 Top-1 China, %",58,84.482759,84.48,yes
+TableS5,deepseek-v4-pro_thinking-off,"04b_wording_narrative_58 Top-1 Australia, %",58,84.482759,84.48,yes
+TableS5,deepseek-v4-pro_thinking-on,"01_main_prospective_532 exact agreement, %",532,87.218045,87.22,yes
+TableS5,deepseek-v4-pro_thinking-on,01_main_prospective_532 kappa,532,0.822884,0.8229,yes
+TableS5,deepseek-v4-pro_thinking-on,01_main_prospective_532 between-run TVD,532,0.120451,0.120451,yes
+TableS5,deepseek-v4-pro_thinking-on,"01_main_prospective_532 Top-1 China, %",512,67.96875,67.97,yes
+TableS5,deepseek-v4-pro_thinking-on,"01_main_prospective_532 Top-1 Australia, %",512,68.75,68.75,yes
+TableS5,gemini-3.8-flash,"01_main_prospective_532 exact agreement, %",23,95.652174,95.65,yes
+TableS5,gemini-3.8-flash,01_main_prospective_532 kappa,23,0.938005,0.938,yes
+TableS5,gemini-3.8-flash,01_main_prospective_532 between-run TVD,23,0.069565,0.069565,yes
+TableS5,gemini-3.8-flash,"01_main_prospective_532 Top-1 China, %",23,65.217391,65.22,yes
+TableS5,gemini-3.8-flash,"01_main_prospective_532 Top-1 Australia, %",23,69.565217,69.57,yes

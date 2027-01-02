@@ -1,0 +1,32 @@
+uid,option_letter_source,option_text,cumulative_pct,votes,total_votes
+StGallen_2025_Main_Q011,A,I would recommend radiation in nearly all instances,39.39,26,66
+StGallen_2025_Main_Q011,B,"0,3cm",48.48,6,66
+StGallen_2025_Main_Q011,C,1cm,77.27,19,66
+StGallen_2025_Main_Q011,D,"2,5cm",92.42,10,66
+StGallen_2025_Main_Q011,E,3cm,100.0,5,66
+StGallen_2025_Main_Q035,A,>0.3 cm,11.94,8,67
+StGallen_2025_Main_Q035,B,>0.4 cm,17.91,4,67
+StGallen_2025_Main_Q035,C,>0.5 cm,76.12,39,67
+StGallen_2025_Main_Q035,D,>0.7 cm,80.6,3,67
+StGallen_2025_Main_Q035,E,>0.9 cm,86.57,4,67
+StGallen_2025_Main_Q035,F,>1.0 cm,100.0,9,67
+StGallen_2025_Main_Q049,A,>0.3 cm,4.69,3,64
+StGallen_2025_Main_Q049,B,>0.4 cm,20.31,10,64
+StGallen_2025_Main_Q049,C,>0.5 cm,89.06,44,64
+StGallen_2025_Main_Q049,D,>0.7 cm,90.62,1,64
+StGallen_2025_Main_Q049,E,>0.9 cm,92.19,1,64
+StGallen_2025_Main_Q049,F,>1.0 cm,100.0,5,64
+StGallen_2025_Main_Q050,A,>1.0 cm,18.84,13,69
+StGallen_2025_Main_Q050,B,>1.5 cm,39.13,14,69
+StGallen_2025_Main_Q050,C,>2.0 cm,91.3,36,69
+StGallen_2025_Main_Q050,D,>2.5 cm,95.65,3,69
+StGallen_2025_Main_Q050,E,>3 cm,100.0,3,69
+StGallen_2025_Main_Q059,A,>0.3 cm if grade 3,6.45,4,62
+StGallen_2025_Main_Q059,B,>0.5 cm,32.26,16,62
+StGallen_2025_Main_Q059,C,>0.7 cm,32.26,0,62
+StGallen_2025_Main_Q059,D,>0.9 cm,35.48,2,62
+StGallen_2025_Main_Q059,E,>1.0 cm,100.0,40,62
+StGallen_2025_Main_Q095,A,3 years,25.0,15,60
+StGallen_2025_Main_Q095,B,5 years,75.0,30,60
+StGallen_2025_Main_Q095,C,7 years,85.0,6,60
+StGallen_2025_Main_Q095,D,10 years,100.0,9,60
