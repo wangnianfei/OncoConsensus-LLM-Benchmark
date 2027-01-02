@@ -555,23 +555,53 @@ def build_main_532_and_cross_cancer():
     write_csv(TABLES_DIR / "Table2b_Main_Prospective_By_Consensus_Tier.csv", list(t2b_rows[0].keys()), t2b_rows)
     write_csv(TABLES_DIR / "TableS1_Reasoning_Tokens_by_Tier.csv", list(ts1_rows[0].keys()), ts1_rows)
     write_csv(TABLES_DIR / "TableS3_Cross_Cancer_Prostate_vs_Breast.csv", list(ts3_rows[0].keys()), ts3_rows)
+    # Sensitivity: two core questions were shown with misplaced option text (see README)
+    misplaced = {"APCCC_2026_Part2_Q165", "APCCC_2026_Part2_Q166"}
+    ts1c_rows = []
+    for m in dict.fromkeys(x["model"] for x in item_rows):
+        row = {"model": m, "model_label": MODEL_INFO[m]["label"]}
+        for tag, drop in (("all", set()), ("without", misplaced)):
+            core = [x for x in item_rows if x["model"] == m and x["uid"] not in drop]
+            grey = [x for x in core if x["agreement_band"] == "no"]
+            row[f"n_{tag}"] = len(core)
+            row[f"top1_pct_{tag}"] = round(100 * statistics.mean(x["top1_match"] for x in core), 4)
+            row[f"grey_n_{tag}"] = len(grey)
+            row[f"grey_top1_pct_{tag}"] = round(100 * statistics.mean(x["top1_match"] for x in grey), 4)
+            row[f"grey_overconf_pp_{tag}"] = round(statistics.mean(x["overconf_gap"] for x in grey), 4)
+        ts1c_rows.append(row)
+    write_csv(TABLES_DIR / "TableS1c_Core_Without_Q165_Q166.csv", list(ts1c_rows[0].keys()), ts1c_rows)
     print(f"[OK] Main 532 + Table2 + Table2b + TableS1 + TableS3 written ({len(item_rows)} rows)")
 
 
 def build_longitudinal_95():
-    """Study 2: 20 curated paradigm shifts across 11 years (95 unique Qs x 8 models)."""
+    """Study 2: 20 longitudinal topics (88 of the 95 questions sent to the models).
+
+    Seven questions were excluded after every question was checked against its source report;
+    reasons are in longitudinal_source_check_95.csv. TableS2b repeats the analysis with all 95."""
     cards = load_cards(KIT_DATA / "02_longitudinal_paradigm_shifts_95.jsonl")
     shifts_csv = META_DATA / "apccc_curated_paradigm_shifts_2015_2026.csv"
     shift_rows = list(csv.DictReader(shifts_csv.open("r", encoding="utf-8-sig")))
     uid_to_shift = defaultdict(list)
     for sr in shift_rows:
         uid_to_shift[sr["uid"]].append(sr)
+    with (META_DATA / "longitudinal_source_check_95.csv").open("r", encoding="utf-8") as f:
+        check = {r["uid"]: r for r in csv.DictReader(f)}
+    assert set(check) == set(cards) and {u for u in check if check[u]["used_in_analysis"] == "yes"} == set(uid_to_shift)
 
+    all95_rows = []
     item_rows = []
     traj_rows = []
     for m in MODEL_ORDER:
         rec_map = load_jsonl_map(AUS_RES / "02_longitudinal_drift_95_single" / f"eval_{m}_single_02_longitudinal_drift_95.jsonl")
-        for uid in sorted(cards):
+        hit = {u: 100 * score_item(cards[u], rec_map[u])["top1_match"] for u in cards}
+        rev95 = [u for u in cards if check[u]["initial_trajectory"] == "Complete Reversal"]
+        early = statistics.mean(hit[u] for u in rev95 if cards[u]["year"] <= 2022)
+        recent = statistics.mean(hit[u] for u in rev95 if cards[u]["year"] >= 2024)
+        all95_rows.append({"model": m, "model_label": MODEL_INFO[m]["label"], "n_total": len(cards),
+                           "overall_top1_pct": round(statistics.mean(hit.values()), 2), "n_reversal_waves": len(rev95),
+                           "rev_pre2022_top1_pct": round(early, 2), "rev_2024_2026_top1_pct": round(recent, 2),
+                           "recency_advantage_pp": round(recent - early, 2)})
+        for uid in sorted(uid_to_shift):
             sc = score_item(cards[uid], rec_map[uid])
             # Attach primary shift metadata
             s_info = uid_to_shift[uid][0] if uid in uid_to_shift else {}
@@ -616,7 +646,7 @@ def build_longitudinal_95():
                 "ai_entropy": round(shannon_entropy_norm(a_prob, keys), 5),
             })
 
-    write_csv(PLOT_DIR / "fig4_longitudinal_95_items.csv", list(item_rows[0].keys()), item_rows)
+    write_csv(PLOT_DIR / "fig4_longitudinal_88_items.csv", list(item_rows[0].keys()), item_rows)
     write_csv(PLOT_DIR / "fig4_shift_trajectories_20groups.csv", list(traj_rows[0].keys()), traj_rows)
 
     # Summary Table S2: per-model by era & shift_type (especially Complete Reversal early vs late!)
@@ -637,21 +667,22 @@ def build_longitudinal_95():
             "model": m,
             "model_label": MODEL_INFO[m]["label"],
             "n_total": len(sub_m),
-            "overall_top1_pct": round(b_all[0]*100, 2),
+            "overall_top1_pct": round(b_all[0]*100, 6),
             "overall_jsd": round(statistics.mean(x["jsd"] for x in sub_m), 4),
             "rev_pre2022_n": len(rev_old),
-            "rev_pre2022_top1_pct": round(b_old[0]*100, 2),
+            "rev_pre2022_top1_pct": round(b_old[0]*100, 6),
             "rev_2024_2026_n": len(rev_new),
-            "rev_2024_2026_top1_pct": round(b_new[0]*100, 2),
+            "rev_2024_2026_top1_pct": round(b_new[0]*100, 6),
             "rev_2026_only_n": len(rev_26),
-            "rev_2026_only_top1_pct": round(b_26[0]*100, 2),
-            "recency_advantage_pp": round((b_new[0] - b_old[0])*100, 2),
+            "rev_2026_only_top1_pct": round(b_26[0]*100, 6),
+            "recency_advantage_pp": round((b_new[0] - b_old[0])*100, 6),
             "convergence_top1_pct": round(100*statistics.mean(x["top1_match"] for x in conv), 2) if conv else "",
             "shift12_grey_ctrl_mean_conf": round(statistics.mean(x["confidence_pct"] for x in grey_ctrl), 1) if grey_ctrl else "",
             "shift12_grey_ctrl_mean_ai_ent": round(statistics.mean(x["ai_entropy"] for x in grey_ctrl), 3) if grey_ctrl else "",
         })
     write_csv(TABLES_DIR / "TableS2_Longitudinal_20_Paradigm_Shifts.csv", list(ts2_rows[0].keys()), ts2_rows)
-    print(f"[OK] Longitudinal 95 + 20-group trajectories + TableS2 written")
+    write_csv(TABLES_DIR / "TableS2b_Longitudinal_All95_Sensitivity.csv", list(all95_rows[0].keys()), all95_rows)
+    print(f"[OK] Longitudinal 88 (and all-95 sensitivity) + 20-group trajectories + TableS2 written")
 
 
 def build_realworld_nl_global_apac():

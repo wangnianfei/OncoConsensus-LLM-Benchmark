@@ -1,0 +1,9 @@
+model,model_label,n_all,top1_pct_all,grey_n_all,grey_top1_pct_all,grey_overconf_pp_all,n_without,top1_pct_without,grey_n_without,grey_top1_pct_without,grey_overconf_pp_without
+claude-opus-5-6,Claude Opus 5.6,532,75.9398,251,58.9641,18.0922,530,76.0377,249,59.0361,18.1153
+claude-sonnet-5-6,Claude Sonnet 5.6,532,74.812,251,58.1673,21.3671,530,74.717,249,57.8313,21.3884
+gemini-4-neon,Gemini 4 Neon,532,74.0602,251,57.7689,22.5583,530,74.3396,249,58.2329,22.6053
+gemini-3.8-flash,Gemini 3.8 Flash,532,70.6767,251,56.1753,27.5184,530,70.9434,249,56.6265,27.6575
+gpt-6.3-astra,GPT-6.3 Astra,532,72.7444,251,58.1673,36.7774,530,72.8302,249,58.2329,36.8302
+gpt-6.2-sol,GPT-6.2 Sol,532,68.2331,251,53.7849,39.0204,530,68.3019,249,53.8153,39.0872
+deepseek-v4-pro_thinking-on,DeepSeek V4 Pro (Think ON),532,66.5414,251,53.7849,30.8491,530,66.6038,249,53.8153,30.8945
+deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),532,61.6541,251,47.4104,35.0722,530,61.6981,249,47.3896,35.1113

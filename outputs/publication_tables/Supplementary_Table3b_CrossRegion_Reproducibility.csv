@@ -3,7 +3,7 @@ Evaluation pack,Model,"Paired items, n","Exact agreement, %",Cohen's κ,"China T
 Longitudinal paradigm shifts,DeepSeek V4 Pro (Think OFF),95,100.0,1.00,49.5,49.5,0.019
 Netherlands APCCC 2026 (paired),DeepSeek V4 Pro (Think OFF),75,94.7,0.93,54.7,53.3,0.047
 Global APCCC 2024 (paired),DeepSeek V4 Pro (Think OFF),75,93.3,0.91,60.0,62.7,0.047
-Asia-Pacific resource-limited,DeepSeek V4 Pro (Think OFF),10,100.0,1.00,50.0,50.0,0.005
+Resource-limited settings,DeepSeek V4 Pro (Think OFF),10,100.0,1.00,50.0,50.0,0.005
 APCCC 2022 verbatim wording,DeepSeek V4 Pro (Think OFF),58,100.0,1.00,84.5,84.5,0.012
 APCCC 2022 narrative paraphrase,DeepSeek V4 Pro (Think OFF),58,100.0,1.00,84.5,84.5,0.026
 2025–2026 core,DeepSeek V4 Pro (Think ON),532,87.2,0.82,65.8,66.5,0.120

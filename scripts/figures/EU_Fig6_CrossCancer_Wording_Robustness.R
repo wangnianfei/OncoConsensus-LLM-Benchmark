@@ -150,7 +150,7 @@ retest_plot <- ts5 %>%
       pack == "02_longitudinal_drift_95"   ~ "Longit. 95 (DS OFF)",
       pack == "03a_realworld_nl_75"        ~ "NL 75 (DS OFF)",
       pack == "03b_idealworld_global24_75" ~ "Global 75 (DS OFF)",
-      pack == "03c_resource_limited_10"    ~ "APAC 10 (DS OFF)",
+      pack == "03c_resource_limited_10"    ~ "Limited res. 10 (DS OFF)",
       pack == "04a_wording_verbatim_58"    ~ "Verbatim 58 (DS OFF)",
       pack == "04b_wording_narrative_58"   ~ "Narrative 58 (DS OFF)"
     ),

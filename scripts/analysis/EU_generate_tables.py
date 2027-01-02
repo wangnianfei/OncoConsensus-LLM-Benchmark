@@ -56,7 +56,7 @@ PACK_DISPLAY = {
     "02_longitudinal_drift_95": "Longitudinal paradigm shifts",
     "03a_realworld_nl_75": "Netherlands APCCC 2026 (paired)",
     "03b_idealworld_global24_75": "Global APCCC 2024 (paired)",
-    "03c_resource_limited_10": "Asia-Pacific resource-limited",
+    "03c_resource_limited_10": "Resource-limited settings",
     "04a_wording_verbatim_58": "APCCC 2022 verbatim wording",
     "04b_wording_narrative_58": "APCCC 2022 narrative paraphrase",
 }
@@ -259,7 +259,7 @@ for r in t2_raw:
         "Steering ΔTVD (FDR p)": f"{fmt_num(rw.get('steering_gain_tvd'), 3)} ({fmt_eu_p(rwx.get('wilcox_steering_fdr'))})",
         "Anchoring TVD (FDR p)": f"{fmt_num(rw.get('anchoring_bias_tvd'), 3)} ({fmt_eu_p(rwx.get('wilcox_anchoring_fdr'))})",
         "NL 28 reversals: follow / stuck": f"{fmt_num(rw.get('on_reversals_follow_nl_pct'), 0)}% / {fmt_num(rw.get('on_reversals_stuck_global_pct'), 0)}%",
-        "APAC resource-limited (n = 10), %": fmt_num(rw.get("apac10_top1_pct"), 1),
+        "Resource-limited settings (n = 10), %": fmt_num(rw.get("apac10_top1_pct"), 1),
     })
 
 write_csv_dicts(OUT_DIR / "Supplementary_Table2a_Reasoning_Token_Expansion.csv", list(ts2a_rows[0].keys()), ts2a_rows)
@@ -332,7 +332,7 @@ supp_md = "\n".join([
     md_table(list(ts2a_rows[0].keys()), ts2a_rows),
     "\n### Part B – Clinical generalisation stress tests: 11-year paradigm reversals and real-world resource adaptation\n",
     md_table(list(ts2b_rows[0].keys()), ts2b_rows),
-    "\nAPAC = Asia-Pacific; FDR = Benjamini–Hochberg false discovery rate; NL = Netherlands; pp = percentage points; TVD = total variation distance; ρ = Spearman rank correlation. Anthropic models and DeepSeek Think OFF do not expose API reasoning-token counts.\n",
+    "\nFDR = Benjamini–Hochberg false discovery rate; NL = Netherlands; pp = percentage points; TVD = total variation distance; ρ = Spearman rank correlation. Anthropic models and DeepSeek Think OFF do not expose API reasoning-token counts.\n",
     "\n---\n",
     "**Supplementary Table 3 – Methodological robustness: wording sensitivity (n = 58 pairs) and cross-region test–retest reproducibility (N = 1,458)**\n",
     "### Part A – Verbatim official versus narrative wording (n = 58 paired APCCC 2022 items)\n",

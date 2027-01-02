@@ -19,8 +19,8 @@ Nianfei Wang, Chiyu Sheng, Jian Qi, Shumin Shen, and Shanghu Wang\*
   - **OpenAI:** `gpt-6.3-astra` (Flagship) vs `gpt-6.2-sol` (Balanced)
   - **DeepSeek:** `deepseek-v4-pro` Reasoning ON vs Reasoning OFF (same-weight reasoning ablation)
 - **Stress Tests & Robustness:**
-  - 20 longitudinal prostate cancer topics, including eight complete reversals (`2015–2026`, *n* = 95 items)
-  - Paired ideal-world vs real-world national adaptation (`Global APCCC 2024` vs `Netherlands APCCC 2026`, *n* = 75 identical question pairs; plus `APAC APCS 2025` resource-limited subset, *n* = 10)
+  - 20 longitudinal prostate cancer topics, including seven complete reversals (`2019–2026`, *n* = 88 analysed of 95 questions sent to the models; see Data Provenance)
+  - Paired ideal-world vs real-world national adaptation (`Global APCCC 2024` vs `Netherlands APCCC 2026`, *n* = 75 identical question pairs; plus ten questions on resource-limited settings, seven adapted from `APAC APCS 2025` and three from APCCC 2017, 2019, and 2022)
   - Verbatim vs narrative wording sensitivity (`APCCC 2022`, *n* = 58 paired items)
   - Independent cross-region test–retest replication (`China` vs `Australia`, *N* = 1,458 runs)
 
@@ -36,14 +36,14 @@ OncoConsensus-LLM-Benchmark/
 ├── results/
 │   ├── primary_australia_7224/      # Immutable anonymised native-API logs (56 JSONL files, 7,224 OK runs)
 │   ├── retest_china_1458/           # Cross-region replication logs (9 JSONL files, 1,458 OK runs)
-│   └── SHA256SUMS.txt               # Cryptographic SHA-256 manifest for all 76 data and log files
+│   └── SHA256SUMS.txt               # Cryptographic SHA-256 manifest for all 78 data and log files
 ├── scripts/
 │   ├── evaluation/                  # Native-API runner (run_apccc_eval.py), analyzer & experiment launcher
 │   ├── analysis/                    # Statistical pipeline (Python + R exact tests + table generator)
 │   └── figures/                     # 190 mm publication figure scripts (see numbering map below)
 ├── outputs/
 │   ├── plot_data/                   # Tidy source CSVs for every main and supplementary figure
-│   ├── tables/                      # Full statistical output tables (14 CSVs)
+│   ├── tables/                      # Full statistical output tables (16 CSVs)
 │   └── publication_tables/          # Formatted submission tables (see numbering map below)
 ├── reproduce_all.sh                 # End-to-end reproduction script (stats, tables, and figures)
 ├── LICENSE                          # MIT License (code)
@@ -148,6 +148,10 @@ python3 scripts/evaluation/run_apccc_eval.py \
 
 ## Data Provenance & Ethics
 
+- **Two core questions with misplaced option text (`APCCC_2026_Part2_Q165` and `APCCC_2026_Part2_Q166`):** in Q165, part of the abstention label was attached to the most-voted option; in Q166, the opening words of one option were attached to the end of another. The models saw this text. Vote shares were not affected, and both questions are included in all results. Results without them are in `outputs/tables/TableS1c_Core_Without_Q165_Q166.csv`.
+- **Longitudinal questions (`02_longitudinal_paradigm_shifts_95.jsonl`):** all 95 questions were checked against the source reports after the model runs. Seven were excluded: six had lost text that was needed to understand the question or the most-voted option, and one did not belong to its topic. One topic (primary radiotherapy in low-volume disease) was reclassified from complete reversal to stable consensus, because its only opposing vote concerned high-volume disease. The pack and the logs still hold all 95 questions. The result for every question is in `data/corpus_metadata/longitudinal_source_check_95.csv`, and results with all 95 questions are in `outputs/tables/TableS2b_Longitudinal_All95_Sensitivity.csv`.
+- **Sources of the vote shares:** shares for APCCC 2015, 2017, 2019, and 2022 were read from the text of the articles; shares for APCCC 2021, 2024, Diagnostics 2025, and 2026 and for St. Gallen 2025 came from published tables, supplements, or the official interactive voting results. For APCCC 2015 and 2017, only questions whose shares could be reconstructed from the article text are included (93 of the 150 APCCC 2017 questions).
+- **Ten questions on resource-limited settings (`03c_resource_limited_apac_10.jsonl`):** the most-voted option of every question comes from the cited report, but for five questions (`REG_03`, `REG_05`, `REG_06`, `REG_07`, `REG_10`) the shares of one or more other options are remainders or assumed values, **not reported votes**. Use only the most-voted option of these questions. The article reports only Top-1 agreement for this set; distribution measures for it in `outputs/` (JSD, entropy) should not be interpreted. Details for each question are in `data/corpus_metadata/resource_limited_10_vote_sources.csv`. The file name keeps its original `apac` label so that the scripts and logs still match.
 - All expert voting distributions were extracted from publicly published aggregate consensus reports of APCCC (2015–2026), APCCC Diagnostics 2025, APCCC-NL 2026, APAC APCS 2025, and St. Gallen 2025. No individual patient data or copyrighted full-text journal PDFs are redistributed in this repository.
 - Institutional review board approval and informed consent were not required because the study analysed published aggregate consensus voting statistics only.
 

@@ -26,10 +26,10 @@ arr <- function(x, y1, y2, colour = grey)
            arrow = arrow(length = unit(1.7, "mm"), type = "closed"))
 
 set_name <- c("Recent core", "Topics over time", "Global vs. Dutch", "Question wording")
-set_n    <- c("532 questions", "95 questions", "75 question pairs", "58 question pairs")
+set_n    <- c("532 questions", "88 questions", "75 question pairs", "58 question pairs")
 set_desc <- c("Prostate (403) and breast (129)\nconsensus votes, 2025\u20132026",
-              "20 prostate cancer topics,\nincluding 8 complete reversals",
-              "Same questions, two panels\n(+10 Asia-Pacific questions)",
+              "20 prostate cancer topics,\nincluding 7 complete reversals",
+              "Same questions, two panels\n(+10 on limited resources)",
               "Official wording vs.\nclinical narrative (2022)")
 out_name <- c("Agreement and calibration", "Updating", "National adaptation", "Robustness")
 out_desc <- c("Top-1 agreement\nVote-distribution distance (JSD)\nOverconfidence = stated\nconfidence \u2212 panel support\nReasoning tokens",

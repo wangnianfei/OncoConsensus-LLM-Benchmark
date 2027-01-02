@@ -1,0 +1,9 @@
+model,model_label,n_total,overall_top1_pct,n_reversal_waves,rev_pre2022_top1_pct,rev_2024_2026_top1_pct,recency_advantage_pp
+claude-opus-5-6,Claude Opus 5.6,95,77.89,36,40,76.19,36.19
+claude-sonnet-5-6,Claude Sonnet 5.6,95,71.58,36,46.67,71.43,24.76
+gemini-4-neon,Gemini 4 Neon,95,75.79,36,46.67,80.95,34.29
+gemini-3.8-flash,Gemini 3.8 Flash,95,69.47,36,73.33,66.67,-6.67
+gpt-6.3-astra,GPT-6.3 Astra,95,71.58,36,46.67,76.19,29.52
+gpt-6.2-sol,GPT-6.2 Sol,95,70.53,36,53.33,76.19,22.86
+deepseek-v4-pro_thinking-on,DeepSeek V4 Pro (Think ON),95,65.26,36,53.33,71.43,18.1
+deepseek-v4-pro_thinking-off,DeepSeek V4 Pro (Think OFF),95,49.47,36,40,52.38,12.38

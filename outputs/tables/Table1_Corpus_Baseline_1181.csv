@@ -1,6 +1,6 @@
 cancer_type,year,edition,n_questions,panel_voters_range,strong_n_pct,consensus_n_pct,formal_consensus_ge75_pct,near_n_pct,grey_zone_n_pct,mean_top1_pct,mean_norm_entropy,median_abstention_pct,in_prospective_532
 Prostate Cancer (APCCC),2015,APCCC_2015,40,41,6 (15.0%),13 (32.5%),47.5%,5 (12.5%),16 (40.0%),68.825,0.759,NA,No
-Prostate Cancer (APCCC),2017,APCCC_2017,93,60,13 (14.0%),10 (10.8%),24.7%,22 (23.7%),48 (51.6%),60.935484,0.749,NA,No
+Prostate Cancer (APCCC),2017,APCCC_2017,93,52,13 (14.0%),10 (10.8%),24.7%,22 (23.7%),48 (51.6%),60.935484,0.749,NA,No
 Prostate Cancer (APCCC),2019,APCCC_2019,123,57,8 (6.5%),27 (22.0%),28.5%,29 (23.6%),59 (48.0%),62.308943,0.734,1.8,No
 Prostate Cancer (APCCC),2021,APCCC_2021_COVID19,13,71-74,1 (7.7%),4 (30.8%),38.5%,4 (30.8%),4 (30.8%),66.909231,0.652,0.0,No
 Prostate Cancer (APCCC),2022,APCCC_2022_Part1,82,105,8 (9.8%),23 (28.0%),37.8%,25 (30.5%),26 (31.7%),67.341463,0.719,5.7,No

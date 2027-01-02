@@ -1,0 +1,11 @@
+uid,source,doi,votes_reported_in_source,how_the_option_shares_in_the_file_were_set
+APCCC_REGIONAL_REG_01,APAC APCS 2025,10.1111/ajco.70092,"14, 6 and 6 of 27","Reported counts, renormalised to the 26 votes for listed options"
+APCCC_REGIONAL_REG_02,APAC APCS 2025,10.1111/ajco.70092,"14, 9 and 3 of 27","Reported counts, renormalised to the 26 votes for listed options"
+APCCC_REGIONAL_REG_03,APAC APCS 2025,10.1111/ajco.70092,Option A: 21 of 27,"Option B is the remainder (6 of 27), not a reported vote"
+APCCC_REGIONAL_REG_04,APAC APCS 2025,10.1111/ajco.70092,13 and 12 of 27,"Reported counts, renormalised to the 25 votes for listed options"
+APCCC_REGIONAL_REG_05,APAC APCS 2025,10.1111/ajco.70092,Option A: 17 of 27,"Options B (25%) and C (12%) are assumed values, not reported votes"
+APCCC_REGIONAL_REG_06,APAC APCS 2025,10.1111/ajco.70092,Option A: 14 of 27; option B: 9,"Option C is the remainder (4 of 27), not a reported vote"
+APCCC_REGIONAL_REG_07,APAC APCS 2025,10.1111/ajco.70092,Multiple answers allowed: option A 17 of 27; option B 11; option C 8,Option A is 17 of 27; options B (25%) and C (12%) are assumed values that do not match the reported counts
+APCCC_REGIONAL_REG_08,"APCCC 2022 Part 2, Q107",10.1016/j.ejca.2023.02.018,76% and 24% (11 abstentions),Reported votes
+APCCC_REGIONAL_REG_09,"APCCC 2019, Q79",10.1016/j.eururo.2020.01.012,89% and 11%,Reported votes
+APCCC_REGIONAL_REG_10,"APCCC 2017, limited-resource question",10.1016/j.eururo.2017.06.002,77% for and 19% against a platinum,Option B is the remainder (23%); the reported share was 19%

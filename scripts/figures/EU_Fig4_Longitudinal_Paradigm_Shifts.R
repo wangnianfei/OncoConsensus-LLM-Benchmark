@@ -32,14 +32,14 @@ ts2_ord <- ts2 %>%
 zebra_a <- ts2_ord %>% filter(y_pos %% 2 == 1)
 
 pts_long <- bind_rows(
-  ts2_ord %>% transmute(y_pos, val = rev_pre2022_top1_pct,   era = "Pre-reversal (\u22642022, n = 15)"),
-  ts2_ord %>% transmute(y_pos, val = rev_2024_2026_top1_pct, era = "Post-reversal (2024\u20132026, n = 21)"),
-  ts2_ord %>% transmute(y_pos, val = rev_2026_only_top1_pct, era = "Latest 2026 only (n = 12)")
+  ts2_ord %>% transmute(y_pos, val = rev_pre2022_top1_pct,   era = "Pre-reversal (\u22642022, n = 11)"),
+  ts2_ord %>% transmute(y_pos, val = rev_2024_2026_top1_pct, era = "Post-reversal (2024\u20132026, n = 19)"),
+  ts2_ord %>% transmute(y_pos, val = rev_2026_only_top1_pct, era = "Latest 2026 only (n = 11)")
 ) %>%
   mutate(era = factor(era, levels = c(
-    "Pre-reversal (\u22642022, n = 15)",
-    "Post-reversal (2024\u20132026, n = 21)",
-    "Latest 2026 only (n = 12)"
+    "Pre-reversal (\u22642022, n = 11)",
+    "Post-reversal (2024\u20132026, n = 19)",
+    "Latest 2026 only (n = 11)"
   )))
 
 p_a <- ggplot(ts2_ord, aes(y = y_pos)) +
@@ -59,21 +59,21 @@ p_a <- ggplot(ts2_ord, aes(y = y_pos)) +
   ) +
   scale_color_manual(values = c("Modern updating" = "#1B4F72", "Historical inertia" = "#C84B31")) +
   scale_fill_manual(values = c(
-    "Pre-reversal (\u22642022, n = 15)"      = "white",
-    "Post-reversal (2024\u20132026, n = 21)" = "#1B4F72",
-    "Latest 2026 only (n = 12)"              = "#E69F00"
+    "Pre-reversal (\u22642022, n = 11)"      = "white",
+    "Post-reversal (2024\u20132026, n = 19)" = "#1B4F72",
+    "Latest 2026 only (n = 11)"              = "#E69F00"
   ), name = NULL) +
   scale_shape_manual(values = c(
-    "Pre-reversal (\u22642022, n = 15)"      = 21,
-    "Post-reversal (2024\u20132026, n = 21)" = 21,
-    "Latest 2026 only (n = 12)"              = 23
+    "Pre-reversal (\u22642022, n = 11)"      = 21,
+    "Post-reversal (2024\u20132026, n = 19)" = 21,
+    "Latest 2026 only (n = 11)"              = 23
   ), name = NULL) +
   scale_y_continuous(breaks = ts2_ord$y_pos, labels = ts2_ord$short_f, expand = expansion(mult = c(0.06, 0.06))) +
-  scale_x_continuous(limits = c(36, 94), breaks = seq(40, 90, 10)) +
+  scale_x_continuous(limits = c(24, 96), breaks = seq(30, 90, 10)) +
   labs(
     x = "Top-1 match on complete-reversal waves (%)",
     y = NULL,
-    title = "Agreement before and after consensus reversals (8 topics)"
+    title = "Agreement before and after consensus reversals (7 topics)"
   ) +
   theme_classic(base_size = 8.0) +
   eu_classic_overrides(8.0) +
@@ -86,10 +86,10 @@ p_a <- ggplot(ts2_ord, aes(y = y_pos)) +
   guides(fill = guide_legend(nrow = 1, override.aes = list(size = 2.5)))
 
 # --- Panel (B): Full-Width 2x3 Multi-Wave Clinical Trajectories ---
-selected_shifts <- c("SHIFT_02", "SHIFT_04", "SHIFT_05", "SHIFT_07", "SHIFT_14", "SHIFT_12")
+selected_shifts <- c("SHIFT_02", "SHIFT_03", "SHIFT_05", "SHIFT_07", "SHIFT_14", "SHIFT_12")
 shift_titles <- c(
   "SHIFT_02" = "BRCA mHSPC + PARPi\n(AMPLITUDE reversal)",
-  "SHIFT_04" = "Low-Volume Primary RT\n(STAMPEDE 5-wave reversal)",
+  "SHIFT_03" = "Imaging Before Lu-PSMA\n(2019\u21922022 reversal)",
   "SHIFT_05" = "ARPI-to-ARPI Switch\n(CARD reversal)",
   "SHIFT_07" = "Zoledronic Post-Denosumab\n(2022\u21922026 reversal)",
   "SHIFT_14" = "RT + ADT + Abiraterone\n(STAMPEDE convergence)",
@@ -131,7 +131,7 @@ p_b <- ggplot() +
   scale_x_continuous(breaks = year_breaks, labels = year_fmt, expand = expansion(mult = c(0.09, 0.09))) +
   scale_y_continuous(limits = c(0, 103), breaks = seq(0, 100, 25)) +
   labs(
-    x = "APCCC conference year (2017\u20132026)",
+    x = "APCCC conference year (2019\u20132026)",
     y = "Support for wave Top-1 (%)",
     title = "Expert votes and model-predicted support over time",
     subtitle = "Bold black line: Human expert panel | Shaded blue band: Formal consensus (\u226575%)"
